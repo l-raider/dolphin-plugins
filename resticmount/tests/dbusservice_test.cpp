@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "daemonfixture.h"
-#include "fakefilemanager.h"
 #include "dbusservice.h"
+#include "fakefilemanager.h"
 #include "systemservices.h"
 
 #include <QDBusConnection>
@@ -85,14 +85,17 @@ private Q_SLOTS:
 
         KioUrlOpener opener;
         opener.openFolder(QDir::tempPath(), QStringLiteral("activation-token"));
+        // Wait for the content, not the file: the shell creates the file
+        // before echo writes into it.
+        QString opened;
         QVERIFY(QTest::qWaitFor(
-            [&marker] {
-                return QFile::exists(marker);
+            [&marker, &opened] {
+                QFile out(marker);
+                opened = out.open(QIODevice::ReadOnly) ? QString::fromUtf8(out.readAll()).trimmed() : QString();
+                return !opened.isEmpty();
             },
             20000));
-        QFile out(marker);
-        QVERIFY(out.open(QIODevice::ReadOnly));
-        QCOMPARE(QString::fromUtf8(out.readAll()).trimmed(), QDir::tempPath());
+        QCOMPARE(opened, QDir::tempPath());
         QFile::remove(marker);
         opener.openFolder(QDir::tempPath(), QString()); // no token
     }
