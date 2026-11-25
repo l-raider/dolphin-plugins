@@ -39,6 +39,8 @@ struct MountManager::Mount {
     /// The mount's filesystem device (MountEntry::device), once mounted.
     quint64 device = 0;
     bool noLock = false;
+    /// --no-lock because restic can't lock where the repository is.
+    bool lockUnsupported = false;
     bool canceled = false;
     /// Replies waiting for the unmount to finish.
     std::vector<Reply> unmountReplies;
@@ -171,6 +173,12 @@ void MountManager::requestMount(const QString &repository, const ParentWindow &p
     m.parent = parent;
     m.reply = std::move(reply);
     m.noLock = noLock || m_settings.settings.noLock;
+    // restic would retry its lock for many minutes (Mounting… seems to
+    // hang): mount without one right away, and say so once mounted.
+    if (!m.noLock && !m_services.canLock(canonical)) {
+        m.noLock = true;
+        m.lockUnsupported = true;
+    }
     m.killTimer.setSingleShot(true);
     m_mounts.emplace(canonical, std::move(owned));
     writeState();
@@ -375,6 +383,9 @@ void MountManager::mounted(Mount &m)
     scheduleIdleCheck();
     writeState();
     Q_EMIT mountsChanged();
+    if (m.lockUnsupported) {
+        m_services.notifier.mountedWithoutLock(m.repository);
+    }
     if (m_settings.settings.openAfterMount) {
         m_services.opener.openFolder(m.mountPoint, m.parent.activationToken);
     }

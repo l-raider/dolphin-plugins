@@ -87,6 +87,18 @@ void KNotifier::resticError(const QString &repository, const QString &details)
     send(QStringLiteral("resticError"), i18nc("@title", "Could Not Mount restic Repository"), repository + QLatin1Char('\n') + details, false)->sendEvent();
 }
 
+void KNotifier::mountedWithoutLock(const QString &repository)
+{
+    send(QStringLiteral("mountedWithoutLock"),
+         i18nc("@title", "Mounted without Lock"),
+         xi18nc("@info",
+                "<filename>%1</filename> is mounted without a restic lock: restic can't lock repositories in this location (it can't change file "
+                "permissions there). Don't run <command>restic prune</command> on it while it is mounted.",
+                repository),
+         false)
+        ->sendEvent();
+}
+
 void KNotifier::unexpectedUnmount(const QString &repository)
 {
     send(QStringLiteral("unexpectedUnmount"),

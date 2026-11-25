@@ -125,12 +125,15 @@ private Q_SLOTS:
         notifier.wrongPassword(QStringLiteral("/r/a"));
         notifier.resticError(QStringLiteral("/r/b"), QStringLiteral("Fatal: damaged"));
         notifier.unexpectedUnmount(QStringLiteral("/r/c"));
+        notifier.mountedWithoutLock(QStringLiteral("/r/d"));
         QVERIFY(QTest::qWaitFor([&] {
-            return m_server.shown.size() == before + 3;
+            return m_server.shown.size() == before + 4;
         }));
         QVERIFY(m_server.shown[before].body.contains(QStringLiteral("/r/a")));
         QVERIFY(m_server.shown[before + 1].body.contains(QStringLiteral("Fatal: damaged")));
         QVERIFY(m_server.shown[before + 2].body.contains(QStringLiteral("/r/c")));
+        QCOMPARE(m_server.shown[before + 3].summary, QStringLiteral("Mounted without Lock"));
+        QVERIFY(m_server.shown[before + 3].body.contains(QStringLiteral("/r/d")));
     }
 
     void mountingCancelAndClose()

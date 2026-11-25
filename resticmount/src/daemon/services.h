@@ -94,6 +94,8 @@ public:
     virtual void locked(const QString &repository, const QString &details, std::function<void()> onMountWithoutLock) = 0;
     /// Any other restic error.
     virtual void resticError(const QString &repository, const QString &details) = 0;
+    /// Mounted with --no-lock because restic can't lock where it is.
+    virtual void mountedWithoutLock(const QString &repository) = 0;
     /// restic exited while mounted.
     virtual void unexpectedUnmount(const QString &repository) = 0;
     /// "Unmounting in N s" with "Keep mounted".

@@ -59,6 +59,11 @@ unused repositories after a while, and quits when nothing is mounted.
   kio-fuse (an unreachable server), and kio-fuse connects to the server on
   its own, separately from Dolphin. Reading a repository this way is slower
   than from a mounted network share.
+- **Locations where restic can't lock** (kio-fuse on `smb://`, which can't
+  change file permissions; restic would retry its lock for many minutes) are
+  detected before mounting: the repository is mounted without a lock
+  (`--no-lock`), with a notification. Don't run `restic prune` on it while
+  it is mounted.
 
 ## Configuration
 

@@ -172,6 +172,10 @@ public:
     {
         events.push_back({QStringLiteral("resticError"), repository, details});
     }
+    void mountedWithoutLock(const QString &repository) override
+    {
+        events.push_back({QStringLiteral("mountedWithoutLock"), repository, {}});
+    }
     void unexpectedUnmount(const QString &repository) override
     {
         events.push_back({QStringLiteral("unexpectedUnmount"), repository, {}});
@@ -224,6 +228,8 @@ public:
     /// The watchedDevice argument of each processesUsing() call.
     std::vector<std::optional<quint64>> scannedDevices;
     QStringList savedResticPaths;
+    /// What ManagerServices::canLock answers.
+    bool canLock = true;
     std::chrono::steady_clock::time_point now{};
     std::chrono::milliseconds stopTimeout{3000};
     std::unique_ptr<MountManager> manager;
@@ -278,6 +284,10 @@ public:
                     return users;
                 },
             .runtimeDir = runtime,
+            .canLock =
+                [this](const QString &) {
+                    return canLock;
+                },
             .clock =
                 [this] {
                     return now;

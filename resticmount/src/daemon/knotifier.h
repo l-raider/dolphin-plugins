@@ -33,6 +33,7 @@ public:
     void wrongPassword(const QString &repository) override;
     void locked(const QString &repository, const QString &details, std::function<void()> onMountWithoutLock) override;
     void resticError(const QString &repository, const QString &details) override;
+    void mountedWithoutLock(const QString &repository) override;
     void unexpectedUnmount(const QString &repository) override;
     [[nodiscard]] Id idleWarning(const QString &repository, std::chrono::seconds remaining, std::function<void()> onKeepMounted) override;
 

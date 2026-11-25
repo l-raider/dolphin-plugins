@@ -5,6 +5,7 @@
 add_library(resticmount_core STATIC
     authflow.cpp
     idletracker.cpp
+    lockprobe.cpp
     menudecision.cpp
     mountinfo.cpp
     mountpoint.cpp

@@ -266,11 +266,37 @@ private Q_SLOTS:
     {
         Fixture f;
         f.raw.noLock = true;
+        f.canLock = false; // not the reason here: no "without lock" notice
         f.create();
         f.setControl(QStringLiteral("mode"), "locked");
         QVERIFY(f.mount(f.makeRepo(QStringLiteral("nl"))));
         QVERIFY(f.control(QStringLiteral("calls")).contains("--no-lock"));
         QVERIFY(!f.notifier.has(QStringLiteral("locked")));
+        QVERIFY(!f.notifier.has(QStringLiteral("mountedWithoutLock")));
+    }
+
+    void unlockableLocationMountsWithoutLock()
+    {
+        // kio-fuse on smb://: restic would retry its lock for minutes.
+        Fixture f;
+        f.canLock = false;
+        f.create();
+        f.setControl(QStringLiteral("mode"), "locked"); // fails unless --no-lock
+        const QString repo = f.makeRepo(QStringLiteral("smb"));
+        QVERIFY(f.mount(repo));
+        QVERIFY(f.control(QStringLiteral("calls")).contains("--no-lock"));
+        QVERIFY(!f.notifier.has(QStringLiteral("locked")));
+        QVERIFY(f.notifier.has(QStringLiteral("mountedWithoutLock")));
+        QCOMPARE(f.notifier.events.back().repository, QFileInfo(repo).canonicalFilePath());
+    }
+
+    void lockableLocationMountsWithLock()
+    {
+        Fixture f;
+        f.create();
+        QVERIFY(f.mount(f.makeRepo(QStringLiteral("local"))));
+        QVERIFY(!f.control(QStringLiteral("calls")).contains("--no-lock"));
+        QVERIFY(!f.notifier.has(QStringLiteral("mountedWithoutLock")));
     }
 
     void resticFailures_data()

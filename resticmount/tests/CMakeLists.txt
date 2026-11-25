@@ -21,6 +21,7 @@ endfunction()
 
 # Core (no UI).
 resticmount_add_test(repocheck LIBS resticmount_core)
+resticmount_add_test(lockprobe LIBS resticmount_core)
 resticmount_add_test(mountinfo LIBS resticmount_core)
 resticmount_add_test(mountpoint LIBS resticmount_core)
 resticmount_add_test(statefile LIBS resticmount_core)

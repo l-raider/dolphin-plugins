@@ -20,6 +20,11 @@ Name=Repository locked
 Comment=A repository is locked or read-only
 Action=Popup
 
+[Event/mountedWithoutLock]
+Name=Mounted without lock
+Comment=A repository was mounted without a lock because restic can't lock it in its location
+Action=Popup
+
 [Event/resticError]
 Name=Mount failed
 Comment=restic could not mount a repository

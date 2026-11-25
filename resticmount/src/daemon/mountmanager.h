@@ -6,6 +6,7 @@
 #include "authflow.h"
 #include "daemontypes.h"
 #include "idletracker.h"
+#include "lockprobe.h"
 #include "mountregistry.h"
 #include "services.h"
 #include "settings.h"
@@ -45,6 +46,8 @@ struct ManagerServices {
     std::function<std::vector<ProcessUse>(const QString &dir, std::span<const pid_t> ignore, std::optional<quint64> watchedDevice)> processesUsing;
     /// $XDG_RUNTIME_DIR (for the state file).
     QString runtimeDir;
+    /// resticCanLock(): false mounts with --no-lock (kio-fuse on smb://).
+    std::function<bool(const QString &repository)> canLock = resticCanLock;
     IdleTracker::Clock clock = &std::chrono::steady_clock::now;
     /// How long restic gets to exit after SIGINT before it is killed.
     std::chrono::milliseconds stopTimeout{10000};
