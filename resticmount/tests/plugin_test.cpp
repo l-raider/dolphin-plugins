@@ -267,11 +267,9 @@ private Q_SLOTS:
         QCOMPARE(texts(plugin.actions(itemsFor({m_mountPoint + QStringLiteral("/snapshots/latest/backed-up-repo")}), &m_window)), QStringList{unmountText});
         QVERIFY(plugin.actions(itemsFor({m_tmp.path()}), &m_window).isEmpty()); // not a repo
         QVERIFY(plugin.actions(itemsFor({m_repo, m_mountedRepo}), &m_window).isEmpty()); // two items
-        // A file, and a non-local URL.
+        // A file (network folders: networkFolders()).
         const KFileItem file(QUrl::fromLocalFile(m_repo + QStringLiteral("/config")), QStringLiteral("text/plain"), S_IFREG);
         QVERIFY(plugin.actions(KFileItemListProperties({file}), &m_window).isEmpty());
-        const KFileItem remote(QUrl(QStringLiteral("sftp://host/repo")), QStringLiteral("inode/directory"), S_IFDIR);
-        QVERIFY(plugin.actions(KFileItemListProperties({remote}), &m_window).isEmpty());
         // No parent widget (Plasma's folder view): the plugin owns the actions.
         const QList<QAction *> owned = plugin.actions(itemsFor({m_repo}), nullptr);
         QCOMPARE(owned.first()->parent(), &plugin);
