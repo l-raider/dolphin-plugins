@@ -18,6 +18,7 @@
 #include "systemservices.h"
 #include "traycontroller.h"
 #include "unixsignals.h"
+#include "version.h"
 #include "widgetmountui.h"
 
 #include <KLocalizedString>
@@ -50,6 +51,7 @@ int main(int argc, char **argv)
         qWarning("prctl(PR_SET_DUMPABLE, 0) failed");
     }
     QApplication::setApplicationName(QStringLiteral("dolphin-restic-mountd"));
+    QApplication::setApplicationVersion(QString::fromLatin1(versionString));
     KLocalizedString::setApplicationDomain(QByteArrayLiteral("dolphin_resticmount"));
 
     const QString runtimeDir = runtimeDirFromEnvironment();

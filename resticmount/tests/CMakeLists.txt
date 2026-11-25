@@ -47,6 +47,8 @@ resticmount_add_daemon_test(daemonparts)
 resticmount_add_daemon_test(widgetmountui LIBS KF6::WidgetsAddons)
 resticmount_add_daemon_test(tray LIBS KF6::StatusNotifierItem)
 resticmount_add_daemon_test(settingsdialog LIBS KF6::ConfigWidgets)
+# The version as CMake knows it, to check the generated version.h.
+target_compile_definitions(settingsdialog_test PRIVATE PROJECT_VERSION_FOR_TEST="${PROJECT_VERSION}")
 resticmount_add_daemon_test(knotifier)
 resticmount_add_daemon_test(dbusservice LIBS KF6::KIOGui)
 

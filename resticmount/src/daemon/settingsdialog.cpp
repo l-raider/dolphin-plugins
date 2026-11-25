@@ -7,6 +7,7 @@
 #include "mountpoint.h"
 #include "passwordstore.h"
 #include "settings.h"
+#include "version.h"
 
 #include "ui_contextmenupage.h"
 #include "ui_idlepage.h"
@@ -58,7 +59,7 @@ SettingsDialog::SettingsDialog(KCoreConfigSkeleton *config, Services services, Q
     , m_tray(std::make_unique<Ui::TrayPage>())
     , m_passwords(std::make_unique<Ui::PasswordsPage>())
 {
-    setWindowTitle(i18nc("@title:window", "restic Mount Settings"));
+    setWindowTitle(i18nc("@title:window %1 version", "restic Mount Settings %1", QString::fromLatin1(versionString)));
     setFaceType(KPageDialog::List);
 
     auto *mounting = new QWidget(this);

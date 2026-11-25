@@ -5,6 +5,7 @@
 #include "loadsettings.h"
 #include "resticmountsettings.h"
 #include "settingsdialog.h"
+#include "version.h"
 
 #include <KConfigGroup>
 
@@ -143,6 +144,13 @@ private Q_SLOTS:
         f.button(QDialogButtonBox::Cancel)->click();
         QCOMPARE(loadSettings(KSharedConfig::openConfig(QString::fromLatin1(configFileName)), QStringLiteral("/run/x")).settings.idleTimeout,
                  std::chrono::minutes{30});
+    }
+
+    void titleShowsTheVersion()
+    {
+        DialogFixture f;
+        QCOMPARE(f.dialog->windowTitle(), QStringLiteral("restic Mount Settings ") + QString::fromLatin1(versionString));
+        QCOMPARE(QString::fromLatin1(versionString), QStringLiteral(PROJECT_VERSION_FOR_TEST));
     }
 
     void sizeAndButtons()
