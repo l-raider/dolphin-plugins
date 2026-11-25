@@ -23,7 +23,7 @@ bool resticCanLock(const QString &repository)
     if (::stat(config.constData(), &st) != 0) {
         return true;
     }
-    if (::chmod(config.constData(), st.st_mode & 07777) == 0) {
+    if (::chmod(config.constData(), st.st_mode & 07777U) == 0) {
         return true;
     }
     return chmodErrorAllowsLocking(errno);
