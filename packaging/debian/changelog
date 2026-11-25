@@ -1,3 +1,14 @@
+dolphin-restic-mount (0.3.2) trixie; urgency=medium
+
+  * "Mount without Lock" in the locked notification works as long as the
+    notification is shown (the daemon quit after 5 seconds).
+  * Other programs saving their settings in ~/.config no longer delay the
+    idle check (a mount in use could be unmounted early).
+  * A request arriving while the idle daemon quits is handled instead of
+    failing with "service could not be reached".
+
+ -- lraider <lraider@lraider.eu>  Thu, 26 Nov 2026 00:48:46 +0100
+
 dolphin-restic-mount (0.3.1) trixie; urgency=medium
 
   * Repositories where restic can't lock (kio-fuse on smb://, no chmod) are

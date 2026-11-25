@@ -73,6 +73,11 @@ shows a tray icon while repositories are mounted and unmounts unused ones.
 %{_kf6_datadir}/config.kcfg/resticmountsettings.kcfg
 
 %changelog
+* Thu Nov 26 2026 lraider <lraider@lraider.eu> - 0.3.2-1
+- "Mount without Lock" in the locked notification works as long as the notification is shown (the daemon quit after 5 seconds)
+- Other programs saving their settings in ~/.config no longer delay the idle check (a mount in use could be unmounted early)
+- A request arriving while the idle daemon quits is handled instead of failing with "service could not be reached"
+
 * Wed Nov 25 2026 lraider <lraider@lraider.eu> - 0.3.1-1
 - Repositories where restic can't lock (kio-fuse on smb://, no chmod) are mounted without a lock, with a notification, instead of hanging in "Mounting"
 
