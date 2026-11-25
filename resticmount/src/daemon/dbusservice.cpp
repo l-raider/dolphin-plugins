@@ -6,6 +6,7 @@
 #include "messages.h"
 #include "mountmanager.h"
 
+#include <QCoreApplication>
 #include <QDBusConnection>
 #include <QDBusMessage>
 
@@ -60,6 +61,22 @@ QVariantMap DBusService::ListMounts() const
         }
     }
     return out;
+}
+
+bool releaseServiceName(QDBusConnection &bus, const std::function<bool()> &isIdle)
+{
+    const QString name = QString::fromLatin1(dbusServiceName);
+    (void)bus.unregisterService(name);
+    QCoreApplication::processEvents();
+    if (isIdle()) {
+        return true;
+    }
+    if (!bus.registerService(name)) {
+        // A new daemon was already started for a later call: both now
+        // serve their own mounts until they are idle.
+        qWarning("dolphin-restic-mountd: a request arrived while quitting, but %s is taken", dbusServiceName);
+    }
+    return false;
 }
 
 } // namespace resticmount

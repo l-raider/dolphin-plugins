@@ -3,9 +3,12 @@
 
 #pragma once
 
+#include <QDBusConnection>
 #include <QDBusContext>
 #include <QObject>
 #include <QVariantMap>
+
+#include <functional>
 
 namespace resticmount
 {
@@ -39,5 +42,15 @@ public Q_SLOTS:
 private:
     MountManager &m_manager;
 };
+
+/**
+ * Gives up the service name before the idle daemon quits, so a new call
+ * starts a new daemon. Calls sent to the name before that are already
+ * queued here (the bus delivers them before the reply to ReleaseName):
+ * they are handled now, not dropped when the daemon exits. If one made the
+ * daemon busy again (a Mount), the name is taken back and false returned:
+ * keep running. True: nothing slipped in, quit now.
+ */
+[[nodiscard]] bool releaseServiceName(QDBusConnection &bus, const std::function<bool()> &isIdle);
 
 } // namespace resticmount

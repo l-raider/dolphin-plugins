@@ -7,10 +7,12 @@
 #include "systemservices.h"
 
 #include <QDBusConnection>
+#include <QDBusConnectionInterface>
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
 #include <QStandardPaths>
+#include <QThread>
 
 using namespace resticmount;
 using resticmount::test::installFakeFileManager;
@@ -74,6 +76,66 @@ private Q_SLOTS:
         reply = call(client, QStringLiteral("Unmount"), {mountPoint, QString(), QString()});
         QCOMPARE(reply.errorName(), QStringLiteral("org.kde.DolphinResticMount.Error.NotMounted"));
         QDBusConnection::disconnectFromBus(QStringLiteral("client"));
+    }
+
+    void releaseNameWhenIdle()
+    {
+        QDBusConnection bus = QDBusConnection::sessionBus();
+        QVERIFY(bus.registerService(QString::fromLatin1(dbusServiceName)));
+        QVERIFY(releaseServiceName(bus, [] {
+            return true;
+        }));
+        QVERIFY(!bus.interface()->isServiceRegistered(QString::fromLatin1(dbusServiceName)).value());
+    }
+
+    void callArrivingWhileQuittingIsHandled()
+    {
+        // A Mount already on its way when the idle daemon gives up its name:
+        // it must be handled, and the daemon must stay (review finding).
+        Fixture f;
+        f.raw.openAfterMount = false;
+        MountManager &manager = f.create();
+        DBusService service(manager);
+        QDBusConnection bus = QDBusConnection::sessionBus();
+        QVERIFY(bus.registerObject(QString::fromLatin1(dbusObjectPath), &service, QDBusConnection::ExportAllSlots));
+        QVERIFY(bus.registerService(QString::fromLatin1(dbusServiceName)));
+        const QDBusConnection client = QDBusConnection::connectToBus(QDBusConnection::SessionBus, QStringLiteral("late"));
+        const QString repo = f.makeRepo(QStringLiteral("late"));
+
+        QDBusMessage msg = QDBusMessage::createMethodCall(QString::fromLatin1(dbusServiceName),
+                                                          QString::fromLatin1(dbusObjectPath),
+                                                          QString::fromLatin1(dbusInterfaceName),
+                                                          QStringLiteral("Mount"));
+        msg.setArguments({repo, QString(), QString()});
+        QDBusPendingCall pending = client.asyncCall(msg, 30000);
+        // The call reaches this process while it isn't handling events yet.
+        QThread::msleep(500);
+        QVERIFY(manager.isIdle());
+        QVERIFY(!releaseServiceName(bus, [&manager] {
+            return manager.isIdle();
+        }));
+        QVERIFY(!manager.isIdle());
+        QVERIFY(bus.interface()->isServiceRegistered(QString::fromLatin1(dbusServiceName)).value());
+        QVERIFY(QTest::qWaitFor(
+            [&pending] {
+                return pending.isFinished();
+            },
+            30000));
+        QCOMPARE(pending.reply().type(), QDBusMessage::ReplyMessage);
+
+        QVERIFY(QTest::qWaitFor(
+            [&manager] {
+                return !manager.mounts().empty() && manager.mounts()[0].state == MountState::Mounted;
+            },
+            10000));
+        manager.unmountAll();
+        QVERIFY(QTest::qWaitFor(
+            [&manager] {
+                return manager.isIdle();
+            },
+            10000));
+        bus.unregisterObject(QString::fromLatin1(dbusObjectPath));
+        QDBusConnection::disconnectFromBus(QStringLiteral("late"));
     }
 
     void kioOpenerLaunchesTheFileManager()

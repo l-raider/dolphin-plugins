@@ -152,10 +152,16 @@ int main(int argc, char **argv)
     });
     QObject::connect(&manager, &MountManager::shutdownFinished, &app, &QApplication::quit);
 
-    QObject::connect(&lifetime, &Lifetime::quitRequested, &app, [&bus] {
+    QObject::connect(&lifetime, &Lifetime::quitRequested, &app, [&bus, &manager] {
+        // Release the name first: a Mount call arriving now starts a new
+        // daemon. One that arrived just before is handled here.
+        if (!releaseServiceName(bus, [&manager] {
+                return manager.isIdle();
+            })) {
+            qInfo("dolphin-restic-mountd: a request arrived while quitting, staying");
+            return;
+        }
         qInfo("dolphin-restic-mountd: nothing mounted, quitting");
-        // Release the name first: a Mount call arriving now starts a new daemon.
-        bus.unregisterService(QString::fromLatin1(dbusServiceName));
         QApplication::quit();
     });
 
