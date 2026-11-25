@@ -1,3 +1,13 @@
+dolphin-restic-mount (0.3.0) trixie; urgency=medium
+
+  * Network folders (smb://, sftp://, ftp://, webdav://, …) get the menu
+    entries through kio-fuse (recommended); building the menu waits at most
+    2 seconds for it.
+  * SkipSlowFilesystems also skips network folders, except for Open and
+    Unmount on a mounted repository.
+
+ -- lraider <lraider@lraider.eu>  Wed, 25 Nov 2026 22:28:08 +0100
+
 dolphin-restic-mount (0.2.1) trixie; urgency=medium
 
   * Mount points are built on the resolved base folder (symlinked

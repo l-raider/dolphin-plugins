@@ -73,6 +73,10 @@ shows a tray icon while repositories are mounted and unmounts unused ones.
 %{_kf6_datadir}/config.kcfg/resticmountsettings.kcfg
 
 %changelog
+* Wed Nov 25 2026 lraider <lraider@lraider.eu> - 0.3.0-1
+- Network folders (smb://, sftp://, ftp://, webdav://, …) get the menu entries through kio-fuse (recommended); building the menu waits at most 2 seconds for it
+- SkipSlowFilesystems also skips network folders, except for Open and Unmount on a mounted repository
+
 * Wed Nov 25 2026 lraider <lraider@lraider.eu> - 0.2.1-1
 - Mount points are built on the resolved base folder (symlinked BaseDirectory hung)
 - A second daemon instance no longer unmounts the running one's mounts
