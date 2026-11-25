@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 lraider
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<ui version="4.0">
+ <class>IdlePage</class>
+ <widget class="QWidget" name="IdlePage">
+  <layout class="QFormLayout" name="form">
+   <item row="0" column="0">
+    <widget class="QLabel" name="timeoutLabel">
+     <property name="text"><string comment="@label:spinbox">Unmount when unused for:</string></property>
+     <property name="buddy"><cstring>kcfg_TimeoutMinutes</cstring></property>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <widget class="QSpinBox" name="kcfg_TimeoutMinutes">
+     <property name="specialValueText"><string comment="@item:valuesuffix">Never</string></property>
+     <property name="suffix"><string comment="@item:valuesuffix"> min</string></property>
+     <property name="minimum"><number>0</number></property>
+     <property name="maximum"><number>10080</number></property>
+    </widget>
+   </item>
+   <item row="1" column="0">
+    <widget class="QLabel" name="intervalLabel">
+     <property name="text"><string comment="@label:spinbox">Check every:</string></property>
+     <property name="buddy"><cstring>kcfg_CheckIntervalSeconds</cstring></property>
+    </widget>
+   </item>
+   <item row="1" column="1">
+    <widget class="QSpinBox" name="kcfg_CheckIntervalSeconds">
+     <property name="suffix"><string comment="@item:valuesuffix"> s</string></property>
+     <property name="minimum"><number>5</number></property>
+     <property name="maximum"><number>3600</number></property>
+    </widget>
+   </item>
+   <item row="2" column="1">
+    <widget class="QCheckBox" name="kcfg_WarnBeforeUnmount">
+     <property name="text"><string comment="@option:check">Warn one minute before unmounting</string></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

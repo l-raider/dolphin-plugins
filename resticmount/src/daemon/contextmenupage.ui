@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 lraider
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<ui version="4.0">
+ <class>ContextMenuPage</class>
+ <widget class="QWidget" name="ContextMenuPage">
+  <layout class="QVBoxLayout" name="layout">
+   <item>
+    <widget class="QCheckBox" name="kcfg_SkipSlowFilesystems">
+     <property name="text"><string comment="@option:check">Don't look for repositories on slow filesystems</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="slowExplanation">
+     <property name="wordWrap"><bool>true</bool></property>
+     <property name="text"><string comment="@info">Slow filesystems are network mounts and FUSE mounts (sshfs, rclone, …). When this is ticked, “Mount restic repository” never appears on them. “Unmount restic repository” always works.</string></property>
+    </widget>
+   </item>
+   <item><spacer name="spacer"><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

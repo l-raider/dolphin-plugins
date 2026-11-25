@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 lraider
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<ui version="4.0">
+ <class>MountingPage</class>
+ <widget class="QWidget" name="MountingPage">
+  <layout class="QFormLayout" name="form">
+   <item row="0" column="0">
+    <widget class="QLabel" name="baseLabel">
+     <property name="text"><string comment="@label:textbox">Mount folder:</string></property>
+     <property name="buddy"><cstring>kcfg_BaseDirectory</cstring></property>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <layout class="QHBoxLayout" name="baseRow">
+     <item><widget class="QLineEdit" name="kcfg_BaseDirectory"/></item>
+     <item>
+      <widget class="QPushButton" name="browseBase">
+       <property name="text"><string comment="@action:button">Browse…</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item row="1" column="1">
+    <widget class="QCheckBox" name="kcfg_OpenAfterMount">
+     <property name="text"><string comment="@option:check">Open the repository after mounting</string></property>
+    </widget>
+   </item>
+   <item row="2" column="0">
+    <widget class="QLabel" name="resticLabel">
+     <property name="text"><string comment="@label:textbox">restic program:</string></property>
+     <property name="buddy"><cstring>kcfg_ResticExecutable</cstring></property>
+    </widget>
+   </item>
+   <item row="2" column="1">
+    <layout class="QHBoxLayout" name="resticRow">
+     <item><widget class="QLineEdit" name="kcfg_ResticExecutable"/></item>
+     <item>
+      <widget class="QPushButton" name="browseRestic">
+       <property name="text"><string comment="@action:button">Browse…</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item row="3" column="1">
+    <widget class="QLabel" name="resticStatus">
+     <property name="wordWrap"><bool>true</bool></property>
+     <property name="textInteractionFlags"><set>Qt::TextSelectableByMouse</set></property>
+    </widget>
+   </item>
+   <item row="4" column="1">
+    <widget class="QCheckBox" name="kcfg_NoLock">
+     <property name="text"><string comment="@option:check">Mount without a lock (--no-lock)</string></property>
+    </widget>
+   </item>
+   <item row="5" column="1">
+    <widget class="QLabel" name="newMountsNote">
+     <property name="wordWrap"><bool>true</bool></property>
+     <property name="text"><string comment="@info">Changes on this page apply to new mounts only.</string></property>
+    </widget>
+   </item>
+   <item row="6" column="1">
+    <widget class="QLabel" name="baseError">
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

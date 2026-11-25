@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-FileCopyrightText: 2026 lraider
+SPDX-License-Identifier: GPL-3.0-or-later
+
+~/.config/dolphin-resticmountrc. The config file is the primary interface;
+the settings dialog is a convenience. Values are validated by
+core/settings.cpp (no min/max here, so invalid hand edits are reported, not
+silently clamped). Defaults must match core/settings.h (checked by a test).
+-->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <!-- The file (dolphin-resticmountrc) is passed in: see loadsettings.h. -->
+  <kcfgfile arg="true"/>
+  <group name="Mount">
+    <entry name="BaseDirectory" type="String">
+      <label>Folder below which repositories are mounted (empty: $XDG_RUNTIME_DIR/dolphin-restic-mount)</label>
+      <default></default>
+    </entry>
+    <entry name="OpenAfterMount" type="Bool">
+      <label>Open the mounted repository after mounting</label>
+      <default>true</default>
+    </entry>
+    <entry name="ResticExecutable" type="String">
+      <label>Absolute path of the restic program (empty: look up restic in PATH)</label>
+      <default></default>
+    </entry>
+    <entry name="NoLock" type="Bool">
+      <label>Mount every repository without a lock (--no-lock)</label>
+      <default>false</default>
+    </entry>
+  </group>
+  <group name="Idle">
+    <entry name="TimeoutMinutes" type="Int">
+      <label>Unmount after this many idle minutes (0: never)</label>
+      <default>30</default>
+    </entry>
+    <entry name="CheckIntervalSeconds" type="Int">
+      <label>How often to check whether mounts are in use, in seconds</label>
+      <default>60</default>
+    </entry>
+    <entry name="WarnBeforeUnmount" type="Bool">
+      <label>Warn one minute before an idle unmount</label>
+      <default>true</default>
+    </entry>
+  </group>
+  <group name="Tray">
+    <entry name="ShowIcon" type="Bool">
+      <label>Show a system tray icon while repositories are mounted</label>
+      <default>true</default>
+    </entry>
+  </group>
+  <group name="ContextMenu">
+    <entry name="SkipSlowFilesystems" type="Bool">
+      <label>Don't look for repositories on slow (network and FUSE) filesystems</label>
+      <default>false</default>
+    </entry>
+  </group>
+</kcfg>

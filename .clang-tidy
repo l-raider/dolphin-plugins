@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 lraider
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Enforces the C++ Core Guidelines (plus modernize/bugprone) as a build gate
+# in the `lint` preset. Disabled checks, and why:
+# - cppcoreguidelines-owning-memory: Qt's parent/child ownership hands raw
+#   `new` results to a parent QObject; the guideline's owner<> annotation
+#   doesn't model that.
+# - cppcoreguidelines-pro-type-vararg / -pro-bounds-array-to-pointer-decay:
+#   triggered inside Qt macros (Q_OBJECT, qWarning, Q_ASSERT, QStringLiteral).
+# - cppcoreguidelines-avoid-magic-numbers: duplicate of readability's; named
+#   constants are still required by review (ES.45).
+# - modernize-use-trailing-return-type: style choice, KDE code doesn't use it.
+# - bugprone-easily-swappable-parameters: too noisy for (path, path) APIs.
+# - cppcoreguidelines-pro-type-reinterpret-cast: needed for POSIX APIs
+#   (sockaddr, prctl), each use is commented.
+# - cppcoreguidelines-macro-usage: Qt/KDE macros (K_PLUGIN_CLASS_WITH_JSON).
+# - cppcoreguidelines-avoid-const-or-ref-data-members: used deliberately for
+#   non-copyable QObject members that hold references to injected services.
+# - cppcoreguidelines-non-private-member-variables-in-classes: plain data
+#   structs are structs (C.2).
+# - modernize-use-designated-initializers: style choice.
+# - bugprone-exception-escape: KDE builds without exceptions.
+Checks: >
+  -*,
+  bugprone-*,
+  cppcoreguidelines-*,
+  modernize-*,
+  -cppcoreguidelines-owning-memory,
+  -cppcoreguidelines-pro-type-vararg,
+  -cppcoreguidelines-pro-bounds-array-to-pointer-decay,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-pro-type-reinterpret-cast,
+  -cppcoreguidelines-macro-usage,
+  -cppcoreguidelines-avoid-const-or-ref-data-members,
+  -cppcoreguidelines-non-private-member-variables-in-classes,
+  -modernize-use-trailing-return-type,
+  -modernize-use-designated-initializers,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-exception-escape
+HeaderFilterRegex: '.*/resticmount/src/.*'
+# Generated headers (kcfg, uic, D-Bus adaptors) live in the build tree.
+ExcludeHeaderFilterRegex: '.*/build/.*'
+FormatStyle: file

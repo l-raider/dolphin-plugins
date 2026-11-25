@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Icon": "preferences-system-backup",
+        "MimeTypes": [
+            "inode/directory"
+        ],
+        "Name": "Mount restic Repositories",
+        "Description": "Mount and unmount restic repositories from the context menu"
+    }
+}

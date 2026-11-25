@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 lraider
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Global]
+IconName=preferences-system-backup
+Name=Dolphin restic Mount
+Comment=Mounting restic repositories from Dolphin
+
+[Event/mounting]
+Name=Mounting
+Comment=A restic repository is being mounted
+Action=Popup
+
+[Event/wrongPassword]
+Name=Wrong password
+Comment=A repository was not mounted because the password was wrong
+Action=Popup
+
+[Event/locked]
+Name=Repository locked
+Comment=A repository is locked or read-only
+Action=Popup
+
+[Event/resticError]
+Name=Mount failed
+Comment=restic could not mount a repository
+Action=Popup
+
+[Event/unexpectedUnmount]
+Name=Unexpected unmount
+Comment=A repository was unmounted because restic stopped
+Action=Popup
+
+[Event/idleWarning]
+Name=Idle unmount warning
+Comment=An unused repository will be unmounted soon
+Action=Popup

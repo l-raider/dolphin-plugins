@@ -1,0 +1,142 @@
+# resticmount
+
+Mount restic repositories from Dolphin's context menu.
+
+Right-click a folder that is a local [restic](https://restic.net) repository:
+
+| Folder | Menu entries |
+|---|---|
+| A repository, not mounted | **Mount restic repository** |
+| A repository that is mounted | **Open mounted repository**, **Unmount restic repository** |
+| A mount point, or anything inside it | **Unmount restic repository** |
+| Anything else | nothing |
+
+KDE Plasma 6 only. Only repositories in local folders are supported (including
+folders on network or FUSE filesystems); remote restic backends (`sftp:`,
+`s3:`, `rest:`, …) are not.
+
+## How it works
+
+The menu entries call **dolphin-restic-mountd**, a small helper started on
+demand over D-Bus (`org.kde.DolphinResticMount`). It runs `restic mount`,
+asks for the password, shows a tray icon while anything is mounted, unmounts
+unused repositories after a while, and quits when nothing is mounted.
+
+- **Mount folder:** `$XDG_RUNTIME_DIR/dolphin-restic-mount/<folder>-<hash>/`
+  (private to you, cleared at logout). Copies of a repository at different
+  paths get different mount points.
+- **Passwords:** a password dialog with *Remember password*; remembered
+  passwords are kept in KWallet, folder `dolphin-restic-mount`. Repositories
+  without a password are detected once and remembered. The password is given
+  to restic on its standard input, never on the command line, in the
+  environment or in a file.
+- **Opening a mount** (after mounting, or *Open mounted repository*) opens a
+  new Dolphin window or tab, depending on Dolphin's settings: a context-menu
+  plugin can't change the folder of the current view.
+- **Tray icon:** open, unmount, *Keep Mounted* (resets the idle timer), *Keep
+  Mounted Until I Unmount* (no idle unmount), *Unmount All*, *Settings…*.
+- **Idle unmount:** a mount nobody uses (no open files, no working
+  directories inside it) is unmounted after 30 minutes, with a notification a
+  minute before. A mounted repository holds a restic lock, which blocks
+  `restic prune`/`forget`/`check`; idle unmount keeps that short. Note that
+  merely *viewing* the folder in Dolphin doesn't count as using it.
+- **Busy mounts:** unmounting a mount that programs still use lists them and
+  offers *Unmount Anyway*.
+- **Locked or read-only repositories:** the error notification offers
+  *Mount without Lock* (`restic --no-lock`).
+- **New snapshots** made while mounted show up after up to a minute (restic
+  reloads the snapshot list at most about once a minute).
+- **Logout:** everything is unmounted cleanly (restic removes its lock).
+- Mounts you make yourself with `restic mount` are left alone.
+
+## Configuration
+
+`~/.config/dolphin-resticmountrc` is the primary interface; the tray menu's
+*Settings…* dialog is a convenience over it. Changes, also hand edits, apply
+without a restart. Invalid values fall back to their default (with a warning
+in the log, see `journalctl --user`).
+
+```ini
+[Mount]
+# Folder below which repositories are mounted. Empty: $XDG_RUNTIME_DIR/dolphin-restic-mount.
+BaseDirectory=
+# Open the repository in Dolphin after mounting.
+OpenAfterMount=true
+# Absolute path of the restic program. Empty: look up "restic" in PATH at each mount.
+ResticExecutable=
+# Mount every repository without a lock (--no-lock).
+NoLock=false
+
+[Idle]
+# Unmount after this many minutes without use. 0: never.
+TimeoutMinutes=30
+# How often to check whether mounts are in use, in seconds (5 to 3600).
+CheckIntervalSeconds=60
+# Notify one minute before an idle unmount (with "Keep Mounted").
+WarnBeforeUnmount=true
+
+[Tray]
+# Show the tray icon while repositories are mounted.
+ShowIcon=true
+
+[ContextMenu]
+# Don't look for repositories on slow (network and FUSE) filesystems.
+# "Unmount restic repository" always works.
+SkipSlowFilesystems=false
+```
+
+If restic can't be found or used, mounting shows a dialog explaining the
+problem and the config line to fix it, with **Browse…** to pick the program.
+restic 0.17.0 or newer is required.
+
+## Building
+
+Part of this repository's CMake build (`-DBUILD_RESTICMOUNT=ON`, the default).
+Needs Qt ≥ 6.8, KDE Frameworks ≥ 6.13 (Config, ConfigWidgets, CoreAddons, I18n,
+KIO, Notifications, StatusNotifierItem, Wallet, WidgetsAddons, WindowSystem),
+and at run time restic and `fusermount3`.
+
+```sh
+cmake --preset release && cmake --build --preset release
+cmake --install build/release --prefix /usr
+```
+
+Installed files: the plugin (`kf6/kfileitemaction/resticmountaction.so`), the
+daemon (`libexec/dolphin-restic-mountd`), its D-Bus service file, the
+notifications file and the settings schema. Enable the entries in Dolphin
+under *Configure Dolphin → Context Menu* ("Mount restic Repositories").
+
+## Tests
+
+```sh
+cmake --preset debug && cmake --build --preset debug && ctest --preset debug
+```
+
+Every test runs isolated (`cmake/run-isolated.sh`): temporary `HOME` and XDG
+directories and a private D-Bus session that can't start installed services.
+The plugin tests also run under a headless KWin (Wayland) and Xvfb (X11). The
+integration tests use real restic and FUSE against repositories built by
+`tools/restic-test-setup.sh` (vendored from kio-restic; `--quick` by default,
+`-DRESTICMOUNT_FULL_FIXTURES=ON` for all scenarios) and are skipped without
+restic, `fusermount3` or `/dev/fuse`.
+
+Gates:
+
+- `cmake --preset coverage && cmake --build --preset coverage && ctest --preset coverage && cmake --build --preset coverage --target coverage-resticmount`:
+  100 % line and function coverage. Excluded, and only these:
+  `src/daemon/main.cpp` (wiring) and `src/daemon/kwalletpasswordstore.cpp`
+  (a wallet can't be created unattended in a test session).
+- `cmake --preset lint && cmake --build --preset lint`: clang-tidy
+  (`.clang-tidy`), warnings are errors.
+- `cmake --preset asan && cmake --build --preset asan && ctest --preset asan`:
+  AddressSanitizer and UndefinedBehaviorSanitizer.
+
+### Manual checklist (KWallet; before each release, in a Plasma session)
+
+- Mount a password repository with *Remember password*: the entry appears in
+  KWallet Manager, folder `dolphin-restic-mount`; the next mount asks nothing.
+- Mount a repository without a password: the second mount is immediate.
+- Change a repository's password: the dialog says the remembered one was not
+  accepted; *Remember password* replaces it.
+- Disable KWallet: mounting still works, without *Remember password*.
+- *Settings… → Passwords → Forget All Remembered Passwords*: the folder is emptied.

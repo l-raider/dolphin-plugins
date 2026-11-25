@@ -1,0 +1,9 @@
+File=resticmountsettings.kcfg
+ClassName=ResticMountSettings
+NameSpace=resticmount
+Inherits=KCoreConfigSkeleton
+IncludeFiles=kcoreconfigskeleton.h
+Mutators=true
+DefaultValueGetters=true
+GenerateProperties=false
+MemberVariables=private

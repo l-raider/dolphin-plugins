@@ -32,3 +32,6 @@
 *.out
 *.app
 
+
+# Build trees (CMakePresets.json puts them under build/)
+/build/

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 lraider
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<ui version="4.0">
+ <class>TrayPage</class>
+ <widget class="QWidget" name="TrayPage">
+  <layout class="QVBoxLayout" name="layout">
+   <item>
+    <widget class="QCheckBox" name="kcfg_ShowIcon">
+     <property name="text"><string comment="@option:check">Show a system tray icon while repositories are mounted</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="trayNote">
+     <property name="wordWrap"><bool>true</bool></property>
+     <property name="text"><string comment="@info">Without the icon, these settings can be changed in ~/.config/dolphin-resticmountrc.</string></property>
+    </widget>
+   </item>
+   <item><spacer name="spacer"><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
