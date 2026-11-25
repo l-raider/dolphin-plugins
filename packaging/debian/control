@@ -1,0 +1,34 @@
+Source: dolphin-restic-mount
+Section: utils
+Priority: optional
+Maintainer: lraider <lraider@lraider.eu>
+Rules-Requires-Root: no
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               extra-cmake-modules,
+               qt6-base-dev,
+               libkf6config-dev,
+               libkf6configwidgets-dev,
+               libkf6coreaddons-dev,
+               libkf6i18n-dev,
+               libkf6kio-dev,
+               libkf6notifications-dev,
+               libkf6statusnotifieritem-dev,
+               libkf6wallet-dev,
+               libkf6widgetsaddons-dev,
+               libkf6windowsystem-dev,
+               dbus-daemon <!nocheck>,
+               libkf6service-bin <!nocheck>,
+               dbus-bin <!nocheck>,
+               procps <!nocheck>
+Standards-Version: 4.7.0
+
+Package: dolphin-restic-mount
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, dolphin, restic (>= 0.17.0), fuse3
+Description: Mount restic repositories from Dolphin's context menu
+ Adds "Mount restic repository", "Open mounted repository" and "Unmount
+ restic repository" to Dolphin's context menu for local restic repositories.
+ A helper started on demand over D-Bus (dolphin-restic-mountd) runs
+ "restic mount", asks for the password (optionally remembered in KWallet),
+ shows a tray icon while repositories are mounted and unmounts unused ones.

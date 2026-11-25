@@ -19,6 +19,8 @@
 #include <QSpinBox>
 #include <QStandardPaths>
 
+#include <unistd.h>
+
 using namespace resticmount;
 using namespace resticmount::test;
 
@@ -161,8 +163,10 @@ private Q_SLOTS:
         file.close();
         base->setText(file.fileName());
         QVERIFY(!f.dialog->isValid());
-        base->setText(QStringLiteral("/proc/1/nope"));
-        QVERIFY(!f.dialog->isValid());
+        if (::geteuid() != 0) { // root may write anywhere
+            base->setText(QStringLiteral("/proc/1/nope"));
+            QVERIFY(!f.dialog->isValid());
+        }
         base->clear();
         QVERIFY(f.dialog->isValid());
         QVERIFY(baseError->text().isEmpty());

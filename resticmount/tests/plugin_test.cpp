@@ -5,6 +5,7 @@
 // KWin (plugin_wayland), where the xdg-foreign export and the activation
 // token are real.
 
+#include "fakefilemanager.h"
 #include "loadsettings.h"
 #include "mountpoint.h"
 #include "parentwindowrequest.h"
@@ -34,6 +35,7 @@
 #include <sys/stat.h>
 
 using namespace resticmount;
+using resticmount::test::installFakeFileManager;
 
 /// Stands in for dolphin-restic-mountd on the test bus.
 class FakeDaemon final : public QObject, protected QDBusContext
@@ -246,16 +248,7 @@ private Q_SLOTS:
     void openMounted()
     {
         const QString marker = m_tmp.filePath(QStringLiteral("opened"));
-        const QString apps = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/applications");
-        QVERIFY(QDir().mkpath(apps));
-        QFile desktop(apps + QStringLiteral("/fakefm.desktop"));
-        QVERIFY(desktop.open(QIODevice::WriteOnly));
-        desktop.write("[Desktop Entry]\nType=Application\nName=Fake FM\nExec=sh -c 'echo \"$0\" > " + marker.toUtf8() + "' %f\nMimeType=inode/directory;\n");
-        desktop.close();
-        QFile mimeapps(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/mimeapps.list"));
-        QVERIFY(mimeapps.open(QIODevice::WriteOnly));
-        mimeapps.write("[Default Applications]\ninode/directory=fakefm.desktop\n");
-        mimeapps.close();
+        QVERIFY(installFakeFileManager(marker));
 
         ResticMountAction plugin(nullptr, {});
         plugin.setMountInfoPath(m_mountInfo);

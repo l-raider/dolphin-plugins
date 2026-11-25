@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+# SPDX-FileCopyrightText: 2026 lraider
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+include /usr/share/dpkg/architecture.mk
+
+%:
+	dh $@ --buildsystem=cmake
+
+override_dh_auto_configure:
+	dh_auto_configure -- -DBUILD_RESTICMOUNT=ON -DDOLPHIN_PLUGINS_WERROR=OFF \
+		-DBUILD_TESTING=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),OFF,ON)
+
+# Unit tests only: the integration tests need FUSE and restic, the plugin's
+# Wayland/X11 runs need KWin and Xvfb.
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	cd obj-$(DEB_HOST_GNU_TYPE) && ctest --output-on-failure -L unit -LE "wayland|x11"
+endif

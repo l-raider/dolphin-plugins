@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "daemonfixture.h"
+#include "fakefilemanager.h"
 #include "dbusservice.h"
 #include "systemservices.h"
 
@@ -12,6 +13,7 @@
 #include <QStandardPaths>
 
 using namespace resticmount;
+using resticmount::test::installFakeFileManager;
 using namespace resticmount::test;
 
 namespace
@@ -79,16 +81,7 @@ private Q_SLOTS:
         // A fake file manager for inode/directory that records its argument.
         const QString marker = QDir::temp().filePath(QStringLiteral("opened-%1").arg(QCoreApplication::applicationPid()));
         QFile::remove(marker);
-        const QString apps = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/applications");
-        QVERIFY(QDir().mkpath(apps));
-        QFile desktop(apps + QStringLiteral("/fakefm.desktop"));
-        QVERIFY(desktop.open(QIODevice::WriteOnly));
-        desktop.write("[Desktop Entry]\nType=Application\nName=Fake FM\nExec=sh -c 'echo \"$0\" > " + marker.toUtf8() + "' %f\nMimeType=inode/directory;\n");
-        desktop.close();
-        QFile mimeapps(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/mimeapps.list"));
-        QVERIFY(mimeapps.open(QIODevice::WriteOnly));
-        mimeapps.write("[Default Applications]\ninode/directory=fakefm.desktop\n");
-        mimeapps.close();
+        QVERIFY(installFakeFileManager(marker));
 
         KioUrlOpener opener;
         opener.openFolder(QDir::tempPath(), QStringLiteral("activation-token"));

@@ -24,8 +24,9 @@ extern "C" void onSignal(int signal)
 {
     const int saved = errno;
     const auto byte = static_cast<unsigned char>(signal);
-    // Async-signal-safe; a full pipe just drops the duplicate.
-    (void)::write(g_signalWriteFd.load(), &byte, 1);
+    // Async-signal-safe; a full pipe just drops the duplicate, so the
+    // result needs no handling.
+    [[maybe_unused]] const ssize_t written = ::write(g_signalWriteFd.load(), &byte, 1);
     errno = saved;
 }
 } // namespace

@@ -91,10 +91,13 @@ public:
             pendingPassword = std::move(callback);
             return;
         }
-        auto answer = passwordAnswers.front();
+        // A password and a "cancelled" flag rather than a captured
+        // std::optional (GCC 14 reports a false -Wmaybe-uninitialized).
+        const bool cancelled = !passwordAnswers.front().has_value();
+        const QString password = passwordAnswers.front().value_or(QString());
         passwordAnswers.pop_front();
-        QTimer::singleShot(0, [callback = std::move(callback), answer, r = remember] {
-            callback(answer, r);
+        QTimer::singleShot(0, [callback = std::move(callback), cancelled, password, r = remember] {
+            callback(cancelled ? std::nullopt : std::optional<QString>{password}, r);
         });
     }
     void resticBinaryError(const BinaryError &error, BinaryChecker checker, const ParentWindow &, BinaryCallback callback) override
