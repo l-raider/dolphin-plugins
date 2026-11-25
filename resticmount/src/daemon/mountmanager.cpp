@@ -303,7 +303,9 @@ void MountManager::onMountTableChanged()
     std::vector<std::pair<QString, quint64>> ready;
     for (const auto &[repository, m] : m_mounts) {
         const MountRecord *record = m_registry.findByRepository(repository);
-        if (record->state != MountState::Mounting || m->process == nullptr || !m->process->isRunning()) {
+        // A cancelled mount (Cancel, logout) waits for restic's exit, even if
+        // the mount appears in the meantime: it must not count as mounted.
+        if (record->state != MountState::Mounting || m->canceled || m->process == nullptr || !m->process->isRunning()) {
             continue;
         }
         const auto entry = findMount(table, m->mountPoint);

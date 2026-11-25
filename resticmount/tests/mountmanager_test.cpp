@@ -319,6 +319,45 @@ private Q_SLOTS:
         QVERIFY(f.manager->mounts().empty());
     }
 
+    void cancelRacingTheMountAppearing_data()
+    {
+        QTest::addColumn<bool>("viaShutdown");
+        QTest::newRow("Cancel") << false;
+        QTest::newRow("shutdown") << true;
+    }
+    void cancelRacingTheMountAppearing()
+    {
+        // Cancel (or logout) kills restic, but the mount table event can be
+        // handled before restic's exit is (review finding 4): the cancelled
+        // mount must not be reported as mounted, nor opened.
+        QFETCH(bool, viaShutdown);
+        Fixture f;
+        f.create();
+        f.setControl(QStringLiteral("mode"), "hang");
+        const QString repo = f.makeRepo(QStringLiteral("race"));
+        auto result = f.startMount(repo);
+        QVERIFY(waitFor([&] {
+            return !f.control(QStringLiteral("calls")).isEmpty();
+        }));
+        if (viaShutdown) {
+            f.manager->shutdown();
+        } else {
+            f.notifier.actions.at(1)();
+        }
+        // Same event-loop turn: the mount shows up before the exit is seen.
+        const QString mp = mountPointFor(runtimeDirectory(f.runtime), repo);
+        f.setControl(QStringLiteral("mountinfo"), "99 1 0:99 / " + mp.toUtf8() + " ro - fuse restic:1 ro\n");
+        f.table.poke();
+        QVERIFY(waitFor([&] {
+            return result->has_value();
+        }));
+        QVERIFY(!result->value());
+        QVERIFY(f.opener.opened.isEmpty());
+        QVERIFY(!f.notifier.has(QStringLiteral("unexpectedUnmount")));
+        QVERIFY(f.manager->mounts().empty());
+        QVERIFY(!f.isMountedInTable(mp)); // the dead mount is cleaned up
+    }
+
     void cancelWhileDialogOpen()
     {
         Fixture f;
