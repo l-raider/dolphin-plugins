@@ -386,7 +386,7 @@ void MountManager::cancelMount(Mount &m)
     m.canceled = true;
     if (m.process != nullptr && m.process->isRunning()) {
         // finished() completes the cancel.
-        m.process->kill();
+        stopRestic(m);
         return;
     }
     // Waiting for a dialog: fail now; the dialog's answer is ignored later.
@@ -488,12 +488,19 @@ void MountManager::beginUnmount(Mount &m, bool lazy, Reply reply)
         // dead mount behind (verified 2026-11-25).
         m_services.unmounter.unmount(m.mountPoint, true);
     }
+    stopRestic(m);
+}
+
+void MountManager::stopRestic(Mount &m)
+{
+    // SIGINT lets restic unmount and remove its repository lock; SIGKILL
+    // only if it doesn't exit within the stop timeout.
     m.process->interrupt();
     const QString repo = m.repository;
     const quint64 id = m.id;
     m.killTimer.disconnect();
     connect(&m.killTimer, &QTimer::timeout, this, [this, repo, id] {
-        if (Mount *mm = find(repo, id)) {
+        if (Mount *mm = find(repo, id); mm != nullptr && mm->process != nullptr) {
             mm->process->kill();
         }
     });
@@ -632,7 +639,7 @@ void MountManager::shutdown()
             case MountState::Mounting:
                 m->canceled = true;
                 if (m->process != nullptr && m->process->isRunning()) {
-                    m->process->kill();
+                    stopRestic(*m);
                 } else {
                     finishFailed(*m, RequestError::ShuttingDown);
                 }

@@ -358,6 +358,56 @@ private Q_SLOTS:
         QVERIFY(!f.isMountedInTable(mp)); // the dead mount is cleaned up
     }
 
+    void cancelLetsResticRemoveItsLock_data()
+    {
+        QTest::addColumn<bool>("viaShutdown");
+        QTest::newRow("Cancel") << false;
+        QTest::newRow("shutdown") << true;
+    }
+    void cancelLetsResticRemoveItsLock()
+    {
+        // Cancel/logout while restic is still loading: SIGINT, so restic can
+        // remove its lock; SIGKILL left one behind (review finding 5).
+        QFETCH(bool, viaShutdown);
+        Fixture f;
+        f.create();
+        f.setControl(QStringLiteral("mode"), "loading");
+        auto result = f.startMount(f.makeRepo(QStringLiteral("loading")));
+        QVERIFY(waitFor([&] {
+            return !f.control(QStringLiteral("calls")).isEmpty();
+        }));
+        QTest::qWait(200); // the fake has set up its SIGINT handler
+        if (viaShutdown) {
+            f.manager->shutdown();
+        } else {
+            f.notifier.actions.at(1)();
+        }
+        QVERIFY(waitFor([&] {
+            return result->has_value();
+        }));
+        QVERIFY(!result->value());
+        QVERIFY(QFileInfo::exists(f.ctl + QStringLiteral("/interrupted")));
+        QVERIFY(f.manager->mounts().empty());
+    }
+
+    void cancelStubbornResticIsKilled()
+    {
+        // A restic that ignores SIGINT is killed after the stop timeout.
+        Fixture f;
+        f.stopTimeout = 300ms;
+        f.create();
+        f.setControl(QStringLiteral("mode"), "loading-stubborn");
+        auto result = f.startMount(f.makeRepo(QStringLiteral("stubborn")));
+        QVERIFY(waitFor([&] {
+            return !f.control(QStringLiteral("calls")).isEmpty();
+        }));
+        f.notifier.actions.at(1)();
+        QVERIFY(waitFor([&] {
+            return result->has_value();
+        }));
+        QCOMPARE(result->value().error(), RequestError::Canceled);
+    }
+
     void cancelWhileDialogOpen()
     {
         Fixture f;

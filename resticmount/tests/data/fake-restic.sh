@@ -6,6 +6,8 @@
 # $FAKERESTIC_CONTROL:
 #   password   the repository password (missing: no password)
 #   mode       ok (default) | fail | locked | readonly | missing | crash | hang | ignoreint | slow
+#              | loading (never mounts; SIGINT writes "interrupted" and exits,
+#                like restic removing its lock) | loading-stubborn (ignores SIGINT)
 #   busy       if present, SIGINT can't unmount (like restic on a busy mount)
 #   version    output of `restic version`
 # and it writes:
@@ -68,6 +70,16 @@ fail)
 missing) exit 10 ;;
 crash) kill -SEGV $$ ;;
 hang) exec sleep 600 ;;
+loading | loading-stubborn)
+    if [[ $mode == loading ]]; then
+        trap 'touch "$ctl/interrupted"; exit 130' INT
+    else
+        trap '' INT
+    fi
+    while :; do
+        sleep 0.05
+    done
+    ;;
 slow) sleep 0.5 ;;
 esac
 

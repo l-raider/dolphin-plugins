@@ -123,6 +123,8 @@ private:
     void cancelMount(Mount &m);
     void finishFailed(Mount &m, RequestError error);
     void beginUnmount(Mount &m, bool lazy, Reply reply);
+    /// SIGINT to restic, SIGKILL after the stop timeout.
+    void stopRestic(Mount &m);
     void removeMount(Mount &m);
     void cleanupMountPoint(const QString &mountPoint);
     void writeState();
