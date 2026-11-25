@@ -243,6 +243,9 @@ private Q_SLOTS:
         QVERIFY(bus.registerObject(QStringLiteral("/org/kde/DolphinResticMount"), &m_daemon, QDBusConnection::ExportAllSlots));
         QVERIFY(bus.registerService(QStringLiteral("org.kde.DolphinResticMount")));
 
+        // The network-folder tests use ftp://, whose worker KIO ships
+        // (Debian: in kio6, not pulled in by libkf6kio-dev).
+        QVERIFY2(isNetworkUrl(QUrl(QStringLiteral("ftp://host/"))), "KIO's ftp worker is not installed");
         m_kioFuse = new FakeKioFuse;
         m_kioFuse->moveToThread(&m_kioFuseThread);
         m_kioFuseThread.start();

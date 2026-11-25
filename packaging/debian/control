@@ -20,6 +20,7 @@ Build-Depends: debhelper-compat (= 13),
                dbus-daemon <!nocheck>,
                libkf6service-bin <!nocheck>,
                dbus-bin <!nocheck>,
+               kio6 <!nocheck>,
                procps <!nocheck>
 Standards-Version: 4.7.0
 
