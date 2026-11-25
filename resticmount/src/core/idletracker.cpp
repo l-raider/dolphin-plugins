@@ -65,6 +65,12 @@ std::vector<IdleTracker::Decision> IdleTracker::check(const std::function<bool(c
     return decisions;
 }
 
+bool IdleTracker::isWarned(const QString &mountPoint) const
+{
+    const auto it = m_entries.constFind(mountPoint);
+    return it != m_entries.cend() && it->warned;
+}
+
 std::optional<std::chrono::milliseconds> IdleTracker::timeUntilNextAction() const
 {
     using std::chrono::duration_cast;

@@ -58,6 +58,10 @@ public:
      */
     [[nodiscard]] std::vector<Decision> check(const std::function<bool(const QString &)> &isBusy, const std::function<bool(const QString &)> &isPinned);
 
+    /// Whether @p mountPoint was warned about in its current idle period
+    /// (false again once it was in use, pinned or kept mounted).
+    [[nodiscard]] bool isWarned(const QString &mountPoint) const;
+
     /// Time left until @p mountPoint is unmounted, if idle unmount applies.
     [[nodiscard]] std::optional<std::chrono::seconds> remaining(const QString &mountPoint) const;
 

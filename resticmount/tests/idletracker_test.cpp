@@ -123,6 +123,24 @@ private Q_SLOTS:
         QVERIFY(t.check(never, never).empty());
     }
 
+    void warnedState()
+    {
+        FakeClock clock;
+        IdleTracker t([&clock] {
+            return clock.now;
+        });
+        t.setTimeout(2min);
+        t.add(mp);
+        QVERIFY(!t.isWarned(mp));
+        clock.now += 70s;
+        (void)t.check(never, never);
+        QVERIFY(t.isWarned(mp));
+        clock.now += 10s;
+        (void)t.check(always, never); // in use again
+        QVERIFY(!t.isWarned(mp));
+        QVERIFY(!t.isWarned(QStringLiteral("/unknown")));
+    }
+
     void nextAction()
     {
         FakeClock clock;

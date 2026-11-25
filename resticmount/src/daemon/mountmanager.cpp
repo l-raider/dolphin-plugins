@@ -584,6 +584,14 @@ void MountManager::checkIdle()
             keepMounted(mountPoint);
         });
     }
+    // A warned mount that is in use again (or pinned) won't be unmounted:
+    // its "Unmounting in …" notification must go.
+    for (auto &[repository, m] : m_mounts) {
+        if (m->idleWarning && !m_idle.isWarned(m->mountPoint)) {
+            m_services.notifier.close(*m->idleWarning);
+            m->idleWarning.reset();
+        }
+    }
     scheduleIdleCheck();
     Q_EMIT mountsChanged();
 }

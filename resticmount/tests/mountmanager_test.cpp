@@ -617,6 +617,37 @@ private Q_SLOTS:
         QCOMPARE(f.scannedDevices.back(), std::nullopt);
     }
 
+    void idleWarningClosesWhenTheMountIsUsedAgain()
+    {
+        // "Unmounting in 60 s" (a persistent notification) must go away once
+        // the mount is in use again and won't be unmounted (review finding 7).
+        Fixture f;
+        f.raw.idleTimeoutMinutes = 2;
+        f.create();
+        QVERIFY(f.mount(f.makeRepo(QStringLiteral("warned"))));
+        f.now += 70s;
+        f.manager->checkIdle();
+        QCOMPARE(f.notifier.events.back().kind, QStringLiteral("idleWarning"));
+        const Notifier::Id first = f.notifier.next - 1;
+        f.watchingUsers = {ProcessUse{.pid = 5, .name = QStringLiteral("dolphin")}};
+        f.now += 10s;
+        f.manager->checkIdle();
+        QVERIFY(std::ranges::find(f.notifier.closed, first) != f.notifier.closed.end());
+        // Idle again later: a new warning, the old one stays closed, and
+        // the new one is closed too when the mount is unmounted.
+        f.watchingUsers.clear();
+        f.now += 100s;
+        f.manager->checkIdle();
+        const Notifier::Id second = f.notifier.next - 1;
+        QVERIFY(second != first);
+        f.now += 1min;
+        f.manager->checkIdle();
+        QVERIFY(waitFor([&] {
+            return f.manager->mounts().empty();
+        }));
+        QVERIFY(std::ranges::find(f.notifier.closed, second) != f.notifier.closed.end());
+    }
+
     void idleChecksAreScheduledAtDeadlines()
     {
         Fixture f;
