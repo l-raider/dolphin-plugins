@@ -99,6 +99,23 @@ private Q_SLOTS:
         f.write("x=1\n");
         f.close();
         QVERIFY(changed.wait(3000));
+
+        // Other programs' settings in the same directory are not a change.
+        changed.clear();
+        for (int i = 0; i < 3; ++i) {
+            const QString other = tmp.filePath(QStringLiteral("cfg/otherapprc"));
+            {
+                QFile o(other + QStringLiteral(".new"));
+                QVERIFY(o.open(QIODevice::WriteOnly));
+                o.write("[General]\nx=" + QByteArray::number(i) + "\n");
+            }
+            QFile::remove(other);
+            QVERIFY(QFile::rename(other + QStringLiteral(".new"), other));
+        }
+        QVERIFY(!changed.wait(1000));
+        // Removing our file is one.
+        QVERIFY(QFile::remove(path));
+        QVERIFY(changed.wait(3000));
     }
 
     void errorNames()

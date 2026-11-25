@@ -3,6 +3,7 @@
 
 #include "daemonfixture.h"
 
+#include <QElapsedTimer>
 #include <QProcess>
 #include <QSignalSpy>
 
@@ -768,6 +769,29 @@ private Q_SLOTS:
         QCOMPARE(f.manager->idleRemaining(*mp), std::optional{std::chrono::seconds{std::chrono::minutes{defaults::idleTimeoutMinutes}}});
         f.manager->checkIdle();
         QCOMPARE(f.manager->mounts().at(0).state, MountState::Mounted);
+    }
+
+    void rereadingUnchangedSettingsKeepsTheIdleSchedule()
+    {
+        // Re-reading unchanged settings must not restart the idle timer:
+        // re-read more often than it runs, idle mounts were never checked.
+        Fixture f;
+        f.raw.idleTimeoutMinutes = 1;
+        f.raw.checkIntervalSeconds = 5;
+        f.create();
+        QVERIFY(f.mount(f.makeRepo(QStringLiteral("reread"))));
+        f.now += 2min;
+        QElapsedTimer elapsed;
+        elapsed.start();
+        while (!f.manager->mounts().empty() && elapsed.elapsed() < 15000) {
+            f.manager->applySettings();
+            QTest::qWait(400);
+        }
+        QVERIFY(f.manager->mounts().empty());
+        // A changed idle setting does reschedule.
+        f.raw.checkIntervalSeconds = 90;
+        f.manager->applySettings();
+        QCOMPARE(f.manager->nextIdleCheck(), std::chrono::milliseconds{90s});
     }
 
     void settingsChangedBeforeAMountApplyToIdle()

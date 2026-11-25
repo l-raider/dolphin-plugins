@@ -99,10 +99,18 @@ MountManager::~MountManager()
 
 void MountManager::applySettings()
 {
+    const Settings old = m_settings.settings;
     m_settings = m_services.loadSettings();
-    m_idle.setTimeout(m_settings.settings.idleTimeout);
-    m_idle.setWarnBeforeUnmount(m_settings.settings.warnBeforeUnmount);
-    scheduleIdleCheck();
+    const Settings &now = m_settings.settings;
+    m_idle.setTimeout(now.idleTimeout);
+    m_idle.setWarnBeforeUnmount(now.warnBeforeUnmount);
+    // Rescheduling restarts the timer, postponing the next check: only when
+    // the idle settings changed, or settings re-read often would keep idle
+    // mounts mounted.
+    if (!m_idleTimer.isActive() || now.idleTimeout != old.idleTimeout || now.checkInterval != old.checkInterval
+        || now.warnBeforeUnmount != old.warnBeforeUnmount) {
+        scheduleIdleCheck();
+    }
     Q_EMIT mountsChanged(); // e.g. ShowIcon changed
 }
 
