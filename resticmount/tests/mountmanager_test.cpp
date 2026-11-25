@@ -164,6 +164,26 @@ private Q_SLOTS:
         QCOMPARE(f.mount(inside).error(), RequestError::InsideMount);
     }
 
+    void baseDirectoryThroughASymlink()
+    {
+        // ~/mnt as a symlink, or /home as one (Fedora Atomic): the kernel
+        // records the mount under the resolved path. Before the fix the
+        // mount never "appeared" and the request hung in Mounting.
+        Fixture f;
+        QVERIFY(QDir().mkpath(f.tmp.filePath(QStringLiteral("real"))));
+        QVERIFY(QFile::link(f.tmp.filePath(QStringLiteral("real")), f.tmp.filePath(QStringLiteral("link"))));
+        f.raw.baseDirectory = f.tmp.filePath(QStringLiteral("link/mnt"));
+        f.create();
+        const QString repo = f.makeRepo(QStringLiteral("viasymlink"));
+        const auto mp = f.mount(repo);
+        QVERIFY(mp);
+        QCOMPARE(*mp, mountPointFor(f.tmp.filePath(QStringLiteral("real/mnt")), repo));
+        QVERIFY(f.isMountedInTable(*mp));
+        QCOMPARE(f.stateFile().at(0).mountPoint, *mp);
+        QVERIFY(f.unmount(*mp));
+        QVERIFY(!f.isMountedInTable(*mp));
+    }
+
     void noBaseDirectory()
     {
         Fixture f;
@@ -182,6 +202,16 @@ private Q_SLOTS:
         f.create();
         QCOMPARE(f.mount(f.makeRepo(QStringLiteral("r"))).error(), RequestError::MountPointFailed);
         QVERIFY(f.notifier.has(QStringLiteral("resticError")));
+        // The mount point itself can't be created (its name is taken by a file).
+        Fixture g;
+        g.create();
+        const QString repo = g.makeRepo(QStringLiteral("taken"));
+        const QString mp = mountPointFor(runtimeDirectory(g.runtime), repo);
+        QVERIFY(QDir().mkpath(runtimeDirectory(g.runtime)));
+        QFile blocker(mp);
+        QVERIFY(blocker.open(QIODevice::WriteOnly));
+        blocker.close();
+        QCOMPARE(g.mount(repo).error(), RequestError::MountPointFailed);
     }
 
     void resticBinaryDialog()

@@ -11,6 +11,9 @@ echo "$*" >>"$ctl/fusermount"
 [[ -f $ctl/fusermount-hang ]] && exec sleep 600
 [[ -f $ctl/fusermount-fail ]] && exit 1
 mp=${3:?}
+# Like the kernel (and fusermount3): the mount is recorded under the
+# resolved path, not the one given.
+mp=$(realpath -m -- "$mp")
 esc=${mp// /\\040}
 touch "$ctl/mountinfo"
 grep -v -- " $esc ro" "$ctl/mountinfo" >"$ctl/mountinfo.new"

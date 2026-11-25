@@ -200,6 +200,22 @@ private Q_SLOTS:
         QCOMPARE(menuFor(plugin, repoPath(QStringLiteral("nopw"))), QStringList{QStringLiteral("Mount restic repository")});
     }
 
+    void baseDirectoryThroughASymlink()
+    {
+        // The kernel records the mount under the resolved path (review
+        // finding 1: the mount hung in Mounting and left a dead mount).
+        RealFixture f;
+        QVERIFY(QDir().mkpath(f.tmp.filePath(QStringLiteral("real"))));
+        QVERIFY(QFile::link(f.tmp.filePath(QStringLiteral("real")), f.tmp.filePath(QStringLiteral("link"))));
+        f.raw.baseDirectory = f.tmp.filePath(QStringLiteral("link/mounts"));
+        const auto mp = f.mount(repoPath(QStringLiteral("nopw")));
+        QVERIFY(mp);
+        QVERIFY(mp->startsWith(f.tmp.filePath(QStringLiteral("real/mounts/"))));
+        QVERIFY(f.isMounted(*mp));
+        QVERIFY(f.unmount(*mp));
+        QVERIFY(!f.isMounted(*mp));
+    }
+
     void passwordRepositories_data()
     {
         QTest::addColumn<QString>("name");

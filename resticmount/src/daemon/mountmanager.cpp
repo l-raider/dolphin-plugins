@@ -138,9 +138,17 @@ void MountManager::requestMount(const QString &repository, const ParentWindow &p
     // Re-read everything, not only what this mount needs: the idle tracker
     // must not keep older timeout/warning settings than the mount.
     applySettings();
-    const QString base = m_settings.settings.baseDirectory;
-    if (base.isEmpty()) {
+    if (m_settings.settings.baseDirectory.isEmpty()) {
         refuse(RequestError::NoBaseDirectory);
+        return;
+    }
+    // The kernel records a mount under its resolved path: build mount points
+    // on the real base folder, or a base reached through a symlink would
+    // never show up in the mount table (the mount would hang in Mounting).
+    QDir().mkpath(m_settings.settings.baseDirectory);
+    const QString base = QFileInfo(m_settings.settings.baseDirectory).canonicalFilePath();
+    if (base.isEmpty()) {
+        refuse(RequestError::MountPointFailed);
         return;
     }
     const QString mountPoint = mountPointFor(base, canonical);

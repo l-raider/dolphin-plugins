@@ -71,6 +71,9 @@ hang) exec sleep 600 ;;
 slow) sleep 0.5 ;;
 esac
 
+# Like the kernel (and fusermount3): the mount is recorded under the
+# resolved path, not the one given.
+mp=$(realpath -m -- "$mp")
 esc=${mp// /\\040}
 line="99 1 0:99 / $esc ro,nosuid,nodev - fuse restic:1234 ro"
 echo "$line" >>"$ctl/mountinfo"
