@@ -33,13 +33,14 @@ unused repositories after a while, and quits when nothing is mounted.
 - **Opening a mount** (after mounting, or *Open mounted repository*) opens a
   new Dolphin window or tab, depending on Dolphin's settings: a context-menu
   plugin can't change the folder of the current view.
-- **Tray icon:** open, unmount, *Keep Mounted* (resets the idle timer), *Keep
-  Mounted Until I Unmount* (no idle unmount), *Unmount All*, *Settings…*.
-- **Idle unmount:** a mount nobody uses (no open files, no working
-  directories inside it) is unmounted after 30 minutes, with a notification a
-  minute before. A mounted repository holds a restic lock, which blocks
-  `restic prune`/`forget`/`check`; idle unmount keeps that short. Note that
-  merely *viewing* the folder in Dolphin doesn't count as using it.
+- **Tray icon:** open, unmount, *Keep Mounted Until I Unmount* (no idle
+  unmount), *Unmount All*, *Settings…*.
+- **Idle unmount:** a mount nobody uses (no open files or working
+  directories inside it, and no Dolphin or other file manager window showing
+  any folder of it) is unmounted after 30 minutes, with a notification a
+  minute before that offers *Keep Mounted*. A mounted repository holds a
+  restic lock, which blocks `restic prune`/`forget`/`check`; idle unmount
+  keeps that short.
 - **Busy mounts:** unmounting a mount that programs still use lists them and
   offers *Unmount Anyway*.
 - **Locked or read-only repositories:** the error notification offers

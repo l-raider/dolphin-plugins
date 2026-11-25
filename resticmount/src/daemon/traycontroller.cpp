@@ -101,11 +101,6 @@ void TrayController::fillMenu(QMenu *menu, const std::vector<TrayItem> &items)
                 m_manager.unmount(mp, {}, {});
             });
             break;
-        case TrayItem::Kind::KeepMounted:
-            connect(menu->addAction(item.text), &QAction::triggered, this, [this, mp] {
-                m_manager.keepMounted(mp);
-            });
-            break;
         case TrayItem::Kind::Pin: {
             QAction *pin = menu->addAction(item.text);
             pin->setCheckable(true);

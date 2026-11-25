@@ -27,7 +27,6 @@ std::vector<TrayItem> itemsFor(const MountRecord &record)
     return {
         TrayItem{.kind = TrayItem::Kind::Open, .text = i18nc("@action:inmenu", "Open restic Repository"), .mountPoint = record.mountPoint},
         TrayItem{.kind = TrayItem::Kind::Unmount, .text = i18nc("@action:inmenu", "Unmount restic Repository"), .mountPoint = record.mountPoint},
-        TrayItem{.kind = TrayItem::Kind::KeepMounted, .text = i18nc("@action:inmenu", "Keep Mounted"), .mountPoint = record.mountPoint},
         TrayItem{.kind = TrayItem::Kind::Pin,
                  .text = i18nc("@action:inmenu", "Keep Mounted Until I Unmount"),
                  .mountPoint = record.mountPoint,

@@ -90,15 +90,16 @@ private Q_SLOTS:
     void modelSingle()
     {
         const auto menu = buildTrayMenu({rec(QStringLiteral("a"), MountState::Mounted, true), rec(QStringLiteral("b"), MountState::Unmounting)});
-        QCOMPARE(menu.size(), 6u);
+        // No one-shot "Keep Mounted" (it did nothing visible); the idle
+        // warning notification has that button.
+        QCOMPARE(menu.size(), 5u);
         QCOMPARE(menu[0].kind, Kind::Open);
         QCOMPARE(menu[1].kind, Kind::Unmount);
-        QCOMPARE(menu[2].kind, Kind::KeepMounted);
-        QCOMPARE(menu[3].kind, Kind::Pin);
-        QVERIFY(menu[3].checked);
-        QCOMPARE(menu[3].mountPoint, QStringLiteral("/m/a"));
-        QCOMPARE(menu[4].kind, Kind::Separator);
-        QCOMPARE(menu[5].kind, Kind::Settings);
+        QCOMPARE(menu[2].kind, Kind::Pin);
+        QVERIFY(menu[2].checked);
+        QCOMPARE(menu[2].mountPoint, QStringLiteral("/m/a"));
+        QCOMPARE(menu[3].kind, Kind::Separator);
+        QCOMPARE(menu[4].kind, Kind::Settings);
         QCOMPARE(singleMount({rec(QStringLiteral("a"))}), std::optional{QStringLiteral("/m/a")});
     }
 
@@ -108,7 +109,7 @@ private Q_SLOTS:
         QCOMPARE(menu.size(), 6u); // a, b, separator, Unmount All, separator, Settings
         QCOMPARE(menu[0].kind, Kind::Submenu);
         QCOMPARE(menu[0].text, QStringLiteral("a"));
-        QCOMPARE(menu[0].children.size(), 4u);
+        QCOMPARE(menu[0].children.size(), 3u);
         QCOMPARE(menu[1].kind, Kind::Submenu);
         QCOMPARE(menu[2].kind, Kind::Separator);
         QCOMPARE(menu[3].kind, Kind::UnmountAll);
@@ -166,7 +167,7 @@ private Q_SLOTS:
         QCOMPARE(f.opener.opened, QStringList{*a});
         actionWithText(menu, QStringLiteral("Open restic Repository"))->trigger();
         QCOMPARE(f.opener.opened.size(), 2);
-        actionWithText(menu, QStringLiteral("Keep Mounted"))->trigger();
+        QVERIFY(!actionWithText(menu, QStringLiteral("Keep Mounted")));
         actionWithText(menu, QStringLiteral("Keep Mounted Until I Unmount"))->trigger();
         QVERIFY(manager.mounts()[0].pinned);
         menu = tray.item()->contextMenu();

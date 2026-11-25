@@ -20,7 +20,6 @@ struct TrayItem {
     enum class Kind {
         Open,
         Unmount,
-        KeepMounted,
         Pin,
         UnmountAll,
         Settings,
