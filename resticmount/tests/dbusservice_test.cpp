@@ -11,6 +11,7 @@
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
+#include <QRegularExpression>
 #include <QStandardPaths>
 #include <QThread>
 
@@ -86,6 +87,29 @@ private Q_SLOTS:
             return true;
         }));
         QVERIFY(!bus.interface()->isServiceRegistered(QString::fromLatin1(dbusServiceName)).value());
+    }
+
+    void nameTakenWhileQuitting()
+    {
+        // A queued call made the daemon busy, but a new daemon already took
+        // the name: keep running anyway (its mount must be served).
+        QDBusConnection bus = QDBusConnection::sessionBus();
+        QVERIFY(bus.registerService(QString::fromLatin1(dbusServiceName)));
+        QDBusConnection other = QDBusConnection::connectToBus(QDBusConnection::SessionBus, QStringLiteral("newdaemon"));
+        bool idle = true;
+        QMetaObject::invokeMethod(
+            qApp,
+            [&idle, &other] {
+                idle = false;
+                (void)other.registerService(QString::fromLatin1(dbusServiceName));
+            },
+            Qt::QueuedConnection);
+        QTest::ignoreMessage(QtWarningMsg, QRegularExpression(QStringLiteral("is taken")));
+        QVERIFY(!releaseServiceName(bus, [&idle] {
+            return idle;
+        }));
+        QVERIFY(other.unregisterService(QString::fromLatin1(dbusServiceName)));
+        QDBusConnection::disconnectFromBus(QStringLiteral("newdaemon"));
     }
 
     void callArrivingWhileQuittingIsHandled()
