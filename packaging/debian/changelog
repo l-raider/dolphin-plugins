@@ -1,3 +1,11 @@
+dolphin-restic-mount (0.3.1) trixie; urgency=medium
+
+  * Repositories where restic can't lock (kio-fuse on smb://, no chmod) are
+    mounted without a lock, with a notification, instead of hanging in
+    "Mounting".
+
+ -- lraider <lraider@lraider.eu>  Wed, 25 Nov 2026 23:16:07 +0100
+
 dolphin-restic-mount (0.3.0) trixie; urgency=medium
 
   * Network folders (smb://, sftp://, ftp://, webdav://, …) get the menu
