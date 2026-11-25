@@ -166,8 +166,12 @@ private Q_SLOTS:
             QVERIFY(messages::resticFailure(e, QStringLiteral("Fatal: x")).endsWith(QStringLiteral("Fatal: x")));
         }
         const QString busy = messages::busyUnmountText(QStringLiteral("/m"), {{.pid = 5, .name = QStringLiteral("okular")}, {.pid = 6, .name = {}}});
-        QVERIFY(busy.contains(QStringLiteral("okular")));
-        QVERIFY(busy.contains(QStringLiteral("6")));
+        QVERIFY(busy.contains(QStringLiteral("okular (process 5)")));
+        QVERIFY(busy.contains(QStringLiteral("process 6")));
+        // The programs are on separate lines, not joined by a visible "<nl/>"
+        // (review finding 8: the markup was escaped as text).
+        QVERIFY2(!busy.contains(QStringLiteral("nl/")), qPrintable(busy));
+        QVERIFY2(busy.contains(QStringLiteral("okular (process 5)<br/>process 6")), qPrintable(busy));
         QVERIFY(messages::idleWarningText(QStringLiteral("/r/x"), 60s).contains(QStringLiteral("60")));
     }
 

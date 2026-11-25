@@ -5,6 +5,8 @@
 
 #include <KLocalizedString>
 
+#include <optional>
+
 namespace resticmount::messages
 {
 
@@ -109,15 +111,18 @@ QString resticFailure(ResticExit exit, const QString &errorOutput)
 
 QString busyUnmountText(const QString &mountPoint, const std::vector<ProcessUse> &users)
 {
-    QStringList lines;
+    // Joined as markup (KLocalizedString substitutions keep it): a plain
+    // QString with "<nl/>" in it would be escaped and shown as text.
+    std::optional<KLocalizedString> list;
     for (const ProcessUse &use : users) {
-        lines << (use.name.isEmpty() ? i18nc("@item process without a name", "process %1", use.pid)
-                                     : i18nc("@item %1 program name, %2 process id", "%1 (process %2)", use.name, use.pid));
+        const KLocalizedString line = use.name.isEmpty() ? kxi18nc("@item process without a name", "process %1").subs(use.pid)
+                                                         : kxi18nc("@item %1 program name, %2 process id", "%1 (process %2)").subs(use.name).subs(use.pid);
+        list = list ? kxi18nc("@info list of programs, one per line", "%1<nl/>%2").subs(*list).subs(line) : line;
     }
-    return xi18nc("@info",
-                  "<filename>%1</filename> is still in use by:<nl/>%2<nl/><nl/>Unmounting anyway may make these programs fail.",
-                  mountPoint,
-                  lines.join(QStringLiteral("<nl/>")));
+    return kxi18nc("@info", "<filename>%1</filename> is still in use by:<nl/>%2<nl/><nl/>Unmounting anyway may make these programs fail.")
+        .subs(mountPoint)
+        .subs(list.value_or(KLocalizedString()))
+        .toString();
 }
 
 QString requestErrorText(RequestError error)
