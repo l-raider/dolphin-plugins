@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # The action without the factory, so tests can link it.
-add_library(resticmount_action STATIC parentwindowrequest.cpp resticmountaction.cpp)
+add_library(resticmount_action STATIC kiofuse.cpp parentwindowrequest.cpp resticmountaction.cpp)
 set_target_properties(resticmount_action PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(resticmount_action PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(resticmount_action
@@ -13,6 +13,7 @@ target_link_libraries(resticmount_action
     PRIVATE
         Qt6::DBus
         KF6::I18n
+        KF6::KIOCore
         KF6::KIOGui
         KF6::WindowSystem)
 dolphin_plugins_warnings(resticmount_action)

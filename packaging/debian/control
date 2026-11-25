@@ -26,9 +26,11 @@ Standards-Version: 4.7.0
 Package: dolphin-restic-mount
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}, dolphin, restic (>= 0.17.0), fuse3
+Recommends: kio-fuse
 Description: Mount restic repositories from Dolphin's context menu
  Adds "Mount restic repository", "Open mounted repository" and "Unmount
- restic repository" to Dolphin's context menu for local restic repositories.
+ restic repository" to Dolphin's context menu for restic repositories in
+ local folders and, through kio-fuse, on network locations.
  A helper started on demand over D-Bus (dolphin-restic-mountd) runs
  "restic mount", asks for the password (optionally remembered in KWallet),
  shows a tray icon while repositories are mounted and unmounts unused ones.

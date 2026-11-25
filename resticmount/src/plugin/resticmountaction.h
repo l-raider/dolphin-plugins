@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "kiofuse.h"
 #include "menudecision.h"
 
 #include <KAbstractFileItemActionPlugin>
@@ -20,9 +21,11 @@ namespace resticmount
 /**
  * Dolphin's context-menu entries "Mount restic repository", "Open mounted
  * repository" and "Unmount restic repository" (§3). Building the menu never
- * calls D-Bus (so it never blocks Dolphin or starts the daemon): it reads
- * the daemon's state file and the mount table. The actions call the daemon
- * asynchronously; it reports errors itself, as notifications.
+ * calls the daemon (so it never blocks Dolphin or starts it): it reads the
+ * daemon's state file and the mount table. Network folders (smb://, sftp://,
+ * …) are looked at through kio-fuse, the one D-Bus call while building the
+ * menu, with a short timeout. The actions call the daemon asynchronously; it
+ * reports errors itself, as notifications.
  */
 class ResticMountAction : public KAbstractFileItemActionPlugin
 {
@@ -34,11 +37,14 @@ public:
     QList<QAction *> actions(const KFileItemListProperties &fileItemInfos, QWidget *parentWidget) override;
 
     /// The menu input for the selection, or nullopt when the plugin doesn't
-    /// apply (not exactly one local folder).
+    /// apply (not exactly one folder that is local or that kio-fuse makes
+    /// local).
     [[nodiscard]] std::optional<MenuInput> menuInputFor(const KFileItemListProperties &fileItemInfos) const;
 
     /// Tests: read this mount table instead of /proc/self/mountinfo.
     void setMountInfoPath(const QString &path);
+    /// Tests: wait this long for kio-fuse instead of kioFuseDefaultTimeout.
+    void setKioFuseTimeout(std::chrono::milliseconds timeout);
 
     /// How long the plugin waits for a D-Bus reply (Mount may wait for a
     /// password dialog, so practically forever).
@@ -49,6 +55,7 @@ private:
     QAction *makeAction(const QString &icon, const QString &text, QWidget *parentWidget);
 
     QString m_mountInfoPath;
+    std::chrono::milliseconds m_kioFuseTimeout = kioFuseDefaultTimeout;
     /// The actions of the last menu, deleted when the next one is built.
     QList<QPointer<QAction>> m_actions;
 };

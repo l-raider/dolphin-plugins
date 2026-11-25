@@ -2,7 +2,8 @@
 
 Mount restic repositories from Dolphin's context menu.
 
-Right-click a folder that is a local [restic](https://restic.net) repository:
+Right-click a folder that is a [restic](https://restic.net) repository, local
+or on a network location (`smb://`, `sftp://`, …):
 
 | Folder | Menu entries |
 |---|---|
@@ -11,9 +12,10 @@ Right-click a folder that is a local [restic](https://restic.net) repository:
 | A mount point, or anything inside it | **Unmount restic repository** |
 | Anything else | nothing |
 
-KDE Plasma 6 only. Only repositories in local folders are supported (including
-folders on network or FUSE filesystems); remote restic backends (`sftp:`,
-`s3:`, `rest:`, …) are not.
+KDE Plasma 6 only. Repositories are used as folders: local folders, folders
+on network or FUSE filesystems, and network locations opened in Dolphin
+(through kio-fuse, see below). restic's own remote backends (`sftp:`, `s3:`,
+`rest:`, …) are not supported.
 
 ## How it works
 
@@ -49,6 +51,14 @@ unused repositories after a while, and quits when nothing is mounted.
   reloads the snapshot list at most about once a minute).
 - **Logout:** everything is unmounted cleanly (restic removes its lock).
 - Mounts you make yourself with `restic mount` are left alone.
+- **Network locations** (`smb://`, `sftp://`, `ftp://`, `webdav://`, … in
+  Dolphin) need [kio-fuse](https://invent.kde.org/system/kio-fuse), which
+  makes them available as local folders below `$XDG_RUNTIME_DIR/kio-fuse-*/`;
+  restic reads the repository there. Without kio-fuse the menu entries don't
+  appear on network locations. Building the menu waits up to 2 seconds for
+  kio-fuse (an unreachable server), and kio-fuse connects to the server on
+  its own, separately from Dolphin. Reading a repository this way is slower
+  than from a mounted network share.
 
 ## Configuration
 
@@ -81,8 +91,8 @@ WarnBeforeUnmount=true
 ShowIcon=true
 
 [ContextMenu]
-# Don't look for repositories on slow (network and FUSE) filesystems.
-# "Unmount restic repository" always works.
+# Don't look for repositories on slow (network and FUSE) filesystems and
+# network locations. "Unmount restic repository" always works.
 SkipSlowFilesystems=false
 ```
 
@@ -95,7 +105,7 @@ restic 0.17.0 or newer is required.
 Part of this repository's CMake build (`-DBUILD_RESTICMOUNT=ON`, the default).
 Needs Qt ≥ 6.8, KDE Frameworks ≥ 6.13 (Config, ConfigWidgets, CoreAddons, I18n,
 KIO, Notifications, StatusNotifierItem, Wallet, WidgetsAddons, WindowSystem),
-and at run time restic and `fusermount3`.
+and at run time restic and `fusermount3` (kio-fuse for network locations).
 
 ```sh
 cmake --preset release && cmake --build --preset release

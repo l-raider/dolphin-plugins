@@ -13,7 +13,7 @@
    <item>
     <widget class="QLabel" name="slowExplanation">
      <property name="wordWrap"><bool>true</bool></property>
-     <property name="text"><string comment="@info">Slow filesystems are network mounts and FUSE mounts (sshfs, rclone, …). When this is ticked, “Mount restic repository” never appears on them. “Unmount restic repository” always works.</string></property>
+     <property name="text"><string comment="@info">Slow filesystems are network mounts, FUSE mounts (sshfs, rclone, …) and network locations (smb://, sftp://, …). When this is ticked, “Mount restic repository” never appears on them. “Unmount restic repository” always works.</string></property>
     </widget>
    </item>
    <item><spacer name="spacer"><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>

@@ -37,10 +37,13 @@ Requires:       dolphin
 Requires:       restic >= 0.17.0
 Requires:       fuse3
 Requires:       kf6-filesystem
+# Network locations (smb://, sftp://, …) are used through kio-fuse.
+Recommends:     kio-fuse
 
 %description
 Adds "Mount restic repository", "Open mounted repository" and "Unmount
-restic repository" to Dolphin's context menu for local restic repositories.
+restic repository" to Dolphin's context menu for restic repositories in
+local folders and, through kio-fuse, on network locations.
 A helper started on demand over D-Bus (dolphin-restic-mountd) runs
 "restic mount", asks for the password (optionally remembered in KWallet),
 shows a tray icon while repositories are mounted and unmounts unused ones.

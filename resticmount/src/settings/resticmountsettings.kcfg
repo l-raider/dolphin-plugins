@@ -53,7 +53,7 @@ silently clamped). Defaults must match core/settings.h (checked by a test).
   </group>
   <group name="ContextMenu">
     <entry name="SkipSlowFilesystems" type="Bool">
-      <label>Don't look for repositories on slow (network and FUSE) filesystems</label>
+      <label>Don't look for repositories on slow (network and FUSE) filesystems and network locations</label>
       <default>false</default>
     </entry>
   </group>

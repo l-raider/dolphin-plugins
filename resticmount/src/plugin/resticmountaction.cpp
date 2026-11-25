@@ -3,6 +3,7 @@
 
 #include "resticmountaction.h"
 
+#include "kiofuse.h"
 #include "loadsettings.h"
 #include "mountinfo.h"
 #include "mountpoint.h"
@@ -60,27 +61,54 @@ std::optional<MenuInput> ResticMountAction::menuInputFor(const KFileItemListProp
         return std::nullopt;
     }
     const KFileItem &item = items.first();
+    const std::vector<MountEntry> table = readMountInfo(m_mountInfoPath);
+    std::vector<MountRecord> mounts = confirmedMounts(readStateFile(stateFilePath(runtimeDirFromEnvironment())), table);
     bool isLocal = false;
     const QUrl url = item.mostLocalUrl(&isLocal);
-    if (!isLocal) {
-        return std::nullopt;
+    QString path;
+    bool slow = true;
+    bool skipSlow = false;
+    if (isLocal) {
+        path = url.toLocalFile();
+        // KIO counts every FUSE mount (sshfs, rclone, kio-fuse, our own
+        // mounts) as slow. isSlow() is deprecated since KF 6.32; its
+        // replacement doesn't exist at the 6.13 floor.
+        QT_WARNING_PUSH
+        QT_WARNING_DISABLE_DEPRECATED
+        slow = item.isSlow();
+        QT_WARNING_POP
+        // Read only for slow folders, so local folders don't pay for it.
+        skipSlow = slow && skipSlowFilesystemsSetting();
+    } else {
+        // A network folder (smb://, sftp://, …): look at it through
+        // kio-fuse, which makes it a local path that restic can use.
+        if (!isNetworkUrl(url)) {
+            return std::nullopt;
+        }
+        skipSlow = skipSlowFilesystemsSetting();
+        // Skipping slow folders still shows "Open"/"Unmount" for a mounted
+        // repository; only then is kio-fuse worth asking.
+        if (skipSlow && !anyRepositoryOnKioFuse(mounts, table)) {
+            return std::nullopt;
+        }
+        const std::optional<QString> local = kioFuseLocalPath(url, m_kioFuseTimeout);
+        if (!local) {
+            return std::nullopt;
+        }
+        path = *local;
     }
-    // KIO counts every FUSE mount (sshfs, rclone, our own mounts) as slow.
-    // isSlow() is deprecated since KF 6.32; its replacement doesn't exist at
-    // the 6.13 floor.
-    QT_WARNING_PUSH
-    QT_WARNING_DISABLE_DEPRECATED
-    const bool slow = item.isSlow();
-    QT_WARNING_POP
-    const QString path = url.toLocalFile();
     return MenuInput{
         .path = path,
         .canonicalPath = QFileInfo(path).canonicalFilePath(),
         .isSlow = slow,
-        // Read only for slow folders, so local folders don't pay for it.
-        .skipSlowFilesystems = slow && skipSlowFilesystemsSetting(),
-        .mounts = confirmedMounts(readStateFile(stateFilePath(runtimeDirFromEnvironment())), readMountInfo(m_mountInfoPath)),
+        .skipSlowFilesystems = skipSlow,
+        .mounts = std::move(mounts),
     };
+}
+
+void ResticMountAction::setKioFuseTimeout(std::chrono::milliseconds timeout)
+{
+    m_kioFuseTimeout = timeout;
 }
 
 QList<QAction *> ResticMountAction::actions(const KFileItemListProperties &fileItemInfos, QWidget *parentWidget)
