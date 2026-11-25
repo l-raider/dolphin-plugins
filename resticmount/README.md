@@ -69,7 +69,7 @@ ResticExecutable=
 NoLock=false
 
 [Idle]
-# Unmount after this many minutes without use. 0: never.
+# Unmount after this many minutes without use (0 to 10080, one week). 0: never.
 TimeoutMinutes=30
 # How often to check whether mounts are in use, in seconds (5 to 3600).
 CheckIntervalSeconds=60

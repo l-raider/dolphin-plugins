@@ -137,6 +137,12 @@ private Q_SLOTS:
                  std::chrono::minutes{30});
     }
 
+    void idleTimeoutLimitMatchesTheCore()
+    {
+        DialogFixture f;
+        QCOMPARE(f.child<QSpinBox>("kcfg_TimeoutMinutes")->maximum(), maxIdleTimeoutMinutes);
+    }
+
     void cancelDiscards()
     {
         DialogFixture f;

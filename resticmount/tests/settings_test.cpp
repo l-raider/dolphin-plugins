@@ -14,6 +14,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
+#include <limits>
 #include <unistd.h>
 
 using namespace resticmount;
@@ -77,6 +78,24 @@ private Q_SLOTS:
         raw = RawSettings{};
         raw.checkIntervalSeconds = 100000;
         QCOMPARE(validateSettings(raw, runtime).warnings.size(), 1);
+    }
+
+    void idleTimeoutUpperBound()
+    {
+        // Converting minutes to steady_clock ticks overflowed above about
+        // 153 million minutes and unmounted at once (review finding 6).
+        RawSettings raw;
+        raw.idleTimeoutMinutes = maxIdleTimeoutMinutes;
+        ValidatedSettings v = validateSettings(raw, runtime);
+        QVERIFY(v.warnings.isEmpty());
+        QCOMPARE(v.settings.idleTimeout, std::chrono::minutes{maxIdleTimeoutMinutes});
+        for (const int tooLong : {maxIdleTimeoutMinutes + 1, 200000000, std::numeric_limits<int>::max()}) {
+            raw.idleTimeoutMinutes = tooLong;
+            v = validateSettings(raw, runtime);
+            QCOMPARE(v.warnings.size(), 1);
+            QCOMPARE(v.settings.idleTimeout, std::chrono::minutes{defaults::idleTimeoutMinutes});
+        }
+        QCOMPARE(maxIdleTimeoutMinutes, 10080); // one week, as in the settings dialog
     }
 
     void validValuesKept()

@@ -24,6 +24,10 @@ inline constexpr bool showTrayIcon = true;
 inline constexpr bool skipSlowFilesystems = false;
 } // namespace defaults
 
+/// Longest TimeoutMinutes: one week (also the settings dialog's maximum).
+/// Larger values would overflow steady_clock arithmetic.
+inline constexpr int maxIdleTimeoutMinutes = 7 * 24 * 60;
+
 /// Allowed range of CheckIntervalSeconds.
 inline constexpr int minCheckIntervalSeconds = 5;
 inline constexpr int maxCheckIntervalSeconds = 3600;

@@ -68,8 +68,11 @@ ValidatedSettings validateSettings(const RawSettings &raw, const QString &runtim
         s.resticExecutable.clear();
     }
 
-    if (raw.idleTimeoutMinutes < 0) {
-        out.warnings << QStringLiteral("TimeoutMinutes=%1 is negative; using %2").arg(raw.idleTimeoutMinutes).arg(defaults::idleTimeoutMinutes);
+    if (raw.idleTimeoutMinutes < 0 || raw.idleTimeoutMinutes > maxIdleTimeoutMinutes) {
+        out.warnings << QStringLiteral("TimeoutMinutes=%1 is outside 0..%2; using %3")
+                            .arg(raw.idleTimeoutMinutes)
+                            .arg(maxIdleTimeoutMinutes)
+                            .arg(defaults::idleTimeoutMinutes);
         s.idleTimeout = std::chrono::minutes{defaults::idleTimeoutMinutes};
     } else {
         s.idleTimeout = std::chrono::minutes{raw.idleTimeoutMinutes};

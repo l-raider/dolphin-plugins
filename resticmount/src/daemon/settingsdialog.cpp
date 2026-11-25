@@ -70,6 +70,8 @@ SettingsDialog::SettingsDialog(KCoreConfigSkeleton *config, Services services, Q
 
     auto *idle = new QWidget(this);
     m_idle->setupUi(idle);
+    m_idle->kcfg_TimeoutMinutes->setMaximum(maxIdleTimeoutMinutes);
+    m_idle->kcfg_CheckIntervalSeconds->setRange(minCheckIntervalSeconds, maxCheckIntervalSeconds);
     addPage(idle, i18nc("@title:tab", "Idle Unmount"), QStringLiteral("chronometer"));
 
     auto *contextMenu = new QWidget(this);

@@ -661,6 +661,20 @@ private Q_SLOTS:
             15000));
     }
 
+    void hugeIdleTimeoutDoesNotUnmountAtOnce()
+    {
+        // A hand-edited TimeoutMinutes beyond the limit falls back to the
+        // default instead of overflowing (review finding 6).
+        Fixture f;
+        f.raw.idleTimeoutMinutes = 200000000;
+        f.create();
+        const auto mp = f.mount(f.makeRepo(QStringLiteral("huge")));
+        QVERIFY(mp);
+        QCOMPARE(f.manager->idleRemaining(*mp), std::optional{std::chrono::seconds{std::chrono::minutes{defaults::idleTimeoutMinutes}}});
+        f.manager->checkIdle();
+        QCOMPARE(f.manager->mounts().at(0).state, MountState::Mounted);
+    }
+
     void settingsChangedBeforeAMountApplyToIdle()
     {
         // A Mount request re-reads all settings: the idle timeout too.
