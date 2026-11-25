@@ -685,26 +685,28 @@ private Q_SLOTS:
 
     void cleanupLeftovers()
     {
+        // Only mounts the old state file lists are ours to clean up: another
+        // restic mount below the base folder is the user's (review finding 3).
         Fixture f;
         const QString base = runtimeDirectory(f.runtime);
         const QString fromState = base + QStringLiteral("/old-111");
-        const QString fromTable = base + QStringLiteral("/other-222");
+        const QString usersOwn = base + QStringLiteral("/mine");
         const QString foreign = f.tmp.filePath(QStringLiteral("foreign"));
-        for (const QString &dir : {fromState, fromTable, foreign}) {
+        for (const QString &dir : {fromState, usersOwn, foreign}) {
             QDir().mkpath(dir);
         }
         QVERIFY(
             writeStateFile(stateFilePath(f.runtime), {MountRecord{.mountPoint = fromState, .repository = QStringLiteral("/r"), .state = MountState::Mounted}}));
         f.setControl(QStringLiteral("mountinfo"),
-                     "1 1 0:1 / " + fromState.toUtf8() + " ro - fuse restic:1 ro\n" + "1 1 0:1 / " + fromTable.toUtf8() + " ro - fuse restic:2 ro\n"
+                     "1 1 0:1 / " + fromState.toUtf8() + " ro - fuse restic:1 ro\n" + "1 1 0:1 / " + usersOwn.toUtf8() + " ro - fuse restic:2 ro\n"
                          + "1 1 0:1 / " + foreign.toUtf8() + " ro - fuse restic:3 ro\n");
         f.create();
         f.manager->cleanupLeftovers();
         QVERIFY(!f.isMountedInTable(fromState));
-        QVERIFY(!f.isMountedInTable(fromTable));
-        QVERIFY(f.isMountedInTable(foreign)); // not ours: untouched
         QVERIFY(!QFileInfo::exists(fromState));
-        QVERIFY(!QFileInfo::exists(fromTable));
+        QVERIFY(f.isMountedInTable(usersOwn)); // the user's own: untouched
+        QVERIFY(QFileInfo::exists(usersOwn));
+        QVERIFY(f.isMountedInTable(foreign));
         QVERIFY(f.stateFile().empty());
         QVERIFY(QFileInfo::exists(stateFilePath(f.runtime)));
     }

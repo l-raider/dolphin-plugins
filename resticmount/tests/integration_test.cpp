@@ -20,6 +20,7 @@
 #include <QSignalSpy>
 #include <QStandardPaths>
 
+#include <csignal>
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -455,6 +456,35 @@ private Q_SLOTS:
         QVERIFY(done.wait(30000));
         QVERIFY(!f.isMounted(*a));
         QVERIFY(!f.isMounted(*b));
+    }
+
+    void usersOwnMountSurvivesStartup()
+    {
+        // A `restic mount` the user made below the base folder is left alone
+        // when the daemon starts (README: "left alone"; review finding 3).
+        RealFixture f;
+        const QString base = runtimeDirectory(f.runtime);
+        const QString mine = base + QStringLiteral("/mine");
+        QVERIFY(QDir().mkpath(mine));
+        QProcess restic;
+        restic.start(QStringLiteral("restic"),
+                     {QStringLiteral("--repo=local:") + repoPath(QStringLiteral("nopw")),
+                      QStringLiteral("--insecure-no-password"),
+                      QStringLiteral("mount"),
+                      QStringLiteral("--"),
+                      mine});
+        QVERIFY(QTest::qWaitFor(
+            [&f, &mine] {
+                return f.isMounted(mine);
+            },
+            30000));
+        f.manager->cleanupLeftovers();
+        QTest::qWait(500);
+        QVERIFY(f.isMounted(mine));
+        QCOMPARE(restic.state(), QProcess::Running);
+        ::kill(static_cast<pid_t>(restic.processId()), SIGINT);
+        QVERIFY(restic.waitForFinished(30000));
+        QVERIFY(!f.isMounted(mine));
     }
 
     void leftoversFromACrashedDaemon()

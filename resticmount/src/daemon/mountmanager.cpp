@@ -595,16 +595,13 @@ std::chrono::milliseconds MountManager::nextIdleCheck() const
 
 void MountManager::cleanupLeftovers()
 {
-    const std::vector<MountEntry> table = m_services.mountTable.entries();
+    // Only what the old state file lists: the daemon records every mount
+    // there before restic starts, so a crashed daemon's leftovers are all
+    // in it. Other restic mounts, even below the base folder, are the
+    // user's own and are left alone.
     QStringList leftovers;
     for (const MountRecord &record : readStateFile(stateFilePath(m_services.runtimeDir))) {
         leftovers << record.mountPoint;
-    }
-    const QString base = m_settings.settings.baseDirectory;
-    for (const MountEntry &entry : table) {
-        if (isFuse(entry) && entry.source.startsWith(QLatin1String("restic")) && isSameOrBelow(entry.mountPoint, base) && entry.mountPoint != base) {
-            leftovers << entry.mountPoint;
-        }
     }
     leftovers.removeDuplicates();
     for (const QString &mountPoint : std::as_const(leftovers)) {

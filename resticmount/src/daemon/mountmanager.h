@@ -84,9 +84,9 @@ public:
     void applySettings();
     [[nodiscard]] const Settings &settings() const;
 
-    /// At startup: unmounts leftover mounts from an earlier daemon (in the
-    /// old state file, or restic FUSE mounts below the base directory),
-    /// removes their folders and writes an empty state file.
+    /// At startup: unmounts the leftover mounts of an earlier daemon (those
+    /// in the old state file, nothing else: other restic mounts are the
+    /// user's), removes their folders and writes an empty state file.
     void cleanupLeftovers();
 
     /// SIGTERM/logout: unmounts everything cleanly (bounded by stopTimeout),
