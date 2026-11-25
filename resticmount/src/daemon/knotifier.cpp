@@ -53,6 +53,11 @@ Notifier::Id KNotifier::mounting(const QString &repository, std::function<void()
     return track(n);
 }
 
+bool KNotifier::isShown(Id id) const
+{
+    return m_open.contains(id);
+}
+
 void KNotifier::close(Id id)
 {
     if (const QPointer<KNotification> n = m_open.take(id)) {

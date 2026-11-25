@@ -5,9 +5,12 @@
 
 #include <QDBusConnection>
 #include <QDir>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QStandardPaths>
 #include <QTest>
+
+#include <functional>
 
 using namespace resticmount;
 using namespace std::chrono_literals;
@@ -69,6 +72,33 @@ Q_SIGNALS:
     void ActionInvoked(uint id, const QString &actionKey);
 };
 
+namespace
+{
+/**
+ * Sends a server signal (an action click, a "closed") until the client has
+ * reacted. Under load the first one can arrive before KNotification has
+ * processed the reply to Notify, which tells it the notification's id, and
+ * is then ignored; a real server never answers that fast. Repeats at most
+ * every 300 ms, so callbacks are counted with ">= 1".
+ */
+bool sendUntil(const std::function<void()> &send, const std::function<bool()> &done)
+{
+    QElapsedTimer sinceLast;
+    return QTest::qWaitFor(
+        [&] {
+            if (done()) {
+                return true;
+            }
+            if (!sinceLast.isValid() || sinceLast.elapsed() >= 300) {
+                send();
+                sinceLast.start();
+            }
+            return false;
+        },
+        15000);
+}
+} // namespace
+
 class KNotifierTest : public QObject
 {
     Q_OBJECT
@@ -115,10 +145,13 @@ private Q_SLOTS:
             return m_server.shown.size() == before + 1;
         }));
         const uint serverId = m_server.shown.back().id;
-        m_server.click(serverId, QStringLiteral("Cancel"));
-        QVERIFY(QTest::qWaitFor([&canceled] {
-            return canceled == 1;
-        }));
+        QVERIFY(sendUntil(
+            [&] {
+                m_server.click(serverId, QStringLiteral("Cancel"));
+            },
+            [&canceled] {
+                return canceled >= 1;
+            }));
         notifier.close(id);
         QVERIFY(QTest::qWaitFor([&] {
             return m_server.closed.contains(serverId);
@@ -138,8 +171,14 @@ private Q_SLOTS:
             return m_server.shown.size() == before + 1;
         }));
         const uint serverId = m_server.shown.back().id;
-        Q_EMIT m_server.NotificationClosed(serverId, 2); // dismissed by the user
-        QTest::qWait(200);
+        QVERIFY(notifier.isShown(id));
+        QVERIFY(sendUntil(
+            [&] {
+                Q_EMIT m_server.NotificationClosed(serverId, 2); // dismissed by the user
+            },
+            [&] {
+                return !notifier.isShown(id);
+            }));
         const auto closedBefore = m_server.closed.size();
         notifier.close(id);
         QTest::qWait(200);
@@ -157,10 +196,14 @@ private Q_SLOTS:
         QVERIFY(QTest::qWaitFor([&] {
             return m_server.shown.size() == before + 1;
         }));
-        m_server.click(m_server.shown.back().id, QStringLiteral("Mount without Lock"));
-        QVERIFY(QTest::qWaitFor([&clicked] {
-            return clicked == 1;
-        }));
+        const uint serverId = m_server.shown.back().id;
+        QVERIFY(sendUntil(
+            [&] {
+                m_server.click(serverId, QStringLiteral("Mount without Lock"));
+            },
+            [&clicked] {
+                return clicked >= 1;
+            }));
     }
 
     void idleWarningKeep()
@@ -178,10 +221,13 @@ private Q_SLOTS:
             }));
             serverId = m_server.shown.back().id;
             QVERIFY(m_server.shown.back().body.contains(QStringLiteral("60")));
-            m_server.click(serverId, QStringLiteral("Keep Mounted"));
-            QVERIFY(QTest::qWaitFor([&kept] {
-                return kept == 1;
-            }));
+            QVERIFY(sendUntil(
+                [&] {
+                    m_server.click(serverId, QStringLiteral("Keep Mounted"));
+                },
+                [&kept] {
+                    return kept >= 1;
+                }));
             // Still open when the notifier goes away: closed then.
         }
         QVERIFY(QTest::qWaitFor([&] {

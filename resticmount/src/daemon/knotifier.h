@@ -36,6 +36,9 @@ public:
     void unexpectedUnmount(const QString &repository) override;
     [[nodiscard]] Id idleWarning(const QString &repository, std::chrono::seconds remaining, std::function<void()> onKeepMounted) override;
 
+    /// Whether @p id is still shown (not closed by us, the user or the server).
+    [[nodiscard]] bool isShown(Id id) const;
+
 private:
     KNotification *send(const QString &event, const QString &title, const QString &text, bool persistent);
     Id track(KNotification *notification);
