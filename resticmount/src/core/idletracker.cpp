@@ -65,6 +65,28 @@ std::vector<IdleTracker::Decision> IdleTracker::check(const std::function<bool(c
     return decisions;
 }
 
+std::optional<std::chrono::milliseconds> IdleTracker::timeUntilNextAction() const
+{
+    using std::chrono::duration_cast;
+    using std::chrono::milliseconds;
+    if (m_timeout.count() == 0) {
+        return std::nullopt;
+    }
+    const auto now = m_clock();
+    std::optional<milliseconds> next;
+    for (const Entry &entry : m_entries) {
+        auto due = entry.lastActive + m_timeout;
+        if (m_warn && !entry.warned) {
+            due -= idleWarningLead;
+        }
+        const milliseconds left = due > now ? duration_cast<milliseconds>(due - now) : milliseconds{0};
+        if (!next || left < *next) {
+            next = left;
+        }
+    }
+    return next;
+}
+
 std::optional<std::chrono::seconds> IdleTracker::remaining(const QString &mountPoint) const
 {
     const auto it = m_entries.constFind(mountPoint);

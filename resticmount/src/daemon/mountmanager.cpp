@@ -16,6 +16,7 @@
 #include <QFile>
 #include <QFileInfo>
 
+#include <algorithm>
 #include <array>
 #include <utility>
 
@@ -35,6 +36,8 @@ struct MountManager::Mount {
     QString resticPath;
     std::optional<Notifier::Id> progress;
     std::optional<Notifier::Id> idleWarning;
+    /// The mount's filesystem device (MountEntry::device), once mounted.
+    quint64 device = 0;
     bool noLock = false;
     bool canceled = false;
     /// Replies waiting for the unmount to finish.
@@ -69,6 +72,7 @@ MountManager::MountManager(ManagerServices services, QObject *parent)
     , m_idle(m_services.clock)
 {
     connect(&m_services.mountTable, &MountTable::changed, this, &MountManager::onMountTableChanged);
+    m_idleTimer.setSingleShot(true);
     connect(&m_idleTimer, &QTimer::timeout, this, &MountManager::checkIdle);
     m_shutdownTimer.setSingleShot(true);
     connect(&m_shutdownTimer, &QTimer::timeout, this, [this] {
@@ -94,7 +98,7 @@ void MountManager::applySettings()
     m_settings = m_services.loadSettings();
     m_idle.setTimeout(m_settings.settings.idleTimeout);
     m_idle.setWarnBeforeUnmount(m_settings.settings.warnBeforeUnmount);
-    m_idleTimer.start(m_settings.settings.checkInterval);
+    scheduleIdleCheck();
     Q_EMIT mountsChanged(); // e.g. ShowIcon changed
 }
 
@@ -131,7 +135,9 @@ void MountManager::requestMount(const QString &repository, const ParentWindow &p
             return;
         }
     }
-    m_settings = m_services.loadSettings();
+    // Re-read everything, not only what this mount needs: the idle tracker
+    // must not keep older timeout/warning settings than the mount.
+    applySettings();
     const QString base = m_settings.settings.baseDirectory;
     if (base.isEmpty()) {
         refuse(RequestError::NoBaseDirectory);
@@ -352,7 +358,11 @@ void MountManager::mounted(Mount &m)
         m.progress.reset();
     }
     m.flow.reset();
+    if (const auto entry = findMount(m_services.mountTable.entries(), m.mountPoint)) {
+        m.device = entry->device;
+    }
     m_idle.add(m.mountPoint);
+    scheduleIdleCheck();
     writeState();
     Q_EMIT mountsChanged();
     if (m_settings.settings.openAfterMount) {
@@ -431,7 +441,10 @@ void MountManager::unmount(const QString &mountPoint, const ParentWindow &parent
         return;
     }
     const std::array<pid_t, 1> ignore{m->process->pid()};
-    const std::vector<ProcessUse> users = m_services.processesUsing(mountPoint, ignore);
+    // Only what keeps the mount busy: a file manager merely showing it
+    // (an inotify watch) doesn't, and Unmount from Dolphin's own menu
+    // must not ask about Dolphin.
+    const std::vector<ProcessUse> users = m_services.processesUsing(mountPoint, ignore, std::nullopt);
     if (users.empty()) {
         beginUnmount(*m, false, std::move(reply));
         return;
@@ -503,6 +516,7 @@ std::optional<std::chrono::seconds> MountManager::idleRemaining(const QString &m
 void MountManager::keepMounted(const QString &mountPoint)
 {
     m_idle.keepMounted(mountPoint);
+    scheduleIdleCheck();
     if (Mount *m = findByMountPoint(mountPoint); m != nullptr && m->idleWarning) {
         m_services.notifier.close(*m->idleWarning);
         m->idleWarning.reset();
@@ -536,8 +550,11 @@ void MountManager::checkIdle()
         if (state != MountState::Mounted) {
             return true; // not ours to unmount now
         }
+        // A file manager showing the mount (an inotify watch on its device)
+        // counts as using it, as do open files and working directories.
         const std::array<pid_t, 1> ignore{m->process->pid()};
-        return !m_services.processesUsing(mountPoint, ignore).empty();
+        const std::optional<quint64> device = m->device != 0 ? std::optional{m->device} : std::nullopt;
+        return !m_services.processesUsing(mountPoint, ignore, device).empty();
     };
     for (const IdleTracker::Decision &decision : m_idle.check(isBusy, isPinned)) {
         Mount *m = findByMountPoint(decision.mountPoint);
@@ -550,7 +567,22 @@ void MountManager::checkIdle()
             keepMounted(mountPoint);
         });
     }
+    scheduleIdleCheck();
     Q_EMIT mountsChanged();
+}
+
+void MountManager::scheduleIdleCheck()
+{
+    std::chrono::milliseconds interval = m_settings.settings.checkInterval;
+    if (const auto next = m_idle.timeUntilNextAction()) {
+        interval = std::clamp(*next, minIdleCheckInterval, interval);
+    }
+    m_idleTimer.start(interval);
+}
+
+std::chrono::milliseconds MountManager::nextIdleCheck() const
+{
+    return m_idleTimer.intervalAsDuration();
 }
 
 void MountManager::cleanupLeftovers()

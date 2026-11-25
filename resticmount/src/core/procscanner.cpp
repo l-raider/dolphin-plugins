@@ -62,7 +62,22 @@ namespace
     });
 }
 
-[[nodiscard]] bool processUses(const QString &procDir, const QString &dir)
+/// Whether the inotify instance behind /proc/<pid>/fd/<fd> has a watch on
+/// @p device: its fdinfo has lines "inotify wd:1 ino:1a sdev:50 mask:...".
+[[nodiscard]] bool inotifyWatches(const QString &fdinfo, quint64 device)
+{
+    QFile info(fdinfo);
+    if (!info.open(QIODevice::ReadOnly)) {
+        return false;
+    }
+    const QByteArray wanted = "sdev:" + QByteArray::number(device, 16);
+    const QList<QByteArray> lines = info.readAll().split('\n');
+    return std::ranges::any_of(lines, [&wanted](const QByteArray &line) {
+        return line.startsWith("inotify ") && line.split(' ').contains(wanted);
+    });
+}
+
+[[nodiscard]] bool processUses(const QString &procDir, const QString &dir, std::optional<quint64> watchedDevice)
 {
     for (const auto *link : {"/cwd", "/root"}) {
         if (isSameOrBelow(linkTarget(procDir + QLatin1String(link)), dir)) {
@@ -71,7 +86,11 @@ namespace
     }
     const QDir fds(procDir + QLatin1String("/fd"));
     for (const QString &fd : fds.entryList(QDir::AllEntries | QDir::System | QDir::NoDotAndDotDot)) {
-        if (isSameOrBelow(linkTarget(fds.filePath(fd)), dir)) {
+        const QString target = linkTarget(fds.filePath(fd));
+        if (isSameOrBelow(target, dir)) {
+            return true;
+        }
+        if (watchedDevice && target == QLatin1String("anon_inode:inotify") && inotifyWatches(procDir + QLatin1String("/fdinfo/") + fd, *watchedDevice)) {
             return true;
         }
     }
@@ -93,7 +112,7 @@ namespace
 }
 } // namespace
 
-std::vector<ProcessUse> processesUsing(const QString &dir, std::span<const pid_t> ignore, const QString &procRoot)
+std::vector<ProcessUse> processesUsing(const QString &dir, std::span<const pid_t> ignore, const QString &procRoot, std::optional<quint64> watchedDevice)
 {
     std::vector<ProcessUse> users;
     const QDir root(procRoot);
@@ -103,7 +122,7 @@ std::vector<ProcessUse> processesUsing(const QString &dir, std::span<const pid_t
             continue;
         }
         const QString procDir = root.filePath(entry);
-        if (!processUses(procDir, dir)) {
+        if (!processUses(procDir, dir, watchedDevice)) {
             continue;
         }
         QFile comm(procDir + QLatin1String("/comm"));

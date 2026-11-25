@@ -123,6 +123,32 @@ private Q_SLOTS:
         QVERIFY(t.check(never, never).empty());
     }
 
+    void nextAction()
+    {
+        FakeClock clock;
+        IdleTracker t([&clock] {
+            return clock.now;
+        });
+        QVERIFY(!t.timeUntilNextAction()); // no timeout
+        t.setTimeout(30min);
+        QVERIFY(!t.timeUntilNextAction()); // no mounts
+        t.add(mp);
+        QCOMPARE(t.timeUntilNextAction(), std::optional<std::chrono::milliseconds>{29min}); // the warning
+        clock.now += 29min + 53s;
+        // A late check warns with 7 s left: the next action is 7 s away, not
+        // a whole check interval (the reported bug).
+        QCOMPARE(t.check(never, never).front().remaining, 7s);
+        QCOMPARE(t.timeUntilNextAction(), std::optional<std::chrono::milliseconds>{7s});
+        clock.now += 1h;
+        QCOMPARE(t.timeUntilNextAction(), std::optional<std::chrono::milliseconds>{0ms}); // overdue
+        t.setWarnBeforeUnmount(false);
+        t.keepMounted(mp);
+        QCOMPARE(t.timeUntilNextAction(), std::optional<std::chrono::milliseconds>{30min});
+        clock.now += 10min;
+        t.add(QStringLiteral("/m/b")); // the soonest of several
+        QCOMPARE(t.timeUntilNextAction(), std::optional<std::chrono::milliseconds>{20min});
+    }
+
     void defaultClock()
     {
         IdleTracker t;

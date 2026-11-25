@@ -218,6 +218,11 @@ public:
     FuseUnmounter unmounter{fakeFusermount, std::chrono::seconds{5}};
     RawSettings raw;
     std::vector<ProcessUse> busyUsers;
+    /// Processes that only watch the mount (inotify): busy for the idle
+    /// check (called with a device), not for unmounting.
+    std::vector<ProcessUse> watchingUsers;
+    /// The watchedDevice argument of each processesUsing() call.
+    std::vector<std::optional<quint64>> scannedDevices;
     QStringList savedResticPaths;
     std::chrono::steady_clock::time_point now{};
     std::chrono::milliseconds stopTimeout{3000};
@@ -264,8 +269,13 @@ public:
                     });
                 },
             .processesUsing =
-                [this](const QString &, std::span<const pid_t>) {
-                    return busyUsers;
+                [this](const QString &, std::span<const pid_t>, std::optional<quint64> watchedDevice) {
+                    scannedDevices.push_back(watchedDevice);
+                    std::vector<ProcessUse> users = busyUsers;
+                    if (watchedDevice) {
+                        users.insert(users.end(), watchingUsers.begin(), watchingUsers.end());
+                    }
+                    return users;
                 },
             .runtimeDir = runtime,
             .clock =

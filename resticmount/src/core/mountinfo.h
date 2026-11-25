@@ -5,6 +5,7 @@
 
 #include <QByteArray>
 #include <QString>
+#include <QtGlobal>
 
 #include <optional>
 #include <vector>
@@ -19,7 +20,13 @@ struct MountEntry {
     QString fsType;
     /// Mount source, e.g. "restic:8432716274" for a restic mount.
     QString source;
+    /// The filesystem's device in the kernel's internal encoding
+    /// ((major << 20) | minor), as /proc/<pid>/fdinfo shows it ("sdev:").
+    quint64 device = 0;
 };
+
+/// The kernel's internal device number for "major:minor" (0 if malformed).
+[[nodiscard]] quint64 kernelDevice(const QByteArray &majorMinor);
 
 /// The default location of the mount table.
 inline constexpr auto procSelfMountInfo = "/proc/self/mountinfo";

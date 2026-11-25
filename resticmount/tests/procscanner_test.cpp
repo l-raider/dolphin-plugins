@@ -98,6 +98,33 @@ private Q_SLOTS:
         QCOMPARE(users, expected);
     }
 
+    void inotifyWatches()
+    {
+        // A file manager showing a folder of the mount holds no open file in
+        // it, only an inotify watch on the mount's device (sdev 0x50 here).
+        QTemporaryDir tmp;
+        const QString root = tmp.path();
+        FakeProc dolphin(root, QStringLiteral("80"), QStringLiteral("dolphin"));
+        QDir(dolphin.dir()).mkdir(QStringLiteral("fdinfo"));
+        dolphin.link(QStringLiteral("fd/14"), QStringLiteral("anon_inode:inotify"));
+        dolphin.write(QStringLiteral("fdinfo/14"),
+                      "pos:\t0\nflags:\t02004000\nmnt_id:\t16\nino:\t1063\n"
+                      "inotify wd:2 ino:1a6f sdev:24 mask:fc6 ignored_mask:0 fhandle-bytes:8 fhandle-type:1 f_handle:6f1a\n"
+                      "inotify wd:b ino:1 sdev:50 mask:fc6 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:01\n");
+        FakeProc other(root, QStringLiteral("81"), QStringLiteral("plasmashell"));
+        QDir(other.dir()).mkdir(QStringLiteral("fdinfo"));
+        other.link(QStringLiteral("fd/9"), QStringLiteral("anon_inode:inotify"));
+        other.write(QStringLiteral("fdinfo/9"), "inotify wd:1 ino:1 sdev:500 mask:fc6\n"); // "sdev:50" must not match a prefix
+        FakeProc noInfo(root, QStringLiteral("82"), QStringLiteral("gone"));
+        noInfo.link(QStringLiteral("fd/3"), QStringLiteral("anon_inode:inotify")); // fdinfo unreadable
+
+        const std::vector<ProcessUse> watching{{.pid = 80, .name = QStringLiteral("dolphin")}};
+        QCOMPARE(processesUsing(mnt, {}, root, quint64{0x50}), watching);
+        // Without a device (the unmount check), watches don't count.
+        QVERIFY(processesUsing(mnt, {}, root).empty());
+        QVERIFY(processesUsing(mnt, {}, root, quint64{0x51}).empty());
+    }
+
     void realProc()
     {
         // Our own cwd is inside a temporary directory: the real /proc scan finds us.

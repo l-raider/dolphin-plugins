@@ -40,6 +40,7 @@ constexpr int octalEscapeLength = 4; // backslash + 3 digits
 }
 
 /// Field indexes before the " - " separator (see proc(5)).
+constexpr qsizetype deviceField = 2;
 constexpr qsizetype mountPointField = 4;
 constexpr qsizetype minFieldsBeforeSeparator = 6;
 } // namespace
@@ -59,9 +60,25 @@ std::vector<MountEntry> parseMountInfo(const QByteArray &text)
             .mountPoint = unescape(fields.at(mountPointField)),
             .fsType = QString::fromLatin1(fields.at(separatorIndex + 1)),
             .source = unescape(fields.at(separatorIndex + 2)),
+            .device = kernelDevice(fields.at(deviceField)),
         });
     }
     return table;
+}
+
+quint64 kernelDevice(const QByteArray &majorMinor)
+{
+    // The kernel's MKDEV(): 20 bits of minor number.
+    constexpr unsigned minorBits = 20U;
+    const QList<QByteArray> parts = majorMinor.split(':');
+    bool majorOk = false;
+    bool minorOk = false;
+    const quint64 major = parts.size() == 2 ? parts.at(0).toULongLong(&majorOk) : 0;
+    const quint64 minor = parts.size() == 2 ? parts.at(1).toULongLong(&minorOk) : 0;
+    if (!majorOk || !minorOk) {
+        return 0;
+    }
+    return (major << minorBits) | minor;
 }
 
 std::vector<MountEntry> readMountInfo(const QString &path)

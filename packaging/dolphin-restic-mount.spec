@@ -70,5 +70,11 @@ shows a tray icon while repositories are mounted and unmounts unused ones.
 %{_kf6_datadir}/config.kcfg/resticmountsettings.kcfg
 
 %changelog
+* Wed Nov 25 2026 lraider <lraider@lraider.eu> - 0.2.0-1
+- Idle unmount: a file manager showing the mount (inotify watch) counts as use
+- Idle unmount: checks are scheduled at the warning/unmount deadlines
+- Settings changed before a mount apply to its idle timing
+- Settings dialog opens big enough, without a Help button
+
 * Wed Nov 25 2026 lraider <lraider@lraider.eu> - 0.1.0-1
 - First package

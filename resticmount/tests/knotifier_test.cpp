@@ -127,6 +127,25 @@ private Q_SLOTS:
         notifier.close(12345);
     }
 
+    void dismissedByTheUser()
+    {
+        // The user closes "Mounting…" in Plasma: the daemon forgets it and
+        // doesn't close it again later.
+        KNotifier notifier;
+        const size_t before = m_server.shown.size();
+        const Notifier::Id id = notifier.mounting(QStringLiteral("/r/d"), [] { });
+        QVERIFY(QTest::qWaitFor([&] {
+            return m_server.shown.size() == before + 1;
+        }));
+        const uint serverId = m_server.shown.back().id;
+        Q_EMIT m_server.NotificationClosed(serverId, 2); // dismissed by the user
+        QTest::qWait(200);
+        const auto closedBefore = m_server.closed.size();
+        notifier.close(id);
+        QTest::qWait(200);
+        QCOMPARE(m_server.closed.size(), closedBefore);
+    }
+
     void lockedAction()
     {
         KNotifier notifier;

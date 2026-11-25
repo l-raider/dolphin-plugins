@@ -5,6 +5,7 @@
 
 #include <QString>
 
+#include <optional>
 #include <span>
 #include <vector>
 
@@ -31,8 +32,17 @@ struct ProcessUse {
  * user's own processes can use them, and those are all readable: the scan is
  * complete for our purpose.
  *
+ * With @p watchedDevice, a process also counts when it has an inotify watch
+ * on that filesystem (/proc/<pid>/fdinfo "sdev:", see MountEntry::device):
+ * that is how a file manager showing a folder of the mount looks, at any
+ * depth (Dolphin holds no open file there, verified 2026-11-25). Watches
+ * don't keep a mount busy for unmounting, so leave it out for that check.
+ *
  * Result sorted by pid.
  */
-[[nodiscard]] std::vector<ProcessUse> processesUsing(const QString &dir, std::span<const pid_t> ignore = {}, const QString &procRoot = QStringLiteral("/proc"));
+[[nodiscard]] std::vector<ProcessUse> processesUsing(const QString &dir,
+                                                     std::span<const pid_t> ignore = {},
+                                                     const QString &procRoot = QStringLiteral("/proc"),
+                                                     std::optional<quint64> watchedDevice = std::nullopt);
 
 } // namespace resticmount

@@ -92,6 +92,19 @@ private Q_SLOTS:
         QVERIFY(!findMount(table, QStringLiteral("/other")));
     }
 
+    void devices()
+    {
+        // The kernel's internal encoding, as /proc/<pid>/fdinfo prints "sdev:".
+        QCOMPARE(kernelDevice("0:80"), quint64{0x50});
+        QCOMPARE(kernelDevice("259:3"), (quint64{259} << 20) | 3);
+        QCOMPARE(kernelDevice("x"), quint64{0});
+        QCOMPARE(kernelDevice("1:y"), quint64{0});
+        QCOMPARE(kernelDevice("z:1"), quint64{0});
+        QCOMPARE(kernelDevice("1:2:3"), quint64{0});
+        const auto table = parseMountInfo("34 63 0:79 / /tmp/r/mnt ro - fuse restic:1 ro\n");
+        QCOMPARE(table.at(0).device, quint64{0x4f});
+    }
+
     void sameOrBelow()
     {
         QVERIFY(isSameOrBelow(QStringLiteral("/a/b"), QStringLiteral("/a/b")));

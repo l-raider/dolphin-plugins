@@ -86,3 +86,14 @@ set_tests_properties(daemon_activation_test PROPERTIES
     SKIP_RETURN_CODE 77
     FIXTURES_REQUIRED restic_fixtures
     ENVIRONMENT "RESTICMOUNT_TEST_DIR=${RESTICMOUNT_TEST_DIR}")
+
+# Idle unmount end to end on real time (real daemon, restic, FUSE, Dolphin).
+add_test(NAME idle_e2e_test
+    COMMAND ${DOLPHIN_PLUGINS_RUN_ISOLATED} ${CMAKE_CURRENT_SOURCE_DIR}/idle_e2e_test.sh
+        $<TARGET_FILE:${RESTICMOUNT_DAEMON_NAME}>)
+set_tests_properties(idle_e2e_test PROPERTIES
+    TIMEOUT 600
+    LABELS "integration;slow"
+    SKIP_RETURN_CODE 77
+    FIXTURES_REQUIRED restic_fixtures
+    ENVIRONMENT "RESTICMOUNT_TEST_DIR=${RESTICMOUNT_TEST_DIR}")

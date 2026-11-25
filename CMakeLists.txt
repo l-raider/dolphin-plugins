@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 cmake_minimum_required(VERSION 3.22)
-project(dolphin-plugins VERSION 0.1.0 LANGUAGES CXX)
+project(dolphin-plugins VERSION 0.2.0 LANGUAGES CXX)
 
 # API floor: Debian 13 ships KF 6.13 and Qt 6.8. Never use newer APIs without
 # a version check.

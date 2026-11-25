@@ -92,8 +92,8 @@ int main(int argc, char **argv)
                 return checkResticBinary(configured);
             },
         .processesUsing =
-            [](const QString &dir, std::span<const pid_t> ignore) {
-                return processesUsing(dir, ignore);
+            [](const QString &dir, std::span<const pid_t> ignore, std::optional<quint64> watchedDevice) {
+                return processesUsing(dir, ignore, QStringLiteral("/proc"), watchedDevice);
             },
         .runtimeDir = runtimeDir,
     });

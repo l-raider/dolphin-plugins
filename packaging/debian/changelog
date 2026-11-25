@@ -1,3 +1,13 @@
+dolphin-restic-mount (0.2.0) trixie; urgency=medium
+
+  * Idle unmount: a file manager showing the mount (inotify watch) counts as
+    use.
+  * Idle unmount: checks are scheduled at the warning/unmount deadlines.
+  * Settings changed before a mount apply to its idle timing.
+  * Settings dialog opens big enough, without a Help button.
+
+ -- lraider <lraider@lraider.eu>  Wed, 25 Nov 2026 19:26:21 +0100
+
 dolphin-restic-mount (0.1.0) trixie; urgency=medium
 
   * First package.

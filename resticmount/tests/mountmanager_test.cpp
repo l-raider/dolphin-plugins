@@ -475,6 +475,83 @@ private Q_SLOTS:
         QVERIFY(!f.isMountedInTable(*mp));
     }
 
+    void fileManagerViewingKeepsTheMount()
+    {
+        // The reported bug: a Dolphin window showing the mount (it holds an
+        // inotify watch, no open file) didn't count as using it.
+        Fixture f;
+        f.raw.idleTimeoutMinutes = 1;
+        f.create();
+        const auto mp = f.mount(f.makeRepo(QStringLiteral("viewed")));
+        QVERIFY(mp);
+        f.watchingUsers = {ProcessUse{.pid = 77, .name = QStringLiteral("dolphin")}};
+        f.now += 1h;
+        f.manager->checkIdle();
+        QVERIFY(!f.notifier.has(QStringLiteral("idleWarning")));
+        QCOMPARE(f.manager->mounts().at(0).state, MountState::Mounted);
+        // The idle check asked about the mount's device (fake restic: 0:99).
+        QCOMPARE(f.scannedDevices.back(), std::optional<quint64>{99});
+        // Unmounting while Dolphin shows it: not "busy" (a watch doesn't
+        // block unmounting), no question asked.
+        QVERIFY(f.unmount(*mp));
+        QVERIFY(f.ui.busyRequests.empty());
+        QCOMPARE(f.scannedDevices.back(), std::nullopt);
+    }
+
+    void idleChecksAreScheduledAtDeadlines()
+    {
+        Fixture f;
+        f.raw.idleTimeoutMinutes = 2;
+        f.raw.checkIntervalSeconds = 90;
+        f.create();
+        QCOMPARE(f.manager->nextIdleCheck(), std::chrono::milliseconds{90s}); // nothing mounted
+        const auto mp = f.mount(f.makeRepo(QStringLiteral("sched")));
+        QVERIFY(mp);
+        // The warning is due after 60 s: checked then, not after 90 s.
+        QCOMPARE(f.manager->nextIdleCheck(), std::chrono::milliseconds{60s});
+        // A late check (e.g. after suspend) warns with 7 s left and comes
+        // back after 7 s, not a whole interval later (the reported bug).
+        f.now += 113s;
+        f.manager->checkIdle();
+        QCOMPARE(f.notifier.events.back().kind, QStringLiteral("idleWarning"));
+        QCOMPARE(f.notifier.events.back().details, QStringLiteral("7"));
+        QCOMPARE(f.manager->nextIdleCheck(), std::chrono::milliseconds{7s});
+        f.manager->keepMounted(*mp); // reset: the warning is 60 s away again
+        QCOMPARE(f.manager->nextIdleCheck(), std::chrono::milliseconds{60s});
+        f.now += 1h; // overdue: never sooner than the minimum
+        f.manager->checkIdle();
+        QVERIFY(f.manager->nextIdleCheck() >= MountManager::minIdleCheckInterval);
+        QVERIFY(waitFor([&] {
+            return f.manager->mounts().empty();
+        }));
+    }
+
+    void idleTimerFiresByItself()
+    {
+        // No manual checkIdle(): the timer warns and unmounts on its own.
+        Fixture f;
+        f.raw.idleTimeoutMinutes = 1;
+        f.raw.checkIntervalSeconds = 5;
+        f.create();
+        QVERIFY(f.mount(f.makeRepo(QStringLiteral("timer"))));
+        f.now += 2min;
+        QVERIFY(waitFor(
+            [&] {
+                return f.manager->mounts().empty();
+            },
+            15000));
+    }
+
+    void settingsChangedBeforeAMountApplyToIdle()
+    {
+        // A Mount request re-reads all settings: the idle timeout too.
+        Fixture f;
+        f.create(); // 30 min default
+        f.raw.idleTimeoutMinutes = 1;
+        const auto mp = f.mount(f.makeRepo(QStringLiteral("late-config")));
+        QCOMPARE(f.manager->idleRemaining(*mp), std::optional{std::chrono::seconds{60}});
+    }
+
     void idleCheckSkipsMountsInProgress()
     {
         Fixture f;

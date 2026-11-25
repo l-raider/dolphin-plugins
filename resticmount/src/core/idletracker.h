@@ -61,6 +61,14 @@ public:
     /// Time left until @p mountPoint is unmounted, if idle unmount applies.
     [[nodiscard]] std::optional<std::chrono::seconds> remaining(const QString &mountPoint) const;
 
+    /**
+     * Time until the next warning or unmount is due, if every mount stays
+     * idle (zero when one is due now); nullopt when nothing is pending. The
+     * daemon checks again then, rather than only every check interval: a
+     * warning "unmounting in 60 s" must not be followed by a longer wait.
+     */
+    [[nodiscard]] std::optional<std::chrono::milliseconds> timeUntilNextAction() const;
+
 private:
     struct Entry {
         std::chrono::steady_clock::time_point lastActive;

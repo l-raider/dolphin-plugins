@@ -39,8 +39,10 @@ struct ManagerServices {
     std::function<void(const QString &path)> saveResticExecutable;
     /// checkResticBinary() with the configured value.
     std::function<std::expected<ResticBinary, BinaryError>(const QString &configured)> checkBinary;
-    /// processesUsing() (the /proc root is replaced in tests).
-    std::function<std::vector<ProcessUse>(const QString &dir, std::span<const pid_t> ignore)> processesUsing;
+    /// processesUsing() (the /proc root is replaced in tests). With a device,
+    /// inotify watches on it count too (idle check); without, only what keeps
+    /// the mount busy (unmount check).
+    std::function<std::vector<ProcessUse>(const QString &dir, std::span<const pid_t> ignore, std::optional<quint64> watchedDevice)> processesUsing;
     /// $XDG_RUNTIME_DIR (for the state file).
     QString runtimeDir;
     IdleTracker::Clock clock = &std::chrono::steady_clock::now;
@@ -97,6 +99,12 @@ public:
     /// Runs the idle check now (the timer calls this).
     void checkIdle();
 
+    /// When the next idle check is due (for tests).
+    [[nodiscard]] std::chrono::milliseconds nextIdleCheck() const;
+
+    /// The shortest time between two idle checks.
+    static constexpr std::chrono::milliseconds minIdleCheckInterval{1000};
+
 Q_SIGNALS:
     void mountsChanged();
     /// The last mount went away.
@@ -118,6 +126,9 @@ private:
     void removeMount(Mount &m);
     void cleanupMountPoint(const QString &mountPoint);
     void writeState();
+    /// Starts the idle timer for the next warning/unmount deadline, at most
+    /// one check interval away.
+    void scheduleIdleCheck();
     void requestMount(const QString &repository, const ParentWindow &parent, bool noLock, Reply reply);
 
     /// The mount for @p repository if it still is the one with @p id.

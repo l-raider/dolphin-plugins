@@ -60,6 +60,8 @@ public:
     FakeOpener opener;
     FuseUnmounter unmounter;
     RawSettings raw;
+    /// Added to the real clock, to move idle time forward.
+    std::chrono::steady_clock::duration skew{};
     std::unique_ptr<MountManager> manager;
 
     RealFixture()
@@ -82,10 +84,14 @@ public:
                     return checkResticBinary(configured);
                 },
             .processesUsing =
-                [](const QString &dir, std::span<const pid_t> ignore) {
-                    return processesUsing(dir, ignore);
+                [](const QString &dir, std::span<const pid_t> ignore, std::optional<quint64> watchedDevice) {
+                    return processesUsing(dir, ignore, QStringLiteral("/proc"), watchedDevice);
                 },
             .runtimeDir = runtime,
+            .clock =
+                [this] {
+                    return std::chrono::steady_clock::now() + skew;
+                },
         });
     }
     ~RealFixture()
@@ -353,6 +359,61 @@ private Q_SLOTS:
             },
             90000));
         QVERIFY(f.unmount(*mp));
+    }
+
+    void dolphinViewingKeepsTheMount()
+    {
+        // The reported bug, with the real Dolphin: a window showing a folder
+        // deep inside the mount (an inotify watch, no open file) must keep it
+        // mounted; once Dolphin is gone, the mount is idle.
+        const QString dolphin = QStandardPaths::findExecutable(QStringLiteral("dolphin"));
+        if (dolphin.isEmpty()) {
+            QSKIP("dolphin is not installed");
+        }
+        RealFixture f;
+        f.raw.idleTimeoutMinutes = 1;
+        const auto mp = f.mount(repoPath(QStringLiteral("nopw")));
+        QVERIFY(mp);
+        // A folder a few levels deep (the iterator is closed again: an open
+        // directory in the mount would itself count as using it).
+        const QString deep = [&mp] {
+            QDirIterator dirs(*mp + QStringLiteral("/snapshots/latest"), QDir::Dirs | QDir::NoDotAndDotDot, QDirIterator::Subdirectories);
+            QString found;
+            for (int i = 0; i < 4 && dirs.hasNext(); ++i) {
+                found = dirs.next();
+            }
+            return found;
+        }();
+        QVERIFY(!deep.isEmpty());
+
+        QProcess viewer;
+        viewer.start(dolphin, {QStringLiteral("--new-window"), deep});
+        QVERIFY(viewer.waitForStarted());
+        const quint64 device = findMount(readMountInfo(), *mp)->device;
+        QVERIFY(QTest::qWaitFor(
+            [&] {
+                const auto users = processesUsing(*mp, {}, QStringLiteral("/proc"), device);
+                return std::ranges::any_of(users, [&viewer](const ProcessUse &u) {
+                    return u.pid == static_cast<pid_t>(viewer.processId());
+                });
+            },
+            20000));
+        f.skew += std::chrono::hours{1};
+        f.manager->checkIdle();
+        QVERIFY(!f.notifier.has(QStringLiteral("idleWarning")));
+        QCOMPARE(f.manager->mounts().at(0).state, MountState::Mounted);
+
+        viewer.kill();
+        viewer.waitForFinished();
+        f.skew += std::chrono::minutes{2};
+        f.manager->checkIdle();
+        const bool gone = QTest::qWaitFor(
+            [&f] {
+                return f.manager->mounts().empty();
+            },
+            30000);
+        QVERIFY(gone);
+        QVERIFY(!f.isMounted(*mp));
     }
 
     void manySnapshots()
