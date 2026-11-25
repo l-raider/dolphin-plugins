@@ -8,6 +8,8 @@
 
 #include <KConfigDialog>
 
+#include <QSize>
+
 #include <functional>
 #include <memory>
 
@@ -45,6 +47,8 @@ class SettingsDialog final : public KConfigDialog
 public:
     /// The KConfigDialog name (one instance at a time).
     static constexpr auto dialogName = "settings";
+    /// The size the dialog opens with (larger if its contents need it).
+    static constexpr QSize defaultSize{760, 540};
 
     struct Services {
         PasswordStore &passwords;

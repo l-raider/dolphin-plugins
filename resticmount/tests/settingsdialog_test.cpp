@@ -16,6 +16,8 @@
 #include <QLineEdit>
 #include <QMessageBox>
 #include <QPushButton>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QSpinBox>
 #include <QStandardPaths>
 
@@ -141,6 +143,29 @@ private Q_SLOTS:
         f.button(QDialogButtonBox::Cancel)->click();
         QCOMPARE(loadSettings(KSharedConfig::openConfig(QString::fromLatin1(configFileName)), QStringLiteral("/run/x")).settings.idleTimeout,
                  std::chrono::minutes{30});
+    }
+
+    void sizeAndButtons()
+    {
+        DialogFixture f;
+        QVERIFY(f.dialog->width() >= SettingsDialog::defaultSize.width());
+        QVERIFY(f.dialog->height() >= SettingsDialog::defaultSize.height());
+        QVERIFY(!f.button(QDialogButtonBox::Help)); // no handbook
+        QVERIFY(f.button(QDialogButtonBox::Ok) && f.button(QDialogButtonBox::Apply) && f.button(QDialogButtonBox::Cancel)
+                && f.button(QDialogButtonBox::RestoreDefaults));
+        // No page needs a vertical scroll bar at that size (once laid out),
+        // while a too-small dialog does (so the check can fail).
+        const auto scrollBarShown = [&f] {
+            QCoreApplication::processEvents();
+            const auto areas = f.dialog->findChildren<QScrollArea *>();
+            return std::ranges::any_of(areas, [](const QScrollArea *area) {
+                return area->verticalScrollBar()->isVisible();
+            });
+        };
+        QVERIFY(QTest::qWaitForWindowExposed(f.dialog.get()));
+        QVERIFY(!scrollBarShown());
+        f.dialog->resize(300, 200);
+        QVERIFY(QTest::qWaitFor(scrollBarShown));
     }
 
     void validation()

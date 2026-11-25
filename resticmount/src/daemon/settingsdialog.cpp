@@ -83,6 +83,15 @@ SettingsDialog::SettingsDialog(KCoreConfigSkeleton *config, Services services, Q
     m_passwords->setupUi(passwords);
     addPage(passwords, i18nc("@title:tab", "Passwords"), QStringLiteral("kwalletmanager"));
 
+    // There is no handbook: no Help button. (Only remove it: replacing the
+    // standard buttons would cut KConfigDialog's connections to the others.)
+    if (QPushButton *help = buttonBox()->button(QDialogButtonBox::Help)) {
+        buttonBox()->removeButton(help);
+        delete help;
+    }
+    // Big enough that no page needs scroll bars and labels don't wrap early.
+    resize(sizeHint().expandedTo(defaultSize));
+
     connect(m_mounting->browseBase, &QPushButton::clicked, this, [this] {
         const QString current = m_mounting->kcfg_BaseDirectory->text();
         const QString dir = m_services.pickFolder(this, current.isEmpty() ? runtimeDirectory(m_services.runtimeDir) : current);
