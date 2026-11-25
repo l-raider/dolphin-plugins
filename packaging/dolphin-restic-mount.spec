@@ -70,6 +70,18 @@ shows a tray icon while repositories are mounted and unmounts unused ones.
 %{_kf6_datadir}/config.kcfg/resticmountsettings.kcfg
 
 %changelog
+* Wed Nov 25 2026 lraider <lraider@lraider.eu> - 0.2.1-1
+- Mount points are built on the resolved base folder (symlinked BaseDirectory hung)
+- A second daemon instance no longer unmounts the running one's mounts
+- Startup cleanup only touches mounts from the old state file
+- A cancelled mount is never reported as mounted
+- Cancel and logout stop a mounting restic with SIGINT (no stale lock)
+- TimeoutMinutes is limited to one week (overflow)
+- The idle warning closes when the mount is used again
+- The busy-unmount dialog lists programs on separate lines
+- The settings dialog title shows the version
+- The tray menu no longer has the one-shot "Keep Mounted" item
+
 * Wed Nov 25 2026 lraider <lraider@lraider.eu> - 0.2.0-1
 - Idle unmount: a file manager showing the mount (inotify watch) counts as use
 - Idle unmount: checks are scheduled at the warning/unmount deadlines

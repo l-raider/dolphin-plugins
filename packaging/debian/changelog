@@ -1,3 +1,19 @@
+dolphin-restic-mount (0.2.1) trixie; urgency=medium
+
+  * Mount points are built on the resolved base folder (symlinked
+    BaseDirectory hung).
+  * A second daemon instance no longer unmounts the running one's mounts.
+  * Startup cleanup only touches mounts from the old state file.
+  * A cancelled mount is never reported as mounted.
+  * Cancel and logout stop a mounting restic with SIGINT (no stale lock).
+  * TimeoutMinutes is limited to one week (overflow).
+  * The idle warning closes when the mount is used again.
+  * The busy-unmount dialog lists programs on separate lines.
+  * The settings dialog title shows the version.
+  * The tray menu no longer has the one-shot "Keep Mounted" item.
+
+ -- lraider <lraider@lraider.eu>  Wed, 25 Nov 2026 21:10:45 +0100
+
 dolphin-restic-mount (0.2.0) trixie; urgency=medium
 
   * Idle unmount: a file manager showing the mount (inotify watch) counts as
