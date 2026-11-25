@@ -99,6 +99,18 @@ int main(int argc, char **argv)
             },
         .runtimeDir = runtimeDir,
     });
+
+    // Own the D-Bus name before touching any mount: a second instance (e.g.
+    // started by hand) must exit here, not "clean up" the running daemon's
+    // mounts. Calls are only handled once the event loop runs, after the
+    // cleanup below.
+    QDBusConnection bus = QDBusConnection::sessionBus();
+    DBusService service(manager);
+    if (!bus.registerObject(QString::fromLatin1(dbusObjectPath), &service, QDBusConnection::ExportAllSlots)
+        || !bus.registerService(QString::fromLatin1(dbusServiceName))) {
+        qWarning("dolphin-restic-mountd: can't register %s on the session bus (already running?)", dbusServiceName);
+        return 1;
+    }
     manager.cleanupLeftovers();
 
     Lifetime lifetime;
@@ -140,7 +152,6 @@ int main(int argc, char **argv)
     });
     QObject::connect(&manager, &MountManager::shutdownFinished, &app, &QApplication::quit);
 
-    QDBusConnection bus = QDBusConnection::sessionBus();
     QObject::connect(&lifetime, &Lifetime::quitRequested, &app, [&bus] {
         qInfo("dolphin-restic-mountd: nothing mounted, quitting");
         // Release the name first: a Mount call arriving now starts a new daemon.
@@ -148,11 +159,5 @@ int main(int argc, char **argv)
         QApplication::quit();
     });
 
-    DBusService service(manager);
-    if (!bus.registerObject(QString::fromLatin1(dbusObjectPath), &service, QDBusConnection::ExportAllSlots)
-        || !bus.registerService(QString::fromLatin1(dbusServiceName))) {
-        qWarning("dolphin-restic-mountd: can't register %s on the session bus (already running?)", dbusServiceName);
-        return 1;
-    }
     return QApplication::exec();
 }

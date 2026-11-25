@@ -56,6 +56,13 @@ grep -q '"mounted"' "$XDG_RUNTIME_DIR/dolphin-restic-mount/mounts.json" || fail 
 call ListMounts | grep -qF "$mp" || fail "ListMounts doesn't list $mp"
 out=$(call Mount string:"$repo" string: string:)
 grep -q "Error.AlreadyMounted" <<<"$out" || fail "second Mount: $out"
+# A second daemon started by hand (e.g. to watch its log) must leave the
+# running one's mounts alone and exit (review finding 2: it unmounted them).
+timeout 30 "$daemon" >/dev/null 2>&1
+[[ $? == 1 ]] || fail "a second daemon didn't exit with 'already running'"
+mounted "$mp" || fail "a second daemon unmounted the first one's mount"
+grep -q '"mounted"' "$XDG_RUNTIME_DIR/dolphin-restic-mount/mounts.json" || fail "a second daemon emptied the state file"
+call ListMounts | grep -qF "$mp" || fail "the first daemon lost its mount"
 out=$(call Unmount string:"$mp" string: string:) || fail "Unmount: $out"
 mounted "$mp" && fail "still mounted after Unmount"
 [[ -e $mp ]] && fail "mount point not removed"
