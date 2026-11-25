@@ -90,8 +90,9 @@ public:
     virtual void close(Id id) = 0;
     /// "Wrong password" after the last dialog.
     virtual void wrongPassword(const QString &repository) = 0;
-    /// Locked or read-only repository, with "Mount without lock".
-    virtual void locked(const QString &repository, const QString &details, std::function<void()> onMountWithoutLock) = 0;
+    /// Locked or read-only repository, with "Mount without lock". @p onClosed
+    /// runs when the notification is gone (its action can't be used then).
+    virtual void locked(const QString &repository, const QString &details, std::function<void()> onMountWithoutLock, std::function<void()> onClosed) = 0;
     /// Any other restic error.
     virtual void resticError(const QString &repository, const QString &details) = 0;
     /// Mounted with --no-lock because restic can't lock where it is.

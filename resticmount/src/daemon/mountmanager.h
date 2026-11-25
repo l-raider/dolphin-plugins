@@ -51,6 +51,9 @@ struct ManagerServices {
     IdleTracker::Clock clock = &std::chrono::steady_clock::now;
     /// How long restic gets to exit after SIGINT before it is killed.
     std::chrono::milliseconds stopTimeout{10000};
+    /// How long an open "Mount without lock" offer keeps the daemon running
+    /// at most (if the notification server never reports it closed).
+    std::chrono::milliseconds lockOfferTimeout{std::chrono::minutes{10}};
 };
 
 /**
@@ -96,7 +99,8 @@ public:
     /// then emits shutdownFinished(). New requests are refused.
     void shutdown();
 
-    /// Nothing mounted and nothing in progress.
+    /// Nothing mounted, nothing in progress, and no "Mount without lock"
+    /// notification waiting for a click.
     [[nodiscard]] bool isIdle() const;
 
     /// Runs the idle check now (the timer calls this).
@@ -148,6 +152,8 @@ private:
     QTimer m_shutdownTimer;
     std::map<QString, std::unique_ptr<Mount>> m_mounts;
     quint64 m_nextId = 1;
+    /// Shown "Mount without lock" notifications (they keep the daemon alive).
+    int m_openLockOffers = 0;
     bool m_shuttingDown = false;
 };
 

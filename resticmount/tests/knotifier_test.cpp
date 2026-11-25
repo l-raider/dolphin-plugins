@@ -55,6 +55,11 @@ public Q_SLOTS:
         closed << id;
         Q_EMIT NotificationClosed(id, 3);
     }
+    /// The server lets a notification expire (as Plasma does).
+    void expire(uint id)
+    {
+        Q_EMIT NotificationClosed(id, 1);
+    }
     QStringList GetCapabilities()
     {
         return {QStringLiteral("actions"), QStringLiteral("body"), QStringLiteral("body-markup"), QStringLiteral("persistence")};
@@ -192,10 +197,17 @@ private Q_SLOTS:
     {
         KNotifier notifier;
         int clicked = 0;
+        int closed = 0;
         const size_t before = m_server.shown.size();
-        notifier.locked(QStringLiteral("/r/l"), QStringLiteral("already locked"), [&clicked] {
-            ++clicked;
-        });
+        notifier.locked(
+            QStringLiteral("/r/l"),
+            QStringLiteral("already locked"),
+            [&clicked] {
+                ++clicked;
+            },
+            [&closed] {
+                ++closed;
+            });
         QVERIFY(QTest::qWaitFor([&] {
             return m_server.shown.size() == before + 1;
         }));
@@ -206,6 +218,14 @@ private Q_SLOTS:
             },
             [&clicked] {
                 return clicked >= 1;
+            }));
+        // The server lets it expire: reported, so the daemon can quit.
+        QVERIFY(sendUntil(
+            [&] {
+                m_server.expire(serverId);
+            },
+            [&closed] {
+                return closed >= 1;
             }));
     }
 

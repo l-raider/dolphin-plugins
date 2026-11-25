@@ -74,11 +74,12 @@ void KNotifier::wrongPassword(const QString &repository)
         ->sendEvent();
 }
 
-void KNotifier::locked(const QString &repository, const QString &details, std::function<void()> onMountWithoutLock)
+void KNotifier::locked(const QString &repository, const QString &details, std::function<void()> onMountWithoutLock, std::function<void()> onClosed)
 {
     KNotification *n = send(QStringLiteral("locked"), i18nc("@title", "Repository Locked"), repository + QLatin1Char('\n') + details, false);
     KNotificationAction *action = n->addAction(i18nc("@action:button", "Mount without Lock"));
     QObject::connect(action, &KNotificationAction::activated, &m_context, std::move(onMountWithoutLock));
+    QObject::connect(n, &KNotification::closed, &m_context, std::move(onClosed));
     n->sendEvent();
 }
 

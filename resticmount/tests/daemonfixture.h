@@ -147,6 +147,7 @@ public:
     std::vector<Id> closed;
     std::map<Id, std::function<void()>> actions;
     std::function<void()> lockAction;
+    std::function<void()> lockClosed;
     Id next = 1;
 
     [[nodiscard]] Id mounting(const QString &repository, std::function<void()> onCancel) override
@@ -163,10 +164,11 @@ public:
     {
         events.push_back({QStringLiteral("wrongPassword"), repository, {}});
     }
-    void locked(const QString &repository, const QString &details, std::function<void()> onMountWithoutLock) override
+    void locked(const QString &repository, const QString &details, std::function<void()> onMountWithoutLock, std::function<void()> onClosed) override
     {
         events.push_back({QStringLiteral("locked"), repository, details});
         lockAction = std::move(onMountWithoutLock);
+        lockClosed = std::move(onClosed);
     }
     void resticError(const QString &repository, const QString &details) override
     {
@@ -232,6 +234,7 @@ public:
     bool canLock = true;
     std::chrono::steady_clock::time_point now{};
     std::chrono::milliseconds stopTimeout{3000};
+    std::chrono::milliseconds lockOfferTimeout{std::chrono::minutes{10}};
     std::unique_ptr<MountManager> manager;
 
     Fixture()
@@ -293,6 +296,7 @@ public:
                     return now;
                 },
             .stopTimeout = stopTimeout,
+            .lockOfferTimeout = lockOfferTimeout,
         };
     }
 

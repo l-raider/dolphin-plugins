@@ -241,12 +241,50 @@ private Q_SLOTS:
         QCOMPARE(f.mount(repo).error(), RequestError::ResticFailed);
         QVERIFY(f.notifier.has(QStringLiteral("locked")));
         QVERIFY(f.notifier.events.back().details.contains(QStringLiteral("already locked")));
+        // Nothing is mounted, but the daemon must stay for the button.
+        QVERIFY(f.manager->mounts().empty());
+        QVERIFY(!f.manager->isIdle());
         // "Mount without lock" from the notification.
         f.notifier.lockAction();
         QVERIFY(waitFor([&] {
             return !f.manager->mounts().empty() && f.manager->mounts()[0].state == MountState::Mounted;
         }));
         QVERIFY(f.control(QStringLiteral("calls")).contains("--no-lock"));
+        // The notification closing afterwards changes nothing.
+        f.notifier.lockClosed();
+        QVERIFY(!f.manager->isIdle());
+    }
+
+    void lockOfferKeepsTheDaemonUntilClosed()
+    {
+        Fixture f;
+        f.create();
+        f.setControl(QStringLiteral("mode"), "locked");
+        QCOMPARE(f.mount(f.makeRepo(QStringLiteral("offer"))).error(), RequestError::ResticFailed);
+        QVERIFY(!f.manager->isIdle());
+        QSignalSpy changed(f.manager.get(), &MountManager::mountsChanged);
+        f.notifier.lockClosed(); // dismissed or expired: the button is gone
+        QVERIFY(f.manager->isIdle());
+        QCOMPARE(changed.size(), 1); // tells Lifetime
+        f.notifier.lockClosed(); // reported twice: counted once
+        QCOMPARE(changed.size(), 1);
+    }
+
+    void lockOfferTimesOut()
+    {
+        // A server that never reports the notification closed can't keep
+        // the daemon running for ever.
+        Fixture f;
+        f.lockOfferTimeout = std::chrono::milliseconds{200};
+        f.create();
+        f.setControl(QStringLiteral("mode"), "locked");
+        QCOMPARE(f.mount(f.makeRepo(QStringLiteral("forgotten"))).error(), RequestError::ResticFailed);
+        QVERIFY(!f.manager->isIdle());
+        QVERIFY(waitFor([&] {
+            return f.manager->isIdle();
+        }));
+        f.notifier.lockClosed(); // after the timeout: harmless
+        QVERIFY(f.manager->isIdle());
     }
 
     void readOnlyRepositoryOffersMountWithoutLock()

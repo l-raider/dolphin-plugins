@@ -31,7 +31,7 @@ public:
     [[nodiscard]] Id mounting(const QString &repository, std::function<void()> onCancel) override;
     void close(Id id) override;
     void wrongPassword(const QString &repository) override;
-    void locked(const QString &repository, const QString &details, std::function<void()> onMountWithoutLock) override;
+    void locked(const QString &repository, const QString &details, std::function<void()> onMountWithoutLock, std::function<void()> onClosed) override;
     void resticError(const QString &repository, const QString &details) override;
     void mountedWithoutLock(const QString &repository) override;
     void unexpectedUnmount(const QString &repository) override;

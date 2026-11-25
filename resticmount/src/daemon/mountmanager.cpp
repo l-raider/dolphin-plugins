@@ -15,9 +15,11 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QPointer>
 
 #include <algorithm>
 #include <array>
+#include <memory>
 #include <utility>
 
 namespace resticmount
@@ -359,9 +361,26 @@ void MountManager::onProcessFinished(Mount &m, int exitCode, bool crashed)
     if (isLockFailure(exit, errorOutput) && !m.noLock) {
         const QString repo = m.repository;
         const ParentWindow parent = m.parent;
-        m_services.notifier.locked(repo, details, [this, repo, parent] {
-            requestMount(repo, parent, true, {});
-        });
+        // The button only works while the daemon runs: the notification
+        // keeps it running until it closes (at most lockOfferTimeout).
+        ++m_openLockOffers;
+        const auto release = [self = QPointer<MountManager>(this), done = std::make_shared<bool>(false)] {
+            if (*done || !self) {
+                return;
+            }
+            *done = true;
+            --self->m_openLockOffers;
+            Q_EMIT self->mountsChanged();
+        };
+        QTimer::singleShot(m_services.lockOfferTimeout, this, release);
+        m_services.notifier.locked(
+            repo,
+            details,
+            [this, repo, parent, release] {
+                requestMount(repo, parent, true, {});
+                release();
+            },
+            release);
     } else {
         m_services.notifier.resticError(m.repository, details);
     }
@@ -675,7 +694,7 @@ void MountManager::shutdown()
 
 bool MountManager::isIdle() const
 {
-    return m_mounts.empty();
+    return m_mounts.empty() && m_openLockOffers == 0;
 }
 
 void MountManager::writeState()
