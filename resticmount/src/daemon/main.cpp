@@ -129,10 +129,6 @@ int main(int argc, char **argv)
                                           SettingsDialog::Services{
                                               .passwords = passwords,
                                               .runtimeDir = runtimeDir,
-                                              .checkBinary =
-                                                  [](const QString &configured) {
-                                                      return checkResticBinary(configured);
-                                                  },
                                           });
         dialog->setAttribute(Qt::WA_DeleteOnClose);
         lifetime.hold();

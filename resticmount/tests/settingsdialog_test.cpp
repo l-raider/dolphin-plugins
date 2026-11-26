@@ -48,6 +48,8 @@ struct DialogFixture {
     QStringList filePicks;
     QStringList folderPicks;
     bool resticInPath = true;
+    /// Every `restic version` the dialog ran.
+    QStringList versionRuns;
     std::unique_ptr<SettingsDialog> dialog;
 
     DialogFixture()
@@ -57,11 +59,14 @@ struct DialogFixture {
                                                   SettingsDialog::Services{
                                                       .passwords = store,
                                                       .runtimeDir = tmp.filePath(QStringLiteral("runtime")),
-                                                      .checkBinary =
-                                                          [this](const QString &configured) {
-                                                              return checkResticBinary(configured, [this](const QString &) {
-                                                                  return resticInPath ? fakeRestic : QString();
-                                                              });
+                                                      .findRestic =
+                                                          [this](const QString &) {
+                                                              return resticInPath ? fakeRestic : QString();
+                                                          },
+                                                      .runVersion =
+                                                          [this](const QString &program) {
+                                                              versionRuns.append(program);
+                                                              return runVersion(program);
                                                           },
                                                       .pickFile =
                                                           [this](QWidget *, const QString &) {
@@ -223,15 +228,71 @@ private Q_SLOTS:
         QVERIFY(f.child<QLabel>("resticStatus")->text().contains(QStringLiteral("PATH")));
     }
 
+    void versionRunsOnlyOnPurpose()
+    {
+        DialogFixture f;
+        QCOMPARE(f.versionRuns, QStringList{fakeRestic}); // on open (PATH)
+        auto *restic = f.child<QLineEdit>("kcfg_ResticExecutable");
+        auto *status = f.child<QLabel>("resticStatus");
+        auto *timeout = f.child<QSpinBox>("kcfg_TimeoutMinutes");
+
+        // Other settings reuse the cached result.
+        timeout->setValue(timeout->value() + 1);
+        f.dialog->validate();
+        QCOMPARE(f.versionRuns.size(), 1);
+
+        // A decoy named like a prefix of the typed path: typing passes
+        // through it, but it must never be run.
+        const QString decoy = f.tmp.filePath(QStringLiteral("r"));
+        const QString mine = f.tmp.filePath(QStringLiteral("r-restic"));
+        QVERIFY(QFile::copy(fakeRestic, decoy));
+        QVERIFY(QFile::copy(fakeRestic, mine));
+
+        f.dialog->activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(f.dialog.get()));
+        restic->setFocus();
+        QVERIFY(restic->hasFocus());
+        QTest::keyClicks(restic, mine);
+        QCOMPARE(restic->text(), mine);
+        QCOMPARE(f.versionRuns.size(), 1);
+        QVERIFY(status->text().contains(QStringLiteral("leave the field")));
+        QVERIFY(f.dialog->isValid()); // the file checks passed
+
+        // Leaving the field runs it, once.
+        timeout->setFocus();
+        QCOMPARE(f.versionRuns, (QStringList{fakeRestic, mine}));
+        QVERIFY(status->text().contains(mine));
+        f.dialog->validate();
+        QCOMPARE(f.versionRuns.size(), 2);
+
+        // A changed file (e.g. restic upgraded) is checked again.
+        QFile file(mine);
+        QVERIFY(file.open(QIODevice::Append));
+        file.write("\n# changed\n");
+        file.close();
+        f.dialog->validate();
+        QCOMPARE(f.versionRuns, (QStringList{fakeRestic, mine, mine}));
+
+        // Still being typed when OK is pressed: OK checks it first.
+        const QString other = f.tmp.filePath(QStringLiteral("other-restic"));
+        QVERIFY(QFile::copy(fakeRestic, other));
+        restic->setFocus();
+        restic->clear();
+        QTest::keyClicks(restic, other);
+        QCOMPARE(f.versionRuns.size(), 3);
+        f.dialog->accept();
+        QCOMPARE(f.versionRuns.last(), other);
+        QVERIFY(!f.versionRuns.contains(decoy));
+        QVERIFY(!f.dialog->isVisible());
+    }
+
     void noRuntimeDirNeedsABaseDirectory()
     {
         KSharedConfig::Ptr config = KSharedConfig::openConfig(QString::fromLatin1(configFileName));
         ResticMountSettings skeleton(config);
         skeleton.load();
         FakePasswordStore store;
-        SettingsDialog dialog(&skeleton, {.passwords = store, .runtimeDir = {}, .checkBinary = [](const QString &configured) {
-                                              return checkResticBinary(configured);
-                                          }});
+        SettingsDialog dialog(&skeleton, {.passwords = store, .runtimeDir = {}});
         QVERIFY(!dialog.isValid());
         QVERIFY(!dialog.findChild<QLabel *>(QStringLiteral("baseError"))->text().isEmpty());
     }

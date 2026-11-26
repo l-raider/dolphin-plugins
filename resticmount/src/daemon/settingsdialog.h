@@ -8,10 +8,13 @@
 
 #include <KConfigDialog>
 
+#include <QDateTime>
 #include <QSize>
 
+#include <expected>
 #include <functional>
 #include <memory>
+#include <vector>
 
 class KCoreConfigSkeleton;
 
@@ -53,7 +56,12 @@ public:
     struct Services {
         PasswordStore &passwords;
         QString runtimeDir;
-        std::function<std::expected<ResticBinary, BinaryError>(const QString &configured)> checkBinary;
+        /// Finds restic in PATH (for an empty ResticExecutable).
+        PathLookup findRestic = findInPath;
+        /// Runs `restic version`; only on purpose, never per keystroke.
+        VersionRunner runVersion = [](const QString &program) {
+            return resticmount::runVersion(program);
+        };
         FilePicker pickFile = pickFileWithDialog;
         FolderPicker pickFolder = pickFolderWithDialog;
     };
@@ -65,10 +73,20 @@ public:
     SettingsDialog(SettingsDialog &&) = delete;
     SettingsDialog &operator=(SettingsDialog &&) = delete;
 
+    /// When validate() may run `restic version` for a path it hasn't checked.
+    enum class VersionCheck {
+        /// Not while the restic field is being edited (shown as pending).
+        UnlessEditing,
+        /// Now (OK, Enter, leaving the field).
+        Now,
+    };
+
     /// Whether the current widget values can be saved.
     [[nodiscard]] bool isValid() const;
     /// Re-checks the values; updates the messages and the OK/Apply buttons.
-    void validate();
+    /// The file checks are cheap and always run; `restic version` runs once
+    /// per binary (cached by path, size and modification time).
+    void validate(VersionCheck when = VersionCheck::UnlessEditing);
     /// "Forget all remembered passwords" after a confirmation.
     void forgetPasswords();
 
@@ -76,7 +94,21 @@ public Q_SLOTS:
     void accept() override;
 
 private:
+    /// A `restic version` result for one binary file.
+    struct CheckedBinary {
+        QString path;
+        QDateTime modified;
+        qint64 size = 0;
+        std::expected<ResticBinary, BinaryError> result;
+    };
+
+    /// The cached result for @p path, if the file hasn't changed since.
+    [[nodiscard]] const CheckedBinary *cachedCheck(const QString &path) const;
+    /// Stores the result and enables/disables OK and Apply.
+    void updateValidity(bool valid);
+
     Services m_services;
+    std::vector<CheckedBinary> m_checked;
     std::unique_ptr<Ui::MountingPage> m_mounting;
     std::unique_ptr<Ui::IdlePage> m_idle;
     std::unique_ptr<Ui::ContextMenuPage> m_contextMenu;

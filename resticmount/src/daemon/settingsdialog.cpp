@@ -20,9 +20,11 @@
 #include <QDialogButtonBox>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QLineEdit>
 #include <QMessageBox>
 #include <QPushButton>
 
+#include <algorithm>
 #include <utility>
 
 namespace resticmount
@@ -111,7 +113,14 @@ SettingsDialog::SettingsDialog(KCoreConfigSkeleton *config, Services services, Q
     });
     connect(m_passwords->forgetPasswords, &QPushButton::clicked, this, &SettingsDialog::forgetPasswords);
     // After KConfigDialog's own handler (which re-enables Apply on changes).
-    connect(this, &KConfigDialog::widgetModified, this, &SettingsDialog::validate);
+    connect(this, &KConfigDialog::widgetModified, this, [this] {
+        validate();
+    });
+    // Leaving the field (also by clicking OK/Apply, which takes the focus
+    // first) or pressing Enter: now run the typed restic.
+    connect(m_mounting->kcfg_ResticExecutable, &QLineEdit::editingFinished, this, [this] {
+        validate(VersionCheck::Now);
+    });
     validate();
 }
 
@@ -122,7 +131,7 @@ bool SettingsDialog::isValid() const
     return m_valid;
 }
 
-void SettingsDialog::validate()
+void SettingsDialog::validate(VersionCheck when)
 {
     bool valid = true;
 
@@ -134,8 +143,27 @@ void SettingsDialog::validate()
         valid = false;
     }
 
-    const QString configured = m_mounting->kcfg_ResticExecutable->text();
-    const auto binary = m_services.checkBinary(configured);
+    QLineEdit *resticEdit = m_mounting->kcfg_ResticExecutable;
+    const QString configured = resticEdit->text();
+    std::expected<ResticBinary, BinaryError> binary = std::unexpected(BinaryError{});
+    if (auto resolved = resolveResticBinary(configured, m_services.findRestic); !resolved) {
+        binary = std::unexpected(resolved.error());
+    } else if (const CheckedBinary *cached = cachedCheck(*resolved)) {
+        binary = cached->result;
+    } else if (when == VersionCheck::UnlessEditing && resticEdit->hasFocus()) {
+        // Being typed: don't run whatever program the half-typed path names.
+        // The file checks passed; editingFinished (or OK) runs restic.
+        m_mounting->resticStatus->setText(i18nc("@info", "restic is checked when you leave the field or press Enter."));
+        updateValidity(valid);
+        return;
+    } else {
+        const QFileInfo info(*resolved);
+        binary = checkResticBinary(*resolved, m_services.findRestic, m_services.runVersion);
+        std::erase_if(m_checked, [&resolved](const CheckedBinary &c) {
+            return c.path == *resolved;
+        });
+        m_checked.push_back({.path = *resolved, .modified = info.lastModified(), .size = info.size(), .result = binary});
+    }
     if (binary) {
         m_mounting->resticStatus->setText(i18nc("@info %1 version, %2 path",
                                                 "restic %1 (%2)",
@@ -147,7 +175,11 @@ void SettingsDialog::validate()
         // installed yet; a configured path must work.
         valid = valid && configured.isEmpty();
     }
+    updateValidity(valid);
+}
 
+void SettingsDialog::updateValidity(bool valid)
+{
     m_valid = valid;
     buttonBox()->button(QDialogButtonBox::Ok)->setEnabled(valid);
     if (!valid) {
@@ -155,9 +187,18 @@ void SettingsDialog::validate()
     }
 }
 
+const SettingsDialog::CheckedBinary *SettingsDialog::cachedCheck(const QString &path) const
+{
+    const QFileInfo info(path);
+    const auto it = std::ranges::find_if(m_checked, [&](const CheckedBinary &c) {
+        return c.path == path && c.modified == info.lastModified() && c.size == info.size();
+    });
+    return it == m_checked.end() ? nullptr : &*it;
+}
+
 void SettingsDialog::accept()
 {
-    validate();
+    validate(VersionCheck::Now);
     if (!m_valid) {
         return;
     }

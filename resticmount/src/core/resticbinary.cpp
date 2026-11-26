@@ -45,7 +45,7 @@ std::optional<QString> runVersion(const QString &program, std::chrono::milliseco
     return QString::fromUtf8(process.readAllStandardOutput());
 }
 
-std::expected<ResticBinary, BinaryError> checkResticBinary(const QString &configured, const PathLookup &lookup, const VersionRunner &runner)
+std::expected<QString, BinaryError> resolveResticBinary(const QString &configured, const PathLookup &lookup)
 {
     QString path = configured;
     if (path.isEmpty()) {
@@ -67,7 +67,16 @@ std::expected<ResticBinary, BinaryError> checkResticBinary(const QString &config
     if (!info.isExecutable()) {
         return std::unexpected(BinaryError{.problem = BinaryProblem::NotExecutable, .path = path, .detail = {}});
     }
+    return path;
+}
 
+std::expected<ResticBinary, BinaryError> checkResticBinary(const QString &configured, const PathLookup &lookup, const VersionRunner &runner)
+{
+    const auto resolved = resolveResticBinary(configured, lookup);
+    if (!resolved) {
+        return std::unexpected(resolved.error());
+    }
+    const QString &path = *resolved;
     const std::optional<QString> output = runner(path);
     if (!output) {
         return std::unexpected(BinaryError{.problem = BinaryProblem::VersionFailed, .path = path, .detail = {}});

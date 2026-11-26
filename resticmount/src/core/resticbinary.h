@@ -76,7 +76,15 @@ inline constexpr std::chrono::milliseconds versionTimeout{5000};
 [[nodiscard]] std::optional<QString> runVersion(const QString &program, std::chrono::milliseconds timeout = versionTimeout);
 
 /**
- * Resolves and checks the restic binary (§6b). @p configured is the
+ * Resolves the restic binary and checks the file, without running it: found
+ * (absolute path, or in PATH when @p configured is empty), a regular file,
+ * executable. Returns the path to run.
+ */
+[[nodiscard]] std::expected<QString, BinaryError> resolveResticBinary(const QString &configured, const PathLookup &lookup = findInPath);
+
+/**
+ * Resolves and checks the restic binary (§6b): resolveResticBinary(), then
+ * runs `restic version` and checks the version. @p configured is the
  * ResticExecutable setting: empty means "look up restic in PATH".
  */
 [[nodiscard]] std::expected<ResticBinary, BinaryError> checkResticBinary(

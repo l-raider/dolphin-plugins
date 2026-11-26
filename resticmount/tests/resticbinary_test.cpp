@@ -106,6 +106,20 @@ private Q_SLOTS:
         QCOMPARE(old.error().detail, QStringLiteral("restic 0.16.4 compiled"));
     }
 
+    void resolveDoesNotRun()
+    {
+        QTemporaryDir tmp;
+        // Would fail the version check if it were run.
+        const QString path = script(tmp, QStringLiteral("fails"), "exit 3");
+        QCOMPARE(resolveResticBinary(path, noLookup), path);
+        QCOMPARE(resolveResticBinary(QString(),
+                                     [&path](const QString &) {
+                                         return path;
+                                     }),
+                 path);
+        QCOMPARE(resolveResticBinary(tmp.filePath(QStringLiteral("missing")), noLookup).error().problem, BinaryProblem::Missing);
+    }
+
     void hangingVersionTimesOut()
     {
         QTemporaryDir tmp;
