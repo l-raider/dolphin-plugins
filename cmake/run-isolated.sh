@@ -15,6 +15,10 @@
 # Pass-through variables (kept if set): RESTICMOUNT_TEST_DIR, RESTICMOUNT_RESTIC,
 # ASAN_OPTIONS, UBSAN_OPTIONS, LSAN_OPTIONS, QT_LOGGING_RULES, GCOV_PREFIX,
 # GCOV_PREFIX_STRIP, PATH.
+#
+# DOLPHIN_PLUGINS_TEST_DATA_DIRS replaces the system data directories
+# (XDG_DATA_DIRS, default /usr/local/share:/usr/share) where those are not in
+# /usr, e.g. the MIME database in a Nix build.
 
 set -uo pipefail
 
@@ -105,7 +109,7 @@ env -i \
     XDG_STATE_HOME="$tmp/state" \
     XDG_RUNTIME_DIR="$tmp/runtime" \
     XDG_CONFIG_DIRS=/etc/xdg \
-    XDG_DATA_DIRS=/usr/local/share:/usr/share \
+    XDG_DATA_DIRS="${DOLPHIN_PLUGINS_TEST_DATA_DIRS:-/usr/local/share:/usr/share}" \
     LANG=C.UTF-8 \
     QT_QPA_PLATFORM=offscreen \
     KDE_FULL_SESSION=true \
@@ -113,4 +117,4 @@ env -i \
     TEST_TMP="$tmp" \
     DBUS_TEST_SERVICE_DIR="$tmp/dbus-services" \
     "${passthrough[@]}" \
-    dbus-run-session --config-file="$tmp/session.conf" -- "$check" "$@"
+    dbus-run-session --config-file="$tmp/session.conf" -- "$BASH" "$check" "$@"

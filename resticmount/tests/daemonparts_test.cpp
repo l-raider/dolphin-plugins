@@ -35,7 +35,7 @@ QString script(const QTemporaryDir &tmp, const QString &name, const QByteArray &
     const QString path = tmp.filePath(name);
     QFile f(path);
     if (f.open(QIODevice::WriteOnly)) {
-        f.write("#!/bin/bash\n" + body + '\n');
+        f.write("#!/bin/sh\n" + body + '\n');
     }
     f.close();
     QFile::setPermissions(path, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
