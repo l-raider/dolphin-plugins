@@ -75,6 +75,11 @@ shows a tray icon while repositories are mounted and unmounts unused ones.
 %{_kf6_datadir}/config.kcfg/resticmountsettings.kcfg
 
 %changelog
+* Thu Nov 26 2026 lraider <lraider@lraider.eu> - 0.4.0-1
+- Translated into KDE's languages (91 catalogs)
+- The settings dialog runs restic only when the dialog opens, after Browse or Defaults, on leaving the restic field and on OK, instead of on every change (typing no longer runs half-typed paths or freezes the dialog)
+- NixOS package: pkgs.kdePackages.dolphin-restic-mount (nix/overlay.nix)
+
 * Thu Nov 26 2026 lraider <lraider@lraider.eu> - 0.3.2-1
 - "Mount without Lock" in the locked notification works as long as the notification is shown (the daemon quit after 5 seconds)
 - Other programs saving their settings in ~/.config no longer delay the idle check (a mount in use could be unmounted early)

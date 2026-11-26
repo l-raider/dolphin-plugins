@@ -1,3 +1,13 @@
+dolphin-restic-mount (0.4.0) trixie; urgency=medium
+
+  * Translated into KDE's languages (91 catalogs).
+  * The settings dialog runs restic only when the dialog opens, after Browse
+    or Defaults, on leaving the restic field and on OK, instead of on every
+    change (typing no longer runs half-typed paths or freezes the dialog).
+  * NixOS package: pkgs.kdePackages.dolphin-restic-mount (nix/overlay.nix).
+
+ -- lraider <lraider@lraider.eu>  Thu, 26 Nov 2026 18:05:50 +0100
+
 dolphin-restic-mount (0.3.2) trixie; urgency=medium
 
   * "Mount without Lock" in the locked notification works as long as the
