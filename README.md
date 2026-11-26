@@ -48,8 +48,10 @@ installed daemon (`packaging/smoke-test.sh`; needs podman and `/dev/fuse`).
 ## NixOS
 
 `nix/package.nix` packages the plugins as `pkgs.kdePackages.dolphin-restic-mount`
-(tested on NixOS 26.05). Add the overlay and the package to
-`/etc/nixos/configuration.nix` and run `nixos-rebuild switch`:
+(tested on NixOS 26.05). [`nix/example.nix`](nix/example.nix) installs it
+from a pinned commit of this repository: copy it next to
+`/etc/nixos/configuration.nix`, add it to `imports` and run
+`nixos-rebuild switch`. From a local checkout instead:
 
 ```nix
 nixpkgs.overlays = [ (import /path/to/dolphin-plugins/nix/overlay.nix) ];
