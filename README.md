@@ -26,6 +26,10 @@ Presets (`CMakePresets.json`): `debug`, `release`, `coverage` (GCC + gcovr,
 `cmake/`; tests always run isolated (`cmake/run-isolated.sh`). Code follows the
 C++ Core Guidelines (C++23), formatted with `.clang-format` (KDE style).
 
+`./cleanup-build.sh` removes everything the builds generate (`build/` and the
+`nix-build` link `result`), like `cargo clean`; `--keep-fixtures` keeps the
+slow-to-create restic test repositories, `--dry-run` only lists.
+
 ## Packages
 
 `packaging/` builds `dolphin-restic-mount` packages into `build/packages/`:
