@@ -40,3 +40,21 @@ Both run the unit tests during the build, take the tree from `git archive`
 (`--dirty` for uncommitted tracked changes) and accept `--test`: install the
 package in a fresh container and mount a real restic repository through the
 installed daemon (`packaging/smoke-test.sh`; needs podman and `/dev/fuse`).
+
+## NixOS
+
+`nix/package.nix` packages the plugins as `pkgs.kdePackages.dolphin-restic-mount`
+(tested on NixOS 26.05). Add the overlay and the package to
+`/etc/nixos/configuration.nix` and run `nixos-rebuild switch`:
+
+```nix
+nixpkgs.overlays = [ (import /path/to/dolphin-plugins/nix/overlay.nix) ];
+environment.systemPackages = [ pkgs.kdePackages.dolphin-restic-mount ];
+```
+
+No NixOS module is needed: Dolphin finds the plugin, and D-Bus the helper,
+through the system profile, and the settings are per user in
+`~/.config/dolphin-resticmountrc`. The helper uses the first `restic` in PATH
+(or `ResticExecutable`), with nixpkgs' restic as a fallback. Network locations
+need kio-fuse (installed by Plasma 6). `nix-build` in the repository builds the
+package into `./result` and runs the unit tests.
