@@ -1,0 +1,810 @@
+# Translation of dolphin_resticmount into sk.
+# Copyright (C) 2026 THE dolphin-restic-mount'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the dolphin-restic-mount package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: dolphin-restic-mount\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 16:25+0100\n"
+"PO-Revision-Date: 2026-11-26 16:25+0100\n"
+"Last-Translator: \n"
+"Language-Team: none\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#: src/daemon/messages.cpp:17
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The remembered password was not accepted. Enter the current password; tick "
+"“Remember password” to replace it."
+msgstr ""
+"Zapamätané heslo nebolo prijaté. Zadajte aktuálne heslo; zaškrtnite "
+"„Zapamätať heslo“, aby ste ho nahradili."
+
+#: src/daemon/messages.cpp:19
+#, kde-format
+msgctxt "@info"
+msgid "Wrong password. Please try again."
+msgstr "Nesprávne heslo. Skúste to znova."
+
+#: src/daemon/messages.cpp:28
+#, kde-kuit-format
+msgctxt "@info"
+msgid "Enter the password for the restic repository <filename>%1</filename>:"
+msgstr "Zadajte heslo pre repozitár restic <filename>%1</filename>:"
+
+#: src/daemon/messages.cpp:37
+#, kde-format
+msgctxt "@title:window"
+msgid "restic not found"
+msgstr "restic sa nenašiel"
+
+#: src/daemon/messages.cpp:41
+#, kde-format
+msgctxt "@title:window"
+msgid "restic can't be run"
+msgstr "restic sa nedá spustiť"
+
+#: src/daemon/messages.cpp:45
+#, kde-format
+msgctxt "@title:window"
+msgid "restic is too old"
+msgstr "restic je príliš starý"
+
+#: src/daemon/messages.cpp:52
+#, kde-format
+msgctxt "@info"
+msgid ""
+"No program called restic was found in PATH, and ResticExecutable is not set."
+msgstr ""
+"V PATH sa nenašiel žiadny program s názvom restic a ResticExecutable nie je "
+"nastavený."
+
+#: src/daemon/messages.cpp:54
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The restic program configured in ResticExecutable is not an absolute path: %1"
+msgstr "Program restic nastavený v ResticExecutable nie je absolútna cesta: %1"
+
+#: src/daemon/messages.cpp:56
+#, kde-format
+msgctxt "@info"
+msgid "The restic program configured in ResticExecutable does not exist: %1"
+msgstr "Program restic nastavený v ResticExecutable neexistuje: %1"
+
+#: src/daemon/messages.cpp:58
+#, kde-format
+msgctxt "@info"
+msgid "The restic program is not a file: %1"
+msgstr "Program restic nie je súbor: %1"
+
+#: src/daemon/messages.cpp:60
+#, kde-format
+msgctxt "@info"
+msgid "The restic program is not executable: %1"
+msgstr "Program restic nie je spustiteľný: %1"
+
+#: src/daemon/messages.cpp:63
+#, kde-format
+msgctxt "@info"
+msgid "Running “%1 version” failed or did not finish."
+msgstr "Spustenie „%1 version“ zlyhalo alebo sa nedokončilo."
+
+#: src/daemon/messages.cpp:65
+#, kde-format
+msgctxt "@info"
+msgid "“%1 version” printed something unexpected: %2"
+msgstr "„%1 version“ vypísal niečo neočakávané: %2"
+
+#: src/daemon/messages.cpp:70
+#, kde-format
+msgctxt "@info %1 path, %2 version output, %3 minimum version"
+msgid "%1 is too old (%2). At least restic %3 is needed."
+msgstr "%1 je príliš starý (%2). Je potrebný aspoň restic %3."
+
+#: src/daemon/messages.cpp:79
+#, kde-format
+msgctxt "@info"
+msgid ""
+"To fix this, set the full path of the restic program in %1, in the group "
+"[Mount], for example:\n"
+"\n"
+"[Mount]\n"
+"ResticExecutable=/usr/bin/restic\n"
+"\n"
+"Or choose the program with Browse…."
+msgstr ""
+"Ak to chcete opraviť, nastavte úplnú cestu k programu restic v %1 v skupine "
+"[Mount], napríklad:\n"
+"\n"
+"[Mount]\n"
+"ResticExecutable=/usr/bin/restic\n"
+"\n"
+"Alebo vyberte program pomocou „Prechádzať…“."
+
+#: src/daemon/messages.cpp:90
+#, kde-format
+msgctxt "@info"
+msgid "The repository does not exist."
+msgstr "Repozitár neexistuje."
+
+#: src/daemon/messages.cpp:93
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The repository is locked by another restic process, or can't be locked (read-"
+"only)."
+msgstr ""
+"Repozitár je uzamknutý iným procesom restic alebo ho nemožno uzamknúť (iba "
+"na čítanie)."
+
+#: src/daemon/messages.cpp:96
+#, kde-format
+msgctxt "@info"
+msgid "The password is incorrect."
+msgstr "Heslo je nesprávne."
+
+#: src/daemon/messages.cpp:99
+#, kde-format
+msgctxt "@info"
+msgid "restic stopped unexpectedly."
+msgstr "restic sa neočakávane ukončil."
+
+#: src/daemon/messages.cpp:103 src/daemon/messages.cpp:148
+#, kde-format
+msgctxt "@info"
+msgid "restic could not mount the repository."
+msgstr "restic nemohol pripojiť repozitár."
+
+#: src/daemon/messages.cpp:118
+#, kde-kuit-format
+msgctxt "@item process without a name"
+msgid "process %1"
+msgstr "proces %1"
+
+#: src/daemon/messages.cpp:119
+#, kde-kuit-format
+msgctxt "@item %1 program name, %2 process id"
+msgid "%1 (process %2)"
+msgstr "%1 (proces %2)"
+
+#: src/daemon/messages.cpp:120
+#, kde-kuit-format
+msgctxt "@info list of programs, one per line"
+msgid "%1<nl/>%2"
+msgstr "%1<nl/>%2"
+
+#: src/daemon/messages.cpp:122
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"<filename>%1</filename> is still in use by:<nl/>%2<nl/><nl/>Unmounting "
+"anyway may make these programs fail."
+msgstr ""
+"<filename>%1</filename> stále používajú:<nl/>%2<nl/><nl/>Ak ho napriek tomu "
+"odpojíte, tieto programy môžu zlyhať."
+
+#: src/daemon/messages.cpp:132
+#, kde-format
+msgctxt "@info"
+msgid "This folder is not a restic repository."
+msgstr "Tento priečinok nie je repozitár restic."
+
+#: src/daemon/messages.cpp:134
+#, kde-format
+msgctxt "@info"
+msgid "Repositories inside a mounted repository can't be mounted."
+msgstr "Repozitáre v pripojenom repozitári nemožno pripojiť."
+
+#: src/daemon/messages.cpp:136
+#, kde-format
+msgctxt "@info"
+msgid ""
+"No mount folder: $XDG_RUNTIME_DIR is not set and BaseDirectory is not "
+"configured."
+msgstr ""
+"Žiadny priečinok na pripojenie: $XDG_RUNTIME_DIR nie je nastavený a "
+"BaseDirectory nie je nakonfigurovaný."
+
+#: src/daemon/messages.cpp:138
+#, kde-format
+msgctxt "@info"
+msgid "This repository is already being mounted."
+msgstr "Tento repozitár sa už pripája."
+
+#: src/daemon/messages.cpp:140
+#, kde-format
+msgctxt "@info"
+msgid "This repository is already mounted."
+msgstr "Tento repozitár je už pripojený."
+
+#: src/daemon/messages.cpp:142
+#, kde-format
+msgctxt "@info"
+msgid "This folder is not a mounted restic repository."
+msgstr "Tento priečinok nie je pripojený repozitár restic."
+
+#: src/daemon/messages.cpp:144
+#, kde-format
+msgctxt "@info"
+msgid "Cancelled."
+msgstr "Zrušené."
+
+#: src/daemon/messages.cpp:146
+#, kde-format
+msgctxt "@info"
+msgid "The password was wrong."
+msgstr "Heslo bolo nesprávne."
+
+#: src/daemon/messages.cpp:150
+#, kde-format
+msgctxt "@info"
+msgid "The restic program can't be used."
+msgstr "Program restic nemožno použiť."
+
+#: src/daemon/messages.cpp:152
+#, kde-format
+msgctxt "@info"
+msgid "The mount folder could not be created."
+msgstr "Priečinok na pripojenie sa nepodarilo vytvoriť."
+
+#: src/daemon/messages.cpp:156
+#, kde-format
+msgctxt "@info"
+msgid "The restic mount service is shutting down."
+msgstr "Služba pripájania restic sa ukončuje."
+
+#: src/daemon/messages.cpp:162
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"<filename>%2</filename> has not been used for a while and will be unmounted "
+"in %1 second."
+msgid_plural ""
+"<filename>%2</filename> has not been used for a while and will be unmounted "
+"in %1 seconds."
+msgstr[0] ""
+"Repozitár <filename>%2</filename> sa už nejaký čas nepoužíva a bude odpojený "
+"o %1 sekundu."
+msgstr[1] ""
+"Repozitár <filename>%2</filename> sa už nejaký čas nepoužíva a bude odpojený "
+"o %1 sekundy."
+msgstr[2] ""
+"Repozitár <filename>%2</filename> sa už nejaký čas nepoužíva a bude odpojený "
+"o %1 sekúnd."
+
+#: src/daemon/traycontroller.cpp:52 src/daemon/traycontroller.cpp:67
+#, kde-format
+msgctxt "@title"
+msgid "restic Repositories"
+msgstr "Repozitáre restic"
+
+#: src/daemon/traymenumodel.cpp:28
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Open restic Repository"
+msgstr "Otvoriť repozitár restic"
+
+#: src/daemon/traymenumodel.cpp:29
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Unmount restic Repository"
+msgstr "Odpojiť repozitár restic"
+
+#: src/daemon/traymenumodel.cpp:31
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Keep Mounted Until I Unmount"
+msgstr "Ponechať pripojené, kým ho neodpojím"
+
+#: src/daemon/traymenumodel.cpp:55
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Unmount All"
+msgstr "Odpojiť všetko"
+
+#: src/daemon/traymenumodel.cpp:60
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Settings…"
+msgstr "Nastavenia…"
+
+#: src/daemon/traymenumodel.cpp:70
+#, kde-format
+msgctxt "@info:tooltip %1 repository"
+msgid "%1 (kept mounted)"
+msgstr "%1 (ponechaný pripojený)"
+
+#: src/daemon/traymenumodel.cpp:72
+#, kde-format
+msgctxt "@info:tooltip %2 repository"
+msgid "%2 (unmounts in %1 second)"
+msgid_plural "%2 (unmounts in %1 seconds)"
+msgstr[0] "%2 (odpojenie o %1 sekundu)"
+msgstr[1] "%2 (odpojenie o %1 sekundy)"
+msgstr[2] "%2 (odpojenie o %1 sekúnd)"
+
+#: src/daemon/widgetmountui.cpp:28
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose the restic Program"
+msgstr "Vyberte program restic"
+
+#. i18n: file: src/daemon/mountingpage.ui:19
+#. i18n: ectx: property (text), widget (QPushButton, browseBase)
+#. i18n: file: src/daemon/mountingpage.ui:40
+#. i18n: ectx: property (text), widget (QPushButton, browseRestic)
+#: src/daemon/widgetmountui.cpp:50 rc.cpp:24 rc.cpp:33
+#, kde-format
+msgctxt "@action:button"
+msgid "Browse…"
+msgstr "Prechádzať…"
+
+#: src/daemon/widgetmountui.cpp:92
+#, kde-format
+msgctxt "@title:window"
+msgid "Mount restic Repository"
+msgstr "Pripojiť repozitár restic"
+
+#: src/daemon/widgetmountui.cpp:134
+#, kde-format
+msgctxt "@title:window"
+msgid "Repository in Use"
+msgstr "Repozitár sa používa"
+
+#: src/daemon/widgetmountui.cpp:136
+#, kde-format
+msgctxt "@action:button"
+msgid "Unmount Anyway"
+msgstr "Napriek tomu odpojiť"
+
+#: src/daemon/knotifier.cpp:50
+#, kde-format
+msgctxt "@title"
+msgid "Mounting restic Repository"
+msgstr "Pripája sa repozitár restic"
+
+#: src/daemon/knotifier.cpp:51
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Zrušiť"
+
+#: src/daemon/knotifier.cpp:71
+#, kde-format
+msgctxt "@title"
+msgid "Wrong Password"
+msgstr "Nesprávne heslo"
+
+#: src/daemon/knotifier.cpp:72
+#, kde-kuit-format
+msgctxt "@info"
+msgid "<filename>%1</filename> was not mounted: the password was wrong."
+msgstr ""
+"Repozitár <filename>%1</filename> nebol pripojený: heslo bolo nesprávne."
+
+#: src/daemon/knotifier.cpp:79
+#, kde-format
+msgctxt "@title"
+msgid "Repository Locked"
+msgstr "Repozitár je uzamknutý"
+
+#: src/daemon/knotifier.cpp:80
+#, kde-format
+msgctxt "@action:button"
+msgid "Mount without Lock"
+msgstr "Pripojiť bez zámku"
+
+#: src/daemon/knotifier.cpp:88
+#, kde-format
+msgctxt "@title"
+msgid "Could Not Mount restic Repository"
+msgstr "Repozitár restic sa nepodarilo pripojiť"
+
+#: src/daemon/knotifier.cpp:94
+#, kde-format
+msgctxt "@title"
+msgid "Mounted without Lock"
+msgstr "Pripojené bez zámku"
+
+#: src/daemon/knotifier.cpp:96
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"<filename>%1</filename> is mounted without a restic lock: restic can't lock "
+"repositories in this location (it can't change file permissions there). "
+"Don't run <command>restic prune</command> on it while it is mounted."
+msgstr ""
+"Repozitár <filename>%1</filename> je pripojený bez zámku restic: restic na "
+"tomto mieste nemôže zamykať repozitáre (nemôže tu meniť oprávnenia súborov). "
+"Kým je pripojený, nespúšťajte na ňom <command>restic prune</command>."
+
+#: src/daemon/knotifier.cpp:106
+#, kde-format
+msgctxt "@title"
+msgid "restic Repository Unmounted"
+msgstr "Repozitár restic bol odpojený"
+
+#: src/daemon/knotifier.cpp:107
+#, kde-kuit-format
+msgctxt "@info"
+msgid "<filename>%1</filename> was unmounted because restic stopped."
+msgstr ""
+"Repozitár <filename>%1</filename> bol odpojený, pretože sa restic ukončil."
+
+#: src/daemon/knotifier.cpp:115
+#, kde-format
+msgctxt "@title"
+msgid "Unmounting Unused Repository"
+msgstr "Odpája sa nepoužívaný repozitár"
+
+#: src/daemon/knotifier.cpp:116
+#, kde-format
+msgctxt "@action:button"
+msgid "Keep Mounted"
+msgstr "Ponechať pripojené"
+
+#: src/daemon/mountmanager.cpp:291
+#, kde-format
+msgctxt "@info"
+msgid "Can't create the folder %1"
+msgstr "Nie je možné vytvoriť priečinok %1"
+
+#: src/daemon/settingsdialog.cpp:38
+#, kde-format
+msgctxt "@info"
+msgid "$XDG_RUNTIME_DIR is not set: choose a mount folder."
+msgstr "$XDG_RUNTIME_DIR nie je nastavený: vyberte priečinok na pripojenie."
+
+#: src/daemon/settingsdialog.cpp:40
+#, kde-format
+msgctxt "@info"
+msgid "The mount folder must be an absolute path."
+msgstr "Priečinok na pripojenie musí byť absolútna cesta."
+
+#: src/daemon/settingsdialog.cpp:42
+#, kde-format
+msgctxt "@info"
+msgid "The mount folder is not a folder."
+msgstr "Priečinok na pripojenie nie je priečinok."
+
+#: src/daemon/settingsdialog.cpp:46
+#, kde-format
+msgctxt "@info"
+msgid "The mount folder can't be written."
+msgstr "Do priečinka na pripojenie nemožno zapisovať."
+
+#: src/daemon/settingsdialog.cpp:52
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose the Mount Folder"
+msgstr "Vyberte priečinok na pripojenie"
+
+#: src/daemon/settingsdialog.cpp:64
+#, kde-format
+msgctxt "@title:window %1 version"
+msgid "restic Mount Settings %1"
+msgstr "Nastavenia pripájania restic %1"
+
+#: src/daemon/settingsdialog.cpp:70
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Look up restic in PATH"
+msgstr "Hľadať restic v PATH"
+
+#: src/daemon/settingsdialog.cpp:71
+#, kde-format
+msgctxt "@title:tab"
+msgid "Mounting"
+msgstr "Pripájanie"
+
+#: src/daemon/settingsdialog.cpp:77
+#, kde-format
+msgctxt "@title:tab"
+msgid "Idle Unmount"
+msgstr "Odpojenie nečinných"
+
+#: src/daemon/settingsdialog.cpp:81
+#, kde-format
+msgctxt "@title:tab"
+msgid "Context Menu"
+msgstr "Kontextová ponuka"
+
+#: src/daemon/settingsdialog.cpp:85
+#, kde-format
+msgctxt "@title:tab"
+msgid "System Tray"
+msgstr "Systémová lišta"
+
+#: src/daemon/settingsdialog.cpp:89
+#, kde-format
+msgctxt "@title:tab"
+msgid "Passwords"
+msgstr "Heslá"
+
+#: src/daemon/settingsdialog.cpp:156
+#, kde-format
+msgctxt "@info"
+msgid "restic is checked when you leave the field or press Enter."
+msgstr "restic sa skontroluje, keď opustíte pole alebo stlačíte Enter."
+
+#: src/daemon/settingsdialog.cpp:169
+#, kde-format
+msgctxt "@info %1 version, %2 path"
+msgid "restic %1 (%2)"
+msgstr "restic %1 (%2)"
+
+#: src/daemon/settingsdialog.cpp:211
+#, kde-format
+msgctxt "@title:window"
+msgid "Forget Passwords"
+msgstr "Zabudnúť heslá"
+
+#: src/daemon/settingsdialog.cpp:212
+#, kde-format
+msgctxt "@info"
+msgid "Forget all remembered restic repository passwords?"
+msgstr "Zabudnúť všetky zapamätané heslá repozitárov restic?"
+
+#: src/daemon/settingsdialog.cpp:216
+#, kde-format
+msgctxt "@action:button"
+msgid "Forget"
+msgstr "Zabudnúť"
+
+#: src/plugin/resticmountaction.cpp:133
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Mount restic repository"
+msgstr "Pripojiť repozitár restic"
+
+#: src/plugin/resticmountaction.cpp:140
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Open mounted repository"
+msgstr "Otvoriť pripojený repozitár"
+
+#: src/plugin/resticmountaction.cpp:149
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Unmount restic repository"
+msgstr "Odpojiť repozitár restic"
+
+#: src/plugin/resticmountaction.cpp:185
+#, kde-format
+msgctxt "@title:window"
+msgid "restic Mount"
+msgstr "Pripojenie restic"
+
+#: src/plugin/resticmountaction.cpp:186
+#, kde-format
+msgctxt "@info"
+msgid "The restic mount service could not be reached: %1"
+msgstr "Službu pripájania restic sa nepodarilo kontaktovať: %1"
+
+#. i18n: file: src/daemon/idlepage.ui:10
+#. i18n: ectx: property (text), widget (QLabel, timeoutLabel)
+#: rc.cpp:3
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Unmount when unused for:"
+msgstr "Odpojiť, ak sa nepoužíva dlhšie ako:"
+
+#. i18n: file: src/daemon/idlepage.ui:16
+#. i18n: ectx: property (specialValueText), widget (QSpinBox, kcfg_TimeoutMinutes)
+#: rc.cpp:6
+#, kde-format
+msgctxt "@item:valuesuffix"
+msgid "Never"
+msgstr "Nikdy"
+
+#. i18n: file: src/daemon/idlepage.ui:17
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_TimeoutMinutes)
+#: rc.cpp:9
+#, kde-format
+msgctxt "@item:valuesuffix"
+msgid " min"
+msgstr " min"
+
+#. i18n: file: src/daemon/idlepage.ui:24
+#. i18n: ectx: property (text), widget (QLabel, intervalLabel)
+#: rc.cpp:12
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Check every:"
+msgstr "Kontrolovať každých:"
+
+#. i18n: file: src/daemon/idlepage.ui:30
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_CheckIntervalSeconds)
+#: rc.cpp:15
+#, kde-format
+msgctxt "@item:valuesuffix"
+msgid " s"
+msgstr " s"
+
+#. i18n: file: src/daemon/idlepage.ui:37
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_WarnBeforeUnmount)
+#: rc.cpp:18
+#, kde-format
+msgctxt "@option:check"
+msgid "Warn one minute before unmounting"
+msgstr "Upozorniť minútu pred odpojením"
+
+#. i18n: file: src/daemon/mountingpage.ui:10
+#. i18n: ectx: property (text), widget (QLabel, baseLabel)
+#: rc.cpp:21
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Mount folder:"
+msgstr "Priečinok na pripojenie:"
+
+#. i18n: file: src/daemon/mountingpage.ui:26
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_OpenAfterMount)
+#: rc.cpp:27
+#, kde-format
+msgctxt "@option:check"
+msgid "Open the repository after mounting"
+msgstr "Po pripojení otvoriť repozitár"
+
+#. i18n: file: src/daemon/mountingpage.ui:31
+#. i18n: ectx: property (text), widget (QLabel, resticLabel)
+#: rc.cpp:30
+#, kde-format
+msgctxt "@label:textbox"
+msgid "restic program:"
+msgstr "Program restic:"
+
+#. i18n: file: src/daemon/mountingpage.ui:53
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_NoLock)
+#: rc.cpp:36
+#, kde-format
+msgctxt "@option:check"
+msgid "Mount without a lock (--no-lock)"
+msgstr "Pripojiť bez zámku (--no-lock)"
+
+#. i18n: file: src/daemon/mountingpage.ui:59
+#. i18n: ectx: property (text), widget (QLabel, newMountsNote)
+#: rc.cpp:39
+#, kde-format
+msgctxt "@info"
+msgid "Changes on this page apply to new mounts only."
+msgstr "Zmeny na tejto stránke sa týkajú iba nových pripojení."
+
+#. i18n: file: src/daemon/passwordspage.ui:11
+#. i18n: ectx: property (text), widget (QLabel, walletNote)
+#: rc.cpp:42
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Remembered passwords are kept in KWallet, in the folder “dolphin-restic-"
+"mount”."
+msgstr ""
+"Zapamätané heslá sa uchovávajú v KWallet v priečinku „dolphin-restic-mount“."
+
+#. i18n: file: src/daemon/passwordspage.ui:16
+#. i18n: ectx: property (text), widget (QPushButton, forgetPasswords)
+#: rc.cpp:45
+#, kde-format
+msgctxt "@action:button"
+msgid "Forget All Remembered Passwords…"
+msgstr "Zabudnúť všetky zapamätané heslá…"
+
+#. i18n: file: src/daemon/traypage.ui:10
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowIcon)
+#: rc.cpp:48
+#, kde-format
+msgctxt "@option:check"
+msgid "Show a system tray icon while repositories are mounted"
+msgstr "Zobraziť ikonu v systémovej lište, keď sú pripojené repozitáre"
+
+#. i18n: file: src/daemon/traypage.ui:16
+#. i18n: ectx: property (text), widget (QLabel, trayNote)
+#: rc.cpp:51
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Without the icon, these settings can be changed in ~/.config/dolphin-"
+"resticmountrc."
+msgstr ""
+"Bez ikony možno tieto nastavenia zmeniť v ~/.config/dolphin-resticmountrc."
+
+#. i18n: file: src/daemon/contextmenupage.ui:10
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SkipSlowFilesystems)
+#: rc.cpp:54
+#, kde-format
+msgctxt "@option:check"
+msgid "Don't look for repositories on slow filesystems"
+msgstr "Nehľadať repozitáre na pomalých súborových systémoch"
+
+#. i18n: file: src/daemon/contextmenupage.ui:16
+#. i18n: ectx: property (text), widget (QLabel, slowExplanation)
+#: rc.cpp:57
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Slow filesystems are network mounts, FUSE mounts (sshfs, rclone, …) and "
+"network locations (smb://, sftp://, …). When this is ticked, “Mount restic "
+"repository” never appears on them. “Unmount restic repository” always works."
+msgstr ""
+"Pomalé súborové systémy sú sieťové pripojenia, pripojenia FUSE (sshfs, "
+"rclone, …) a sieťové umiestnenia (smb://, sftp://, …). Keď je toto "
+"zaškrtnuté, „Pripojiť repozitár restic“ sa na nich nikdy nezobrazí. „Odpojiť "
+"repozitár restic“ funguje vždy."
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:18
+#. i18n: ectx: label, entry (BaseDirectory), group (Mount)
+#: rc.cpp:60
+#, kde-format
+msgid ""
+"Folder below which repositories are mounted (empty: $XDG_RUNTIME_DIR/dolphin-"
+"restic-mount)"
+msgstr ""
+"Priečinok, pod ktorým sa pripájajú repozitáre (prázdne: $XDG_RUNTIME_DIR/"
+"dolphin-restic-mount)"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:22
+#. i18n: ectx: label, entry (OpenAfterMount), group (Mount)
+#: rc.cpp:63
+#, kde-format
+msgid "Open the mounted repository after mounting"
+msgstr "Po pripojení otvoriť pripojený repozitár"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:26
+#. i18n: ectx: label, entry (ResticExecutable), group (Mount)
+#: rc.cpp:66
+#, kde-format
+msgid "Absolute path of the restic program (empty: look up restic in PATH)"
+msgstr "Absolútna cesta k programu restic (prázdne: hľadať restic v PATH)"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:30
+#. i18n: ectx: label, entry (NoLock), group (Mount)
+#: rc.cpp:69
+#, kde-format
+msgid "Mount every repository without a lock (--no-lock)"
+msgstr "Pripájať všetky repozitáre bez zámku (--no-lock)"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:36
+#. i18n: ectx: label, entry (TimeoutMinutes), group (Idle)
+#: rc.cpp:72
+#, kde-format
+msgid "Unmount after this many idle minutes (0: never)"
+msgstr "Odpojiť po tomto počte minút nečinnosti (0: nikdy)"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:40
+#. i18n: ectx: label, entry (CheckIntervalSeconds), group (Idle)
+#: rc.cpp:75
+#, kde-format
+msgid "How often to check whether mounts are in use, in seconds"
+msgstr "Ako často kontrolovať, či sa pripojenia používajú, v sekundách"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:44
+#. i18n: ectx: label, entry (WarnBeforeUnmount), group (Idle)
+#: rc.cpp:78
+#, kde-format
+msgid "Warn one minute before an idle unmount"
+msgstr "Upozorniť minútu pred odpojením pre nečinnosť"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:50
+#. i18n: ectx: label, entry (ShowIcon), group (Tray)
+#: rc.cpp:81
+#, kde-format
+msgid "Show a system tray icon while repositories are mounted"
+msgstr "Zobraziť ikonu v systémovej lište, keď sú pripojené repozitáre"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:56
+#. i18n: ectx: label, entry (SkipSlowFilesystems), group (ContextMenu)
+#: rc.cpp:84
+#, kde-format
+msgid ""
+"Don't look for repositories on slow (network and FUSE) filesystems and "
+"network locations"
+msgstr ""
+"Nehľadať repozitáre na pomalých (sieťových a FUSE) súborových systémoch a v "
+"sieťových umiestneniach"

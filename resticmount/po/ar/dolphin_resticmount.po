@@ -1,0 +1,800 @@
+# Translation of dolphin_resticmount into ar.
+# Copyright (C) 2026 THE dolphin-restic-mount'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the dolphin-restic-mount package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: dolphin-restic-mount\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 16:25+0100\n"
+"PO-Revision-Date: 2026-11-26 16:25+0100\n"
+"Last-Translator: \n"
+"Language-Team: none\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#: src/daemon/messages.cpp:17
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The remembered password was not accepted. Enter the current password; tick "
+"“Remember password” to replace it."
+msgstr ""
+"لم تُقبل كلمة السر المحفوظة. أدخل كلمة السر الحالية، وأشّر على «تذكر كلمة "
+"السر» لاستبدالها."
+
+#: src/daemon/messages.cpp:19
+#, kde-format
+msgctxt "@info"
+msgid "Wrong password. Please try again."
+msgstr "كلمة السر خاطئة. رجاءً حاول مجددًا."
+
+#: src/daemon/messages.cpp:28
+#, kde-kuit-format
+msgctxt "@info"
+msgid "Enter the password for the restic repository <filename>%1</filename>:"
+msgstr "أدخل كلمة السر لمستودع restic <filename>%1</filename>:"
+
+#: src/daemon/messages.cpp:37
+#, kde-format
+msgctxt "@title:window"
+msgid "restic not found"
+msgstr "لم يُعثر على restic"
+
+#: src/daemon/messages.cpp:41
+#, kde-format
+msgctxt "@title:window"
+msgid "restic can't be run"
+msgstr "تعذّر تشغيل restic"
+
+#: src/daemon/messages.cpp:45
+#, kde-format
+msgctxt "@title:window"
+msgid "restic is too old"
+msgstr "إصدارة restic قديمة جدًا"
+
+#: src/daemon/messages.cpp:52
+#, kde-format
+msgctxt "@info"
+msgid ""
+"No program called restic was found in PATH, and ResticExecutable is not set."
+msgstr "لم يُعثر على برنامج باسم restic في PATH، ولم يُضبط ResticExecutable."
+
+#: src/daemon/messages.cpp:54
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The restic program configured in ResticExecutable is not an absolute path: %1"
+msgstr "برنامج restic المضبوط في ResticExecutable ليس مسارًا مطلقًا: %1"
+
+#: src/daemon/messages.cpp:56
+#, kde-format
+msgctxt "@info"
+msgid "The restic program configured in ResticExecutable does not exist: %1"
+msgstr "برنامج restic المضبوط في ResticExecutable غير موجود: %1"
+
+#: src/daemon/messages.cpp:58
+#, kde-format
+msgctxt "@info"
+msgid "The restic program is not a file: %1"
+msgstr "برنامج restic ليس ملفًا: %1"
+
+#: src/daemon/messages.cpp:60
+#, kde-format
+msgctxt "@info"
+msgid "The restic program is not executable: %1"
+msgstr "برنامج restic غير قابل للتنفيذ: %1"
+
+#: src/daemon/messages.cpp:63
+#, kde-format
+msgctxt "@info"
+msgid "Running “%1 version” failed or did not finish."
+msgstr "فشل تشغيل «%1 version» أو لم ينتهِ."
+
+#: src/daemon/messages.cpp:65
+#, kde-format
+msgctxt "@info"
+msgid "“%1 version” printed something unexpected: %2"
+msgstr "طبع «%1 version» خرجًا غير متوقع: %2"
+
+#: src/daemon/messages.cpp:70
+#, kde-format
+msgctxt "@info %1 path, %2 version output, %3 minimum version"
+msgid "%1 is too old (%2). At least restic %3 is needed."
+msgstr "%1 قديم جدًا (%2). يلزم restic %3 على الأقل."
+
+#: src/daemon/messages.cpp:79
+#, kde-format
+msgctxt "@info"
+msgid ""
+"To fix this, set the full path of the restic program in %1, in the group "
+"[Mount], for example:\n"
+"\n"
+"[Mount]\n"
+"ResticExecutable=/usr/bin/restic\n"
+"\n"
+"Or choose the program with Browse…."
+msgstr ""
+"لإصلاح هذا، اضبط المسار الكامل لبرنامج restic في %1، ضمن المجموعة [Mount]، "
+"مثلًا:\n"
+"\n"
+"[Mount]\n"
+"ResticExecutable=/usr/bin/restic\n"
+"\n"
+"أو اختر البرنامج باستخدام «تصفّح…»."
+
+#: src/daemon/messages.cpp:90
+#, kde-format
+msgctxt "@info"
+msgid "The repository does not exist."
+msgstr "المستودع غير موجود."
+
+#: src/daemon/messages.cpp:93
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The repository is locked by another restic process, or can't be locked (read-"
+"only)."
+msgstr "المستودع مقفل من قِبل عملية restic أخرى، أو لا يمكن قفله (للقراءة فقط)."
+
+#: src/daemon/messages.cpp:96
+#, kde-format
+msgctxt "@info"
+msgid "The password is incorrect."
+msgstr "كلمة السر غير صحيحة."
+
+#: src/daemon/messages.cpp:99
+#, kde-format
+msgctxt "@info"
+msgid "restic stopped unexpectedly."
+msgstr "توقف restic بشكل غير متوقع."
+
+#: src/daemon/messages.cpp:103 src/daemon/messages.cpp:148
+#, kde-format
+msgctxt "@info"
+msgid "restic could not mount the repository."
+msgstr "تعذّر على restic وصل المستودع."
+
+#: src/daemon/messages.cpp:118
+#, kde-kuit-format
+msgctxt "@item process without a name"
+msgid "process %1"
+msgstr "العملية %1"
+
+#: src/daemon/messages.cpp:119
+#, kde-kuit-format
+msgctxt "@item %1 program name, %2 process id"
+msgid "%1 (process %2)"
+msgstr "%1 (العملية %2)"
+
+#: src/daemon/messages.cpp:120
+#, kde-kuit-format
+msgctxt "@info list of programs, one per line"
+msgid "%1<nl/>%2"
+msgstr "%1<nl/>%2"
+
+#: src/daemon/messages.cpp:122
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"<filename>%1</filename> is still in use by:<nl/>%2<nl/><nl/>Unmounting "
+"anyway may make these programs fail."
+msgstr ""
+"لا يزال <filename>%1</filename> قيد الاستخدام من قِبل:<nl/>%2<nl/><nl/>قد "
+"يؤدي الفصل رغم ذلك إلى فشل هذه البرامج."
+
+#: src/daemon/messages.cpp:132
+#, kde-format
+msgctxt "@info"
+msgid "This folder is not a restic repository."
+msgstr "هذا المجلد ليس مستودع restic."
+
+#: src/daemon/messages.cpp:134
+#, kde-format
+msgctxt "@info"
+msgid "Repositories inside a mounted repository can't be mounted."
+msgstr "لا يمكن وصل المستودعات الموجودة داخل مستودع موصول."
+
+#: src/daemon/messages.cpp:136
+#, kde-format
+msgctxt "@info"
+msgid ""
+"No mount folder: $XDG_RUNTIME_DIR is not set and BaseDirectory is not "
+"configured."
+msgstr "لا يوجد مجلد للوصل: $XDG_RUNTIME_DIR غير مضبوط ولم يُضبط BaseDirectory."
+
+#: src/daemon/messages.cpp:138
+#, kde-format
+msgctxt "@info"
+msgid "This repository is already being mounted."
+msgstr "يجري وصل هذا المستودع بالفعل."
+
+#: src/daemon/messages.cpp:140
+#, kde-format
+msgctxt "@info"
+msgid "This repository is already mounted."
+msgstr "هذا المستودع موصول بالفعل."
+
+#: src/daemon/messages.cpp:142
+#, kde-format
+msgctxt "@info"
+msgid "This folder is not a mounted restic repository."
+msgstr "هذا المجلد ليس مستودع restic موصولًا."
+
+#: src/daemon/messages.cpp:144
+#, kde-format
+msgctxt "@info"
+msgid "Cancelled."
+msgstr "أُلغي."
+
+#: src/daemon/messages.cpp:146
+#, kde-format
+msgctxt "@info"
+msgid "The password was wrong."
+msgstr "كانت كلمة السر خاطئة."
+
+#: src/daemon/messages.cpp:150
+#, kde-format
+msgctxt "@info"
+msgid "The restic program can't be used."
+msgstr "لا يمكن استخدام برنامج restic."
+
+#: src/daemon/messages.cpp:152
+#, kde-format
+msgctxt "@info"
+msgid "The mount folder could not be created."
+msgstr "تعذّر إنشاء مجلد الوصل."
+
+#: src/daemon/messages.cpp:156
+#, kde-format
+msgctxt "@info"
+msgid "The restic mount service is shutting down."
+msgstr "خدمة وصل restic قيد الإيقاف."
+
+#: src/daemon/messages.cpp:162
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"<filename>%2</filename> has not been used for a while and will be unmounted "
+"in %1 second."
+msgid_plural ""
+"<filename>%2</filename> has not been used for a while and will be unmounted "
+"in %1 seconds."
+msgstr[0] "لم يُستخدم <filename>%2</filename> منذ مدة وسيُفصل خلال %1 ثانية."
+msgstr[1] "لم يُستخدم <filename>%2</filename> منذ مدة وسيُفصل خلال ثانية واحدة."
+msgstr[2] "لم يُستخدم <filename>%2</filename> منذ مدة وسيُفصل خلال ثانيتين."
+msgstr[3] "لم يُستخدم <filename>%2</filename> منذ مدة وسيُفصل خلال %1 ثوانٍ."
+msgstr[4] "لم يُستخدم <filename>%2</filename> منذ مدة وسيُفصل خلال %1 ثانية."
+msgstr[5] "لم يُستخدم <filename>%2</filename> منذ مدة وسيُفصل خلال %1 ثانية."
+
+#: src/daemon/traycontroller.cpp:52 src/daemon/traycontroller.cpp:67
+#, kde-format
+msgctxt "@title"
+msgid "restic Repositories"
+msgstr "مستودعات restic"
+
+#: src/daemon/traymenumodel.cpp:28
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Open restic Repository"
+msgstr "افتح مستودع restic"
+
+#: src/daemon/traymenumodel.cpp:29
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Unmount restic Repository"
+msgstr "افصل مستودع restic"
+
+#: src/daemon/traymenumodel.cpp:31
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Keep Mounted Until I Unmount"
+msgstr "أبقِه موصولًا حتى أفصله"
+
+#: src/daemon/traymenumodel.cpp:55
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Unmount All"
+msgstr "افصل الكل"
+
+#: src/daemon/traymenumodel.cpp:60
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Settings…"
+msgstr "الإعدادات…"
+
+#: src/daemon/traymenumodel.cpp:70
+#, kde-format
+msgctxt "@info:tooltip %1 repository"
+msgid "%1 (kept mounted)"
+msgstr "%1 (يبقى موصولًا)"
+
+#: src/daemon/traymenumodel.cpp:72
+#, kde-format
+msgctxt "@info:tooltip %2 repository"
+msgid "%2 (unmounts in %1 second)"
+msgid_plural "%2 (unmounts in %1 seconds)"
+msgstr[0] "%2 (يُفصل خلال %1 ثانية)"
+msgstr[1] "%2 (يُفصل خلال ثانية واحدة)"
+msgstr[2] "%2 (يُفصل خلال ثانيتين)"
+msgstr[3] "%2 (يُفصل خلال %1 ثوانٍ)"
+msgstr[4] "%2 (يُفصل خلال %1 ثانية)"
+msgstr[5] "%2 (يُفصل خلال %1 ثانية)"
+
+#: src/daemon/widgetmountui.cpp:28
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose the restic Program"
+msgstr "اختر برنامج restic"
+
+#. i18n: file: src/daemon/mountingpage.ui:19
+#. i18n: ectx: property (text), widget (QPushButton, browseBase)
+#. i18n: file: src/daemon/mountingpage.ui:40
+#. i18n: ectx: property (text), widget (QPushButton, browseRestic)
+#: src/daemon/widgetmountui.cpp:50 rc.cpp:24 rc.cpp:33
+#, kde-format
+msgctxt "@action:button"
+msgid "Browse…"
+msgstr "تصفّح…"
+
+#: src/daemon/widgetmountui.cpp:92
+#, kde-format
+msgctxt "@title:window"
+msgid "Mount restic Repository"
+msgstr "صِل مستودع restic"
+
+#: src/daemon/widgetmountui.cpp:134
+#, kde-format
+msgctxt "@title:window"
+msgid "Repository in Use"
+msgstr "المستودع قيد الاستخدام"
+
+#: src/daemon/widgetmountui.cpp:136
+#, kde-format
+msgctxt "@action:button"
+msgid "Unmount Anyway"
+msgstr "افصل على أي حال"
+
+#: src/daemon/knotifier.cpp:50
+#, kde-format
+msgctxt "@title"
+msgid "Mounting restic Repository"
+msgstr "يجري وصل مستودع restic"
+
+#: src/daemon/knotifier.cpp:51
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "ألغِ"
+
+#: src/daemon/knotifier.cpp:71
+#, kde-format
+msgctxt "@title"
+msgid "Wrong Password"
+msgstr "كلمة سر خاطئة"
+
+#: src/daemon/knotifier.cpp:72
+#, kde-kuit-format
+msgctxt "@info"
+msgid "<filename>%1</filename> was not mounted: the password was wrong."
+msgstr "لم يُوصل <filename>%1</filename>: كانت كلمة السر خاطئة."
+
+#: src/daemon/knotifier.cpp:79
+#, kde-format
+msgctxt "@title"
+msgid "Repository Locked"
+msgstr "المستودع مقفل"
+
+#: src/daemon/knotifier.cpp:80
+#, kde-format
+msgctxt "@action:button"
+msgid "Mount without Lock"
+msgstr "صِل دون قفل"
+
+#: src/daemon/knotifier.cpp:88
+#, kde-format
+msgctxt "@title"
+msgid "Could Not Mount restic Repository"
+msgstr "تعذّر وصل مستودع restic"
+
+#: src/daemon/knotifier.cpp:94
+#, kde-format
+msgctxt "@title"
+msgid "Mounted without Lock"
+msgstr "وُصل دون قفل"
+
+#: src/daemon/knotifier.cpp:96
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"<filename>%1</filename> is mounted without a restic lock: restic can't lock "
+"repositories in this location (it can't change file permissions there). "
+"Don't run <command>restic prune</command> on it while it is mounted."
+msgstr ""
+"وُصل <filename>%1</filename> دون قفل restic: لا يستطيع restic قفل المستودعات "
+"في هذا الموقع (لا يستطيع تغيير أذونات الملفات هناك). لا تشغّل <command>restic "
+"prune</command> عليه ما دام موصولًا."
+
+#: src/daemon/knotifier.cpp:106
+#, kde-format
+msgctxt "@title"
+msgid "restic Repository Unmounted"
+msgstr "فُصل مستودع restic"
+
+#: src/daemon/knotifier.cpp:107
+#, kde-kuit-format
+msgctxt "@info"
+msgid "<filename>%1</filename> was unmounted because restic stopped."
+msgstr "فُصل <filename>%1</filename> لأن restic توقف."
+
+#: src/daemon/knotifier.cpp:115
+#, kde-format
+msgctxt "@title"
+msgid "Unmounting Unused Repository"
+msgstr "يجري فصل مستودع غير مستخدم"
+
+#: src/daemon/knotifier.cpp:116
+#, kde-format
+msgctxt "@action:button"
+msgid "Keep Mounted"
+msgstr "أبقِه موصولًا"
+
+#: src/daemon/mountmanager.cpp:291
+#, kde-format
+msgctxt "@info"
+msgid "Can't create the folder %1"
+msgstr "تعذّر إنشاء المجلد %1"
+
+#: src/daemon/settingsdialog.cpp:38
+#, kde-format
+msgctxt "@info"
+msgid "$XDG_RUNTIME_DIR is not set: choose a mount folder."
+msgstr "$XDG_RUNTIME_DIR غير مضبوط: اختر مجلدًا للوصل."
+
+#: src/daemon/settingsdialog.cpp:40
+#, kde-format
+msgctxt "@info"
+msgid "The mount folder must be an absolute path."
+msgstr "يجب أن يكون مجلد الوصل مسارًا مطلقًا."
+
+#: src/daemon/settingsdialog.cpp:42
+#, kde-format
+msgctxt "@info"
+msgid "The mount folder is not a folder."
+msgstr "مجلد الوصل ليس مجلدًا."
+
+#: src/daemon/settingsdialog.cpp:46
+#, kde-format
+msgctxt "@info"
+msgid "The mount folder can't be written."
+msgstr "لا يمكن الكتابة في مجلد الوصل."
+
+#: src/daemon/settingsdialog.cpp:52
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose the Mount Folder"
+msgstr "اختر مجلد الوصل"
+
+#: src/daemon/settingsdialog.cpp:64
+#, kde-format
+msgctxt "@title:window %1 version"
+msgid "restic Mount Settings %1"
+msgstr "إعدادات وصل restic %1"
+
+#: src/daemon/settingsdialog.cpp:70
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Look up restic in PATH"
+msgstr "ابحث عن restic في PATH"
+
+#: src/daemon/settingsdialog.cpp:71
+#, kde-format
+msgctxt "@title:tab"
+msgid "Mounting"
+msgstr "الوصل"
+
+#: src/daemon/settingsdialog.cpp:77
+#, kde-format
+msgctxt "@title:tab"
+msgid "Idle Unmount"
+msgstr "الفصل عند الخمول"
+
+#: src/daemon/settingsdialog.cpp:81
+#, kde-format
+msgctxt "@title:tab"
+msgid "Context Menu"
+msgstr "قائمة السياق"
+
+#: src/daemon/settingsdialog.cpp:85
+#, kde-format
+msgctxt "@title:tab"
+msgid "System Tray"
+msgstr "صينية النظام"
+
+#: src/daemon/settingsdialog.cpp:89
+#, kde-format
+msgctxt "@title:tab"
+msgid "Passwords"
+msgstr "كلمات السر"
+
+#: src/daemon/settingsdialog.cpp:156
+#, kde-format
+msgctxt "@info"
+msgid "restic is checked when you leave the field or press Enter."
+msgstr "يُفحص restic عندما تغادر الحقل أو تضغط Enter."
+
+#: src/daemon/settingsdialog.cpp:169
+#, kde-format
+msgctxt "@info %1 version, %2 path"
+msgid "restic %1 (%2)"
+msgstr "restic %1 (%2)"
+
+#: src/daemon/settingsdialog.cpp:211
+#, kde-format
+msgctxt "@title:window"
+msgid "Forget Passwords"
+msgstr "انسَ كلمات السر"
+
+#: src/daemon/settingsdialog.cpp:212
+#, kde-format
+msgctxt "@info"
+msgid "Forget all remembered restic repository passwords?"
+msgstr "أأنسى كل كلمات سر مستودعات restic المحفوظة؟"
+
+#: src/daemon/settingsdialog.cpp:216
+#, kde-format
+msgctxt "@action:button"
+msgid "Forget"
+msgstr "انسَ"
+
+#: src/plugin/resticmountaction.cpp:133
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Mount restic repository"
+msgstr "صِل مستودع restic"
+
+#: src/plugin/resticmountaction.cpp:140
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Open mounted repository"
+msgstr "افتح المستودع الموصول"
+
+#: src/plugin/resticmountaction.cpp:149
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Unmount restic repository"
+msgstr "افصل مستودع restic"
+
+#: src/plugin/resticmountaction.cpp:185
+#, kde-format
+msgctxt "@title:window"
+msgid "restic Mount"
+msgstr "وصل restic"
+
+#: src/plugin/resticmountaction.cpp:186
+#, kde-format
+msgctxt "@info"
+msgid "The restic mount service could not be reached: %1"
+msgstr "تعذّر الوصول إلى خدمة وصل restic: %1"
+
+#. i18n: file: src/daemon/idlepage.ui:10
+#. i18n: ectx: property (text), widget (QLabel, timeoutLabel)
+#: rc.cpp:3
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Unmount when unused for:"
+msgstr "افصل عند عدم الاستخدام لمدة:"
+
+#. i18n: file: src/daemon/idlepage.ui:16
+#. i18n: ectx: property (specialValueText), widget (QSpinBox, kcfg_TimeoutMinutes)
+#: rc.cpp:6
+#, kde-format
+msgctxt "@item:valuesuffix"
+msgid "Never"
+msgstr "أبدًا"
+
+#. i18n: file: src/daemon/idlepage.ui:17
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_TimeoutMinutes)
+#: rc.cpp:9
+#, kde-format
+msgctxt "@item:valuesuffix"
+msgid " min"
+msgstr " د"
+
+#. i18n: file: src/daemon/idlepage.ui:24
+#. i18n: ectx: property (text), widget (QLabel, intervalLabel)
+#: rc.cpp:12
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Check every:"
+msgstr "افحص كل:"
+
+#. i18n: file: src/daemon/idlepage.ui:30
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_CheckIntervalSeconds)
+#: rc.cpp:15
+#, kde-format
+msgctxt "@item:valuesuffix"
+msgid " s"
+msgstr " ث"
+
+#. i18n: file: src/daemon/idlepage.ui:37
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_WarnBeforeUnmount)
+#: rc.cpp:18
+#, kde-format
+msgctxt "@option:check"
+msgid "Warn one minute before unmounting"
+msgstr "حذّر قبل الفصل بدقيقة"
+
+#. i18n: file: src/daemon/mountingpage.ui:10
+#. i18n: ectx: property (text), widget (QLabel, baseLabel)
+#: rc.cpp:21
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Mount folder:"
+msgstr "مجلد الوصل:"
+
+#. i18n: file: src/daemon/mountingpage.ui:26
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_OpenAfterMount)
+#: rc.cpp:27
+#, kde-format
+msgctxt "@option:check"
+msgid "Open the repository after mounting"
+msgstr "افتح المستودع بعد الوصل"
+
+#. i18n: file: src/daemon/mountingpage.ui:31
+#. i18n: ectx: property (text), widget (QLabel, resticLabel)
+#: rc.cpp:30
+#, kde-format
+msgctxt "@label:textbox"
+msgid "restic program:"
+msgstr "برنامج restic:"
+
+#. i18n: file: src/daemon/mountingpage.ui:53
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_NoLock)
+#: rc.cpp:36
+#, kde-format
+msgctxt "@option:check"
+msgid "Mount without a lock (--no-lock)"
+msgstr "صِل دون قفل (--no-lock)"
+
+#. i18n: file: src/daemon/mountingpage.ui:59
+#. i18n: ectx: property (text), widget (QLabel, newMountsNote)
+#: rc.cpp:39
+#, kde-format
+msgctxt "@info"
+msgid "Changes on this page apply to new mounts only."
+msgstr "تنطبق التغييرات في هذه الصفحة على عمليات الوصل الجديدة فقط."
+
+#. i18n: file: src/daemon/passwordspage.ui:11
+#. i18n: ectx: property (text), widget (QLabel, walletNote)
+#: rc.cpp:42
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Remembered passwords are kept in KWallet, in the folder “dolphin-restic-"
+"mount”."
+msgstr "تُحفظ كلمات السر المحفوظة في محفظة ك، في المجلد «dolphin-restic-mount»."
+
+#. i18n: file: src/daemon/passwordspage.ui:16
+#. i18n: ectx: property (text), widget (QPushButton, forgetPasswords)
+#: rc.cpp:45
+#, kde-format
+msgctxt "@action:button"
+msgid "Forget All Remembered Passwords…"
+msgstr "انسَ كل كلمات السر المحفوظة…"
+
+#. i18n: file: src/daemon/traypage.ui:10
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowIcon)
+#: rc.cpp:48
+#, kde-format
+msgctxt "@option:check"
+msgid "Show a system tray icon while repositories are mounted"
+msgstr "أظهر أيقونة في صينية النظام ما دامت هناك مستودعات موصولة"
+
+#. i18n: file: src/daemon/traypage.ui:16
+#. i18n: ectx: property (text), widget (QLabel, trayNote)
+#: rc.cpp:51
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Without the icon, these settings can be changed in ~/.config/dolphin-"
+"resticmountrc."
+msgstr ""
+"بدون الأيقونة، يمكن تغيير هذه الإعدادات في ~/.config/dolphin-resticmountrc."
+
+#. i18n: file: src/daemon/contextmenupage.ui:10
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SkipSlowFilesystems)
+#: rc.cpp:54
+#, kde-format
+msgctxt "@option:check"
+msgid "Don't look for repositories on slow filesystems"
+msgstr "لا تبحث عن المستودعات في أنظمة الملفات البطيئة"
+
+#. i18n: file: src/daemon/contextmenupage.ui:16
+#. i18n: ectx: property (text), widget (QLabel, slowExplanation)
+#: rc.cpp:57
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Slow filesystems are network mounts, FUSE mounts (sshfs, rclone, …) and "
+"network locations (smb://, sftp://, …). When this is ticked, “Mount restic "
+"repository” never appears on them. “Unmount restic repository” always works."
+msgstr ""
+"أنظمة الملفات البطيئة هي وصلات الشبكة ووصلات FUSE (sshfs، rclone، …) ومواقع "
+"الشبكة (smb://، sftp://، …). عند التأشير على هذا الخيار، لا يظهر «صِل مستودع "
+"restic» عليها أبدًا. أما «افصل مستودع restic» فيعمل دائمًا."
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:18
+#. i18n: ectx: label, entry (BaseDirectory), group (Mount)
+#: rc.cpp:60
+#, kde-format
+msgid ""
+"Folder below which repositories are mounted (empty: $XDG_RUNTIME_DIR/dolphin-"
+"restic-mount)"
+msgstr ""
+"المجلد الذي توصل المستودعات تحته (فارغ: $XDG_RUNTIME_DIR/dolphin-restic-"
+"mount)"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:22
+#. i18n: ectx: label, entry (OpenAfterMount), group (Mount)
+#: rc.cpp:63
+#, kde-format
+msgid "Open the mounted repository after mounting"
+msgstr "افتح المستودع الموصول بعد الوصل"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:26
+#. i18n: ectx: label, entry (ResticExecutable), group (Mount)
+#: rc.cpp:66
+#, kde-format
+msgid "Absolute path of the restic program (empty: look up restic in PATH)"
+msgstr "المسار المطلق لبرنامج restic (فارغ: ابحث عن restic في PATH)"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:30
+#. i18n: ectx: label, entry (NoLock), group (Mount)
+#: rc.cpp:69
+#, kde-format
+msgid "Mount every repository without a lock (--no-lock)"
+msgstr "صِل كل مستودع دون قفل (--no-lock)"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:36
+#. i18n: ectx: label, entry (TimeoutMinutes), group (Idle)
+#: rc.cpp:72
+#, kde-format
+msgid "Unmount after this many idle minutes (0: never)"
+msgstr "افصل بعد هذا العدد من دقائق الخمول (0: أبدًا)"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:40
+#. i18n: ectx: label, entry (CheckIntervalSeconds), group (Idle)
+#: rc.cpp:75
+#, kde-format
+msgid "How often to check whether mounts are in use, in seconds"
+msgstr "عدد الثواني بين كل فحص لمعرفة ما إذا كانت الوصلات قيد الاستخدام"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:44
+#. i18n: ectx: label, entry (WarnBeforeUnmount), group (Idle)
+#: rc.cpp:78
+#, kde-format
+msgid "Warn one minute before an idle unmount"
+msgstr "حذّر قبل الفصل عند الخمول بدقيقة"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:50
+#. i18n: ectx: label, entry (ShowIcon), group (Tray)
+#: rc.cpp:81
+#, kde-format
+msgid "Show a system tray icon while repositories are mounted"
+msgstr "أظهر أيقونة في صينية النظام ما دامت هناك مستودعات موصولة"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:56
+#. i18n: ectx: label, entry (SkipSlowFilesystems), group (ContextMenu)
+#: rc.cpp:84
+#, kde-format
+msgid ""
+"Don't look for repositories on slow (network and FUSE) filesystems and "
+"network locations"
+msgstr ""
+"لا تبحث عن المستودعات في أنظمة الملفات البطيئة (الشبكية وFUSE) ومواقع الشبكة"

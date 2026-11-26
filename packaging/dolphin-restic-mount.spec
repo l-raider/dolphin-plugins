@@ -13,6 +13,7 @@ Source0:        %{name}-%{version}.tar.gz
 BuildRequires:  cmake
 BuildRequires:  extra-cmake-modules
 BuildRequires:  gcc-c++
+BuildRequires:  gettext
 BuildRequires:  kf6-rpm-macros
 BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6DBus)
@@ -57,13 +58,14 @@ shows a tray icon while repositories are mounted and unmounts unused ones.
 
 %install
 %cmake_install
+%find_lang dolphin_resticmount
 
 %check
 # Unit tests only: the integration tests need FUSE and restic, the plugin's
 # Wayland/X11 runs need KWin and Xvfb.
 %ctest -- -L unit -LE "wayland|x11"
 
-%files
+%files -f dolphin_resticmount.lang
 %license LICENSE
 %doc resticmount/README.md
 %{_kf6_qtplugindir}/kf6/kfileitemaction/resticmountaction.so

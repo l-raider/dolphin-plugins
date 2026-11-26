@@ -119,8 +119,17 @@ cmake --install build/release --prefix /usr
 
 Installed files: the plugin (`kf6/kfileitemaction/resticmountaction.so`), the
 daemon (`libexec/dolphin-restic-mountd`), its D-Bus service file, the
-notifications file and the settings schema. Enable the entries in Dolphin
+notifications file, the settings schema and the translations. Enable the entries in Dolphin
 under *Configure Dolphin → Context Menu* ("Mount restic Repositories").
+
+## Translations
+
+`po/<language>/dolphin_resticmount.po`, one per language KDE ships Dolphin in;
+the names and descriptions in `data/dolphin-restic-mount.notifyrc` and
+`src/plugin/resticmountaction.json` carry their translations inline. To update
+after changing strings, extract the template with `Messages.sh` (KDE's
+`extractrc`/`xgettext` conventions, as in KDE's scripty) and `msgmerge` each
+file against it.
 
 ## Tests
 

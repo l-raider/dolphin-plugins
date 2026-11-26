@@ -1,0 +1,792 @@
+# Translation of dolphin_resticmount into my.
+# Copyright (C) 2026 THE dolphin-restic-mount'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the dolphin-restic-mount package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: dolphin-restic-mount\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 16:25+0100\n"
+"PO-Revision-Date: 2026-11-26 16:25+0100\n"
+"Last-Translator: \n"
+"Language-Team: none\n"
+"Language: my\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/daemon/messages.cpp:17
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The remembered password was not accepted. Enter the current password; tick "
+"“Remember password” to replace it."
+msgstr ""
+"မှတ်ထားသော စကားဝှက်ကို လက်မခံပါ။ လက်ရှိစကားဝှက်ကို ရိုက်ထည့်ပြီး ၎င်းကို အစားထိုးရန် “စကားဝှက်ကို မှတ်ထားမည်” "
+"ကို အမှန်ခြစ်ပါ။"
+
+#: src/daemon/messages.cpp:19
+#, kde-format
+msgctxt "@info"
+msgid "Wrong password. Please try again."
+msgstr "စကားဝှက် မှားနေသည်။ ထပ်ကြိုးစားပါ။"
+
+#: src/daemon/messages.cpp:28
+#, kde-kuit-format
+msgctxt "@info"
+msgid "Enter the password for the restic repository <filename>%1</filename>:"
+msgstr "restic ရီပိုစစ်တိုရီ <filename>%1</filename> အတွက် စကားဝှက် ရိုက်ထည့်ပါ -"
+
+#: src/daemon/messages.cpp:37
+#, kde-format
+msgctxt "@title:window"
+msgid "restic not found"
+msgstr "restic ရှာမတွေ့ပါ"
+
+#: src/daemon/messages.cpp:41
+#, kde-format
+msgctxt "@title:window"
+msgid "restic can't be run"
+msgstr "restic ကို မလုပ်ဆောင်နိုင်ပါ"
+
+#: src/daemon/messages.cpp:45
+#, kde-format
+msgctxt "@title:window"
+msgid "restic is too old"
+msgstr "restic ဟောင်းလွန်းသည်"
+
+#: src/daemon/messages.cpp:52
+#, kde-format
+msgctxt "@info"
+msgid ""
+"No program called restic was found in PATH, and ResticExecutable is not set."
+msgstr ""
+"PATH ထဲတွင် restic ဟုခေါ်သော ပရိုဂရမ် ရှာမတွေ့ပါ၊ ResticExecutable ကိုလည်း သတ်မှတ်မထားပါ။"
+
+#: src/daemon/messages.cpp:54
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The restic program configured in ResticExecutable is not an absolute path: %1"
+msgstr ""
+"ResticExecutable တွင် သတ်မှတ်ထားသော restic ပရိုဂရမ်သည် အပြည့်အစုံလမ်းကြောင်း မဟုတ်ပါ - %1"
+
+#: src/daemon/messages.cpp:56
+#, kde-format
+msgctxt "@info"
+msgid "The restic program configured in ResticExecutable does not exist: %1"
+msgstr "ResticExecutable တွင် သတ်မှတ်ထားသော restic ပရိုဂရမ် မရှိပါ - %1"
+
+#: src/daemon/messages.cpp:58
+#, kde-format
+msgctxt "@info"
+msgid "The restic program is not a file: %1"
+msgstr "restic ပရိုဂရမ်သည် ဖိုင်မဟုတ်ပါ - %1"
+
+#: src/daemon/messages.cpp:60
+#, kde-format
+msgctxt "@info"
+msgid "The restic program is not executable: %1"
+msgstr "restic ပရိုဂရမ်ကို လုပ်ဆောင်၍မရပါ - %1"
+
+#: src/daemon/messages.cpp:63
+#, kde-format
+msgctxt "@info"
+msgid "Running “%1 version” failed or did not finish."
+msgstr "“%1 version” ကို လုပ်ဆောင်ခြင်း မအောင်မြင်ပါ သို့မဟုတ် မပြီးဆုံးပါ။"
+
+#: src/daemon/messages.cpp:65
+#, kde-format
+msgctxt "@info"
+msgid "“%1 version” printed something unexpected: %2"
+msgstr "“%1 version” သည် မမျှော်လင့်ထားသော အရာတစ်ခုကို ထုတ်ပြသည် - %2"
+
+#: src/daemon/messages.cpp:70
+#, kde-format
+msgctxt "@info %1 path, %2 version output, %3 minimum version"
+msgid "%1 is too old (%2). At least restic %3 is needed."
+msgstr "%1 သည် ဟောင်းလွန်းသည် (%2)။ အနည်းဆုံး restic %3 လိုအပ်သည်။"
+
+#: src/daemon/messages.cpp:79
+#, kde-format
+msgctxt "@info"
+msgid ""
+"To fix this, set the full path of the restic program in %1, in the group "
+"[Mount], for example:\n"
+"\n"
+"[Mount]\n"
+"ResticExecutable=/usr/bin/restic\n"
+"\n"
+"Or choose the program with Browse…."
+msgstr ""
+"ဤပြဿနာကို ဖြေရှင်းရန် %1 ၏ [Mount] အုပ်စုတွင် restic ပရိုဂရမ်၏ လမ်းကြောင်းအပြည့်အစုံကို သတ်မှတ်ပါ၊ "
+"ဥပမာ -\n"
+"\n"
+"[Mount]\n"
+"ResticExecutable=/usr/bin/restic\n"
+"\n"
+"သို့မဟုတ် ရှောက်ကြည့်… ဖြင့် ပရိုဂရမ်ကို ရွေးပါ။"
+
+#: src/daemon/messages.cpp:90
+#, kde-format
+msgctxt "@info"
+msgid "The repository does not exist."
+msgstr "ရီပိုစစ်တိုရီ မရှိပါ။"
+
+#: src/daemon/messages.cpp:93
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The repository is locked by another restic process, or can't be locked (read-"
+"only)."
+msgstr "ရီပိုစစ်တိုရီကို အခြား restic ဖြစ်စဉ်တစ်ခုက သော့ခတ်ထားသည်၊ သို့မဟုတ် သော့ခတ်၍မရပါ (ဖတ်ရန်သာ)။"
+
+#: src/daemon/messages.cpp:96
+#, kde-format
+msgctxt "@info"
+msgid "The password is incorrect."
+msgstr "စကားဝှက် မမှန်ပါ။"
+
+#: src/daemon/messages.cpp:99
+#, kde-format
+msgctxt "@info"
+msgid "restic stopped unexpectedly."
+msgstr "restic မမျှော်လင့်ဘဲ ရပ်သွားသည်။"
+
+#: src/daemon/messages.cpp:103 src/daemon/messages.cpp:148
+#, kde-format
+msgctxt "@info"
+msgid "restic could not mount the repository."
+msgstr "restic သည် ရီပိုစစ်တိုရီကို မတပ်ဆင်နိုင်ခဲ့ပါ။"
+
+#: src/daemon/messages.cpp:118
+#, kde-kuit-format
+msgctxt "@item process without a name"
+msgid "process %1"
+msgstr "ဖြစ်စဉ် %1"
+
+#: src/daemon/messages.cpp:119
+#, kde-kuit-format
+msgctxt "@item %1 program name, %2 process id"
+msgid "%1 (process %2)"
+msgstr "%1 (ဖြစ်စဉ် %2)"
+
+#: src/daemon/messages.cpp:120
+#, kde-kuit-format
+msgctxt "@info list of programs, one per line"
+msgid "%1<nl/>%2"
+msgstr "%1<nl/>%2"
+
+#: src/daemon/messages.cpp:122
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"<filename>%1</filename> is still in use by:<nl/>%2<nl/><nl/>Unmounting "
+"anyway may make these programs fail."
+msgstr ""
+"<filename>%1</filename> ကို အောက်ပါတို့က အသုံးပြုနေဆဲဖြစ်သည် -<nl/>%2<nl/><nl/"
+">မည်သို့ပင်ဖြစ်စေ ဖြုတ်လိုက်ပါက ဤပရိုဂရမ်များ ချို့ယွင်းနိုင်သည်။"
+
+#: src/daemon/messages.cpp:132
+#, kde-format
+msgctxt "@info"
+msgid "This folder is not a restic repository."
+msgstr "ဤဖိုလ်ဒါသည် restic ရီပိုစစ်တိုရီ မဟုတ်ပါ။"
+
+#: src/daemon/messages.cpp:134
+#, kde-format
+msgctxt "@info"
+msgid "Repositories inside a mounted repository can't be mounted."
+msgstr "တပ်ဆင်ထားသော ရီပိုစစ်တိုရီအတွင်းရှိ ရီပိုစစ်တိုရီများကို မတပ်ဆင်နိုင်ပါ။"
+
+#: src/daemon/messages.cpp:136
+#, kde-format
+msgctxt "@info"
+msgid ""
+"No mount folder: $XDG_RUNTIME_DIR is not set and BaseDirectory is not "
+"configured."
+msgstr ""
+"တပ်ဆင်မည့်ဖိုလ်ဒါ မရှိပါ - $XDG_RUNTIME_DIR ကို သတ်မှတ်မထားသလို BaseDirectory ကိုလည်း "
+"ပြင်ဆင်မထားပါ။"
+
+#: src/daemon/messages.cpp:138
+#, kde-format
+msgctxt "@info"
+msgid "This repository is already being mounted."
+msgstr "ဤရီပိုစစ်တိုရီကို တပ်ဆင်နေပြီ ဖြစ်သည်။"
+
+#: src/daemon/messages.cpp:140
+#, kde-format
+msgctxt "@info"
+msgid "This repository is already mounted."
+msgstr "ဤရီပိုစစ်တိုရီကို တပ်ဆင်ပြီးသား ဖြစ်သည်။"
+
+#: src/daemon/messages.cpp:142
+#, kde-format
+msgctxt "@info"
+msgid "This folder is not a mounted restic repository."
+msgstr "ဤဖိုလ်ဒါသည် တပ်ဆင်ထားသော restic ရီပိုစစ်တိုရီ မဟုတ်ပါ။"
+
+#: src/daemon/messages.cpp:144
+#, kde-format
+msgctxt "@info"
+msgid "Cancelled."
+msgstr "ပယ်ဖျက်လိုက်သည်။"
+
+#: src/daemon/messages.cpp:146
+#, kde-format
+msgctxt "@info"
+msgid "The password was wrong."
+msgstr "စကားဝှက် မှားနေသည်။"
+
+#: src/daemon/messages.cpp:150
+#, kde-format
+msgctxt "@info"
+msgid "The restic program can't be used."
+msgstr "restic ပရိုဂရမ်ကို အသုံးမပြုနိုင်ပါ။"
+
+#: src/daemon/messages.cpp:152
+#, kde-format
+msgctxt "@info"
+msgid "The mount folder could not be created."
+msgstr "တပ်ဆင်မည့်ဖိုလ်ဒါကို မဖန်တီးနိုင်ခဲ့ပါ။"
+
+#: src/daemon/messages.cpp:156
+#, kde-format
+msgctxt "@info"
+msgid "The restic mount service is shutting down."
+msgstr "restic တပ်ဆင်ရေးဝန်ဆောင်မှု ပိတ်နေသည်။"
+
+#: src/daemon/messages.cpp:162
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"<filename>%2</filename> has not been used for a while and will be unmounted "
+"in %1 second."
+msgid_plural ""
+"<filename>%2</filename> has not been used for a while and will be unmounted "
+"in %1 seconds."
+msgstr[0] ""
+"<filename>%2</filename> ကို အချိန်အတော်ကြာ အသုံးမပြုသောကြောင့် %1 စက္ကန့်အတွင်း ဖြုတ်ပါမည်။"
+
+#: src/daemon/traycontroller.cpp:52 src/daemon/traycontroller.cpp:67
+#, kde-format
+msgctxt "@title"
+msgid "restic Repositories"
+msgstr "restic ရီပိုစစ်တိုရီများ"
+
+#: src/daemon/traymenumodel.cpp:28
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Open restic Repository"
+msgstr "restic ရီပိုစစ်တိုရီ ဖွင့်မည်"
+
+#: src/daemon/traymenumodel.cpp:29
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Unmount restic Repository"
+msgstr "restic ရီပိုစစ်တိုရီ ဖြုတ်မည်"
+
+#: src/daemon/traymenumodel.cpp:31
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Keep Mounted Until I Unmount"
+msgstr "ကျွန်ုပ်ဖြုတ်သည်အထိ တပ်ဆင်ထားမည်"
+
+#: src/daemon/traymenumodel.cpp:55
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Unmount All"
+msgstr "အားလုံးဖြုတ်မည်"
+
+#: src/daemon/traymenumodel.cpp:60
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Settings…"
+msgstr "ဆက်တင်များ…"
+
+#: src/daemon/traymenumodel.cpp:70
+#, kde-format
+msgctxt "@info:tooltip %1 repository"
+msgid "%1 (kept mounted)"
+msgstr "%1 (တပ်ဆင်ထားဆဲ)"
+
+#: src/daemon/traymenumodel.cpp:72
+#, kde-format
+msgctxt "@info:tooltip %2 repository"
+msgid "%2 (unmounts in %1 second)"
+msgid_plural "%2 (unmounts in %1 seconds)"
+msgstr[0] "%2 (%1 စက္ကန့်အတွင်း ဖြုတ်မည်)"
+
+#: src/daemon/widgetmountui.cpp:28
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose the restic Program"
+msgstr "restic ပရိုဂရမ် ရွေးရန်"
+
+#. i18n: file: src/daemon/mountingpage.ui:19
+#. i18n: ectx: property (text), widget (QPushButton, browseBase)
+#. i18n: file: src/daemon/mountingpage.ui:40
+#. i18n: ectx: property (text), widget (QPushButton, browseRestic)
+#: src/daemon/widgetmountui.cpp:50 rc.cpp:24 rc.cpp:33
+#, kde-format
+msgctxt "@action:button"
+msgid "Browse…"
+msgstr "ရှောက်ကြည့်…"
+
+#: src/daemon/widgetmountui.cpp:92
+#, kde-format
+msgctxt "@title:window"
+msgid "Mount restic Repository"
+msgstr "restic ရီပိုစစ်တိုရီ တပ်ဆင်ရန်"
+
+#: src/daemon/widgetmountui.cpp:134
+#, kde-format
+msgctxt "@title:window"
+msgid "Repository in Use"
+msgstr "ရီပိုစစ်တိုရီ အသုံးပြုနေသည်"
+
+#: src/daemon/widgetmountui.cpp:136
+#, kde-format
+msgctxt "@action:button"
+msgid "Unmount Anyway"
+msgstr "မည်သို့ပင်ဖြစ်စေ ဖြုတ်မည်"
+
+#: src/daemon/knotifier.cpp:50
+#, kde-format
+msgctxt "@title"
+msgid "Mounting restic Repository"
+msgstr "restic ရီပိုစစ်တိုရီ တပ်ဆင်နေသည်"
+
+#: src/daemon/knotifier.cpp:51
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "ပယ်ဖျက်"
+
+#: src/daemon/knotifier.cpp:71
+#, kde-format
+msgctxt "@title"
+msgid "Wrong Password"
+msgstr "စကားဝှက် မှားနေသည်"
+
+#: src/daemon/knotifier.cpp:72
+#, kde-kuit-format
+msgctxt "@info"
+msgid "<filename>%1</filename> was not mounted: the password was wrong."
+msgstr "<filename>%1</filename> ကို မတပ်ဆင်ခဲ့ပါ - စကားဝှက် မှားနေသည်။"
+
+#: src/daemon/knotifier.cpp:79
+#, kde-format
+msgctxt "@title"
+msgid "Repository Locked"
+msgstr "ရီပိုစစ်တိုရီ သော့ခတ်ထားသည်"
+
+#: src/daemon/knotifier.cpp:80
+#, kde-format
+msgctxt "@action:button"
+msgid "Mount without Lock"
+msgstr "သော့မပါဘဲ တပ်ဆင်မည်"
+
+#: src/daemon/knotifier.cpp:88
+#, kde-format
+msgctxt "@title"
+msgid "Could Not Mount restic Repository"
+msgstr "restic ရီပိုစစ်တိုရီကို မတပ်ဆင်နိုင်ခဲ့ပါ"
+
+#: src/daemon/knotifier.cpp:94
+#, kde-format
+msgctxt "@title"
+msgid "Mounted without Lock"
+msgstr "သော့မပါဘဲ တပ်ဆင်ထားသည်"
+
+#: src/daemon/knotifier.cpp:96
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"<filename>%1</filename> is mounted without a restic lock: restic can't lock "
+"repositories in this location (it can't change file permissions there). "
+"Don't run <command>restic prune</command> on it while it is mounted."
+msgstr ""
+"<filename>%1</filename> ကို restic သော့မပါဘဲ တပ်ဆင်ထားသည် - restic သည် ဤနေရာရှိ "
+"ရီပိုစစ်တိုရီများကို သော့မခတ်နိုင်ပါ (ထိုနေရာတွင် ဖိုင်ခွင့်ပြုချက်များကို မပြောင်းနိုင်ပါ)။ တပ်ဆင်ထားစဉ် "
+"၎င်းပေါ်တွင် <command>restic prune</command> ကို မလုပ်ဆောင်ပါနှင့်။"
+
+#: src/daemon/knotifier.cpp:106
+#, kde-format
+msgctxt "@title"
+msgid "restic Repository Unmounted"
+msgstr "restic ရီပိုစစ်တိုရီ ဖြုတ်လိုက်သည်"
+
+#: src/daemon/knotifier.cpp:107
+#, kde-kuit-format
+msgctxt "@info"
+msgid "<filename>%1</filename> was unmounted because restic stopped."
+msgstr "restic ရပ်သွားသောကြောင့် <filename>%1</filename> ကို ဖြုတ်လိုက်သည်။"
+
+#: src/daemon/knotifier.cpp:115
+#, kde-format
+msgctxt "@title"
+msgid "Unmounting Unused Repository"
+msgstr "အသုံးမပြုသော ရီပိုစစ်တိုရီကို ဖြုတ်နေသည်"
+
+#: src/daemon/knotifier.cpp:116
+#, kde-format
+msgctxt "@action:button"
+msgid "Keep Mounted"
+msgstr "တပ်ဆင်ထားမည်"
+
+#: src/daemon/mountmanager.cpp:291
+#, kde-format
+msgctxt "@info"
+msgid "Can't create the folder %1"
+msgstr "%1 ဖိုလ်ဒါကို မဖန်တီးနိုင်ပါ"
+
+#: src/daemon/settingsdialog.cpp:38
+#, kde-format
+msgctxt "@info"
+msgid "$XDG_RUNTIME_DIR is not set: choose a mount folder."
+msgstr "$XDG_RUNTIME_DIR ကို သတ်မှတ်မထားပါ - တပ်ဆင်မည့်ဖိုလ်ဒါတစ်ခု ရွေးပါ။"
+
+#: src/daemon/settingsdialog.cpp:40
+#, kde-format
+msgctxt "@info"
+msgid "The mount folder must be an absolute path."
+msgstr "တပ်ဆင်မည့်ဖိုလ်ဒါသည် အပြည့်အစုံလမ်းကြောင်း ဖြစ်ရမည်။"
+
+#: src/daemon/settingsdialog.cpp:42
+#, kde-format
+msgctxt "@info"
+msgid "The mount folder is not a folder."
+msgstr "တပ်ဆင်မည့်ဖိုလ်ဒါသည် ဖိုလ်ဒါမဟုတ်ပါ။"
+
+#: src/daemon/settingsdialog.cpp:46
+#, kde-format
+msgctxt "@info"
+msgid "The mount folder can't be written."
+msgstr "တပ်ဆင်မည့်ဖိုလ်ဒါထဲသို့ မရေးနိုင်ပါ။"
+
+#: src/daemon/settingsdialog.cpp:52
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose the Mount Folder"
+msgstr "တပ်ဆင်မည့်ဖိုလ်ဒါ ရွေးရန်"
+
+#: src/daemon/settingsdialog.cpp:64
+#, kde-format
+msgctxt "@title:window %1 version"
+msgid "restic Mount Settings %1"
+msgstr "restic တပ်ဆင်ခြင်း ဆက်တင်များ %1"
+
+#: src/daemon/settingsdialog.cpp:70
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Look up restic in PATH"
+msgstr "PATH ထဲတွင် restic ကို ရှာမည်"
+
+#: src/daemon/settingsdialog.cpp:71
+#, kde-format
+msgctxt "@title:tab"
+msgid "Mounting"
+msgstr "တပ်ဆင်ခြင်း"
+
+#: src/daemon/settingsdialog.cpp:77
+#, kde-format
+msgctxt "@title:tab"
+msgid "Idle Unmount"
+msgstr "အသုံးမပြုလျှင် ဖြုတ်ခြင်း"
+
+#: src/daemon/settingsdialog.cpp:81
+#, kde-format
+msgctxt "@title:tab"
+msgid "Context Menu"
+msgstr "ဆက်စပ်မီနူး"
+
+#: src/daemon/settingsdialog.cpp:85
+#, kde-format
+msgctxt "@title:tab"
+msgid "System Tray"
+msgstr "စနစ်ဗန်း"
+
+#: src/daemon/settingsdialog.cpp:89
+#, kde-format
+msgctxt "@title:tab"
+msgid "Passwords"
+msgstr "စကားဝှက်များ"
+
+#: src/daemon/settingsdialog.cpp:156
+#, kde-format
+msgctxt "@info"
+msgid "restic is checked when you leave the field or press Enter."
+msgstr "အကွက်မှ ထွက်လိုက်သည့်အခါ သို့မဟုတ် Enter နှိပ်သည့်အခါ restic ကို စစ်ဆေးသည်။"
+
+#: src/daemon/settingsdialog.cpp:169
+#, kde-format
+msgctxt "@info %1 version, %2 path"
+msgid "restic %1 (%2)"
+msgstr "restic %1 (%2)"
+
+#: src/daemon/settingsdialog.cpp:211
+#, kde-format
+msgctxt "@title:window"
+msgid "Forget Passwords"
+msgstr "စကားဝှက်များကို မေ့ထားရန်"
+
+#: src/daemon/settingsdialog.cpp:212
+#, kde-format
+msgctxt "@info"
+msgid "Forget all remembered restic repository passwords?"
+msgstr "မှတ်ထားသော restic ရီပိုစစ်တိုရီ စကားဝှက်အားလုံးကို မေ့ထားမလား။"
+
+#: src/daemon/settingsdialog.cpp:216
+#, kde-format
+msgctxt "@action:button"
+msgid "Forget"
+msgstr "မေ့ထားမည်"
+
+#: src/plugin/resticmountaction.cpp:133
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Mount restic repository"
+msgstr "restic ရီပိုစစ်တိုရီ တပ်ဆင်မည်"
+
+#: src/plugin/resticmountaction.cpp:140
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Open mounted repository"
+msgstr "တပ်ဆင်ထားသော ရီပိုစစ်တိုရီကို ဖွင့်မည်"
+
+#: src/plugin/resticmountaction.cpp:149
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Unmount restic repository"
+msgstr "restic ရီပိုစစ်တိုရီ ဖြုတ်မည်"
+
+#: src/plugin/resticmountaction.cpp:185
+#, kde-format
+msgctxt "@title:window"
+msgid "restic Mount"
+msgstr "restic တပ်ဆင်ခြင်း"
+
+#: src/plugin/resticmountaction.cpp:186
+#, kde-format
+msgctxt "@info"
+msgid "The restic mount service could not be reached: %1"
+msgstr "restic တပ်ဆင်ရေးဝန်ဆောင်မှုကို ဆက်သွယ်၍မရပါ - %1"
+
+#. i18n: file: src/daemon/idlepage.ui:10
+#. i18n: ectx: property (text), widget (QLabel, timeoutLabel)
+#: rc.cpp:3
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Unmount when unused for:"
+msgstr "အသုံးမပြုသည့်ကြာချိန် ပြည့်လျှင် ဖြုတ်မည် -"
+
+#. i18n: file: src/daemon/idlepage.ui:16
+#. i18n: ectx: property (specialValueText), widget (QSpinBox, kcfg_TimeoutMinutes)
+#: rc.cpp:6
+#, kde-format
+msgctxt "@item:valuesuffix"
+msgid "Never"
+msgstr "ဘယ်တော့မှ"
+
+#. i18n: file: src/daemon/idlepage.ui:17
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_TimeoutMinutes)
+#: rc.cpp:9
+#, kde-format
+msgctxt "@item:valuesuffix"
+msgid " min"
+msgstr " မိနစ်"
+
+#. i18n: file: src/daemon/idlepage.ui:24
+#. i18n: ectx: property (text), widget (QLabel, intervalLabel)
+#: rc.cpp:12
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Check every:"
+msgstr "စစ်ဆေးမည့်ကြားကာလ -"
+
+#. i18n: file: src/daemon/idlepage.ui:30
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_CheckIntervalSeconds)
+#: rc.cpp:15
+#, kde-format
+msgctxt "@item:valuesuffix"
+msgid " s"
+msgstr " စက္ကန့်"
+
+#. i18n: file: src/daemon/idlepage.ui:37
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_WarnBeforeUnmount)
+#: rc.cpp:18
+#, kde-format
+msgctxt "@option:check"
+msgid "Warn one minute before unmounting"
+msgstr "မဖြုတ်မီ တစ်မိနစ်အလိုတွင် သတိပေးမည်"
+
+#. i18n: file: src/daemon/mountingpage.ui:10
+#. i18n: ectx: property (text), widget (QLabel, baseLabel)
+#: rc.cpp:21
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Mount folder:"
+msgstr "တပ်ဆင်မည့်ဖိုလ်ဒါ -"
+
+#. i18n: file: src/daemon/mountingpage.ui:26
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_OpenAfterMount)
+#: rc.cpp:27
+#, kde-format
+msgctxt "@option:check"
+msgid "Open the repository after mounting"
+msgstr "တပ်ဆင်ပြီးနောက် ရီပိုစစ်တိုရီကို ဖွင့်မည်"
+
+#. i18n: file: src/daemon/mountingpage.ui:31
+#. i18n: ectx: property (text), widget (QLabel, resticLabel)
+#: rc.cpp:30
+#, kde-format
+msgctxt "@label:textbox"
+msgid "restic program:"
+msgstr "restic ပရိုဂရမ် -"
+
+#. i18n: file: src/daemon/mountingpage.ui:53
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_NoLock)
+#: rc.cpp:36
+#, kde-format
+msgctxt "@option:check"
+msgid "Mount without a lock (--no-lock)"
+msgstr "သော့မပါဘဲ တပ်ဆင်မည် (--no-lock)"
+
+#. i18n: file: src/daemon/mountingpage.ui:59
+#. i18n: ectx: property (text), widget (QLabel, newMountsNote)
+#: rc.cpp:39
+#, kde-format
+msgctxt "@info"
+msgid "Changes on this page apply to new mounts only."
+msgstr "ဤစာမျက်နှာရှိ ပြောင်းလဲမှုများသည် တပ်ဆင်မှုအသစ်များတွင်သာ သက်ရောက်သည်။"
+
+#. i18n: file: src/daemon/passwordspage.ui:11
+#. i18n: ectx: property (text), widget (QLabel, walletNote)
+#: rc.cpp:42
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Remembered passwords are kept in KWallet, in the folder “dolphin-restic-"
+"mount”."
+msgstr "မှတ်ထားသော စကားဝှက်များကို KWallet ၏ “dolphin-restic-mount” ဖိုလ်ဒါတွင် သိမ်းထားသည်။"
+
+#. i18n: file: src/daemon/passwordspage.ui:16
+#. i18n: ectx: property (text), widget (QPushButton, forgetPasswords)
+#: rc.cpp:45
+#, kde-format
+msgctxt "@action:button"
+msgid "Forget All Remembered Passwords…"
+msgstr "မှတ်ထားသော စကားဝှက်အားလုံးကို မေ့ထားမည်…"
+
+#. i18n: file: src/daemon/traypage.ui:10
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowIcon)
+#: rc.cpp:48
+#, kde-format
+msgctxt "@option:check"
+msgid "Show a system tray icon while repositories are mounted"
+msgstr "ရီပိုစစ်တိုရီများ တပ်ဆင်ထားစဉ် စနစ်ဗန်းတွင် အိုင်ကွန်ပြမည်"
+
+#. i18n: file: src/daemon/traypage.ui:16
+#. i18n: ectx: property (text), widget (QLabel, trayNote)
+#: rc.cpp:51
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Without the icon, these settings can be changed in ~/.config/dolphin-"
+"resticmountrc."
+msgstr "အိုင်ကွန်မရှိလျှင် ဤဆက်တင်များကို ~/.config/dolphin-resticmountrc တွင် ပြောင်းနိုင်သည်။"
+
+#. i18n: file: src/daemon/contextmenupage.ui:10
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SkipSlowFilesystems)
+#: rc.cpp:54
+#, kde-format
+msgctxt "@option:check"
+msgid "Don't look for repositories on slow filesystems"
+msgstr "နှေးသော ဖိုင်စနစ်များတွင် ရီပိုစစ်တိုရီများကို မရှာပါနှင့်"
+
+#. i18n: file: src/daemon/contextmenupage.ui:16
+#. i18n: ectx: property (text), widget (QLabel, slowExplanation)
+#: rc.cpp:57
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Slow filesystems are network mounts, FUSE mounts (sshfs, rclone, …) and "
+"network locations (smb://, sftp://, …). When this is ticked, “Mount restic "
+"repository” never appears on them. “Unmount restic repository” always works."
+msgstr ""
+"နှေးသော ဖိုင်စနစ်များဆိုသည်မှာ ကွန်ရက်တပ်ဆင်မှုများ၊ FUSE တပ်ဆင်မှုများ (sshfs, rclone, …) နှင့် "
+"ကွန်ရက်တည်နေရာများ (smb://, sftp://, …) ဖြစ်သည်။ ဤအရာကို အမှန်ခြစ်ထားလျှင် ၎င်းတို့ပေါ်တွင် "
+"“restic ရီပိုစစ်တိုရီ တပ်ဆင်မည်” ဘယ်တော့မှ မပေါ်ပါ။ “restic ရီပိုစစ်တိုရီ ဖြုတ်မည်” မှာမူ အမြဲအလုပ်လုပ်သည်။"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:18
+#. i18n: ectx: label, entry (BaseDirectory), group (Mount)
+#: rc.cpp:60
+#, kde-format
+msgid ""
+"Folder below which repositories are mounted (empty: $XDG_RUNTIME_DIR/dolphin-"
+"restic-mount)"
+msgstr ""
+"ရီပိုစစ်တိုရီများကို ၎င်းအောက်တွင် တပ်ဆင်မည့်ဖိုလ်ဒါ (ဗလာ - $XDG_RUNTIME_DIR/dolphin-restic-"
+"mount)"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:22
+#. i18n: ectx: label, entry (OpenAfterMount), group (Mount)
+#: rc.cpp:63
+#, kde-format
+msgid "Open the mounted repository after mounting"
+msgstr "တပ်ဆင်ပြီးနောက် တပ်ဆင်ထားသော ရီပိုစစ်တိုရီကို ဖွင့်မည်"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:26
+#. i18n: ectx: label, entry (ResticExecutable), group (Mount)
+#: rc.cpp:66
+#, kde-format
+msgid "Absolute path of the restic program (empty: look up restic in PATH)"
+msgstr "restic ပရိုဂရမ်၏ အပြည့်အစုံလမ်းကြောင်း (ဗလာ - PATH ထဲတွင် restic ကို ရှာမည်)"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:30
+#. i18n: ectx: label, entry (NoLock), group (Mount)
+#: rc.cpp:69
+#, kde-format
+msgid "Mount every repository without a lock (--no-lock)"
+msgstr "ရီပိုစစ်တိုရီတိုင်းကို သော့မပါဘဲ တပ်ဆင်မည် (--no-lock)"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:36
+#. i18n: ectx: label, entry (TimeoutMinutes), group (Idle)
+#: rc.cpp:72
+#, kde-format
+msgid "Unmount after this many idle minutes (0: never)"
+msgstr "ဤမိနစ်အရေအတွက်ကြာအောင် အသုံးမပြုလျှင် ဖြုတ်မည် (0 - ဘယ်တော့မှ)"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:40
+#. i18n: ectx: label, entry (CheckIntervalSeconds), group (Idle)
+#: rc.cpp:75
+#, kde-format
+msgid "How often to check whether mounts are in use, in seconds"
+msgstr "တပ်ဆင်ထားမှုများ အသုံးပြုနေခြင်းရှိမရှိ စစ်ဆေးမည့်ကြားကာလ (စက္ကန့်ဖြင့်)"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:44
+#. i18n: ectx: label, entry (WarnBeforeUnmount), group (Idle)
+#: rc.cpp:78
+#, kde-format
+msgid "Warn one minute before an idle unmount"
+msgstr "အသုံးမပြု၍ ဖြုတ်ခြင်းမပြုမီ တစ်မိနစ်အလိုတွင် သတိပေးမည်"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:50
+#. i18n: ectx: label, entry (ShowIcon), group (Tray)
+#: rc.cpp:81
+#, kde-format
+msgid "Show a system tray icon while repositories are mounted"
+msgstr "ရီပိုစစ်တိုရီများ တပ်ဆင်ထားစဉ် စနစ်ဗန်းတွင် အိုင်ကွန်ပြမည်"
+
+#. i18n: file: src/settings/resticmountsettings.kcfg:56
+#. i18n: ectx: label, entry (SkipSlowFilesystems), group (ContextMenu)
+#: rc.cpp:84
+#, kde-format
+msgid ""
+"Don't look for repositories on slow (network and FUSE) filesystems and "
+"network locations"
+msgstr "နှေးသော (ကွန်ရက်နှင့် FUSE) ဖိုင်စနစ်များနှင့် ကွန်ရက်တည်နေရာများတွင် ရီပိုစစ်တိုရီများကို မရှာပါနှင့်"

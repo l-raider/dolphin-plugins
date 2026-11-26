@@ -36,6 +36,9 @@ add_subdirectory(src/daemon)
 add_subdirectory(src/plugin)
 add_subdirectory(data)
 
+# Translations: po/<language>/dolphin_resticmount.po (template: Messages.sh).
+ki18n_install(po)
+
 if(BUILD_TESTING)
     add_subdirectory(tests)
 endif()
