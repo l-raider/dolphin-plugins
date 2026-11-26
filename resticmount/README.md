@@ -17,6 +17,17 @@ on network or FUSE filesystems, and network locations opened in Dolphin
 (through kio-fuse, see below). restic's own remote backends (`sftp:`, `s3:`,
 `rest:`, …) are not supported.
 
+## Screenshots
+
+| | |
+|---|---|
+| <img src="screenshots/mount-menu.png" width="400" alt="Mount restic repository in Dolphin's context menu"> | <img src="screenshots/password.png" width="400" alt="Password dialog with Remember password"> |
+| **Mount restic repository** on a repository folder | The password, optionally remembered in KWallet |
+| <img src="screenshots/unmount-menu.png" width="400" alt="Unmount restic repository inside the mounted repository"> | <img src="screenshots/tray.png" width="400" alt="Tray menu with the mounted repositories"> |
+| The mounted repository; **Unmount restic repository** | The tray icon while repositories are mounted |
+| <img src="screenshots/settings.png" width="400" alt="Settings dialog, Idle Unmount page"> | |
+| The settings dialog | |
+
 ## How it works
 
 The menu entries call **dolphin-restic-mountd**, a small helper started on
